@@ -39,6 +39,21 @@ async function handleAI(request, env) {
   return json({ text });
 }
 
+// Exchange rates (USD base) from ExchangeRate-API's free feed, cached for 6 hours at Cloudflare's edge.
+async function handleRates() {
+  try {
+    const r = await fetch("https://open.er-api.com/v6/latest/USD", { cf: { cacheTtl: 21600, cacheEverything: true } });
+    if (!r.ok) return json({ error: "Rates unavailable" }, 502);
+    const d = await r.json();
+    if (d.result !== "success" || !d.rates) return json({ error: "Rates unavailable" }, 502);
+    return new Response(JSON.stringify({ rates: d.rates, updated: d.time_last_update_utc || "" }), {
+      headers: { "content-type": "application/json", "cache-control": "public, max-age=3600" },
+    });
+  } catch {
+    return json({ error: "Rates unavailable" }, 502);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -46,6 +61,7 @@ export default {
       if (request.method !== "POST") return json({ error: "Use POST" }, 405);
       return handleAI(request, env);
     }
+    if (url.pathname === "/api/rates") return handleRates();
     return env.ASSETS.fetch(request);
   },
 };

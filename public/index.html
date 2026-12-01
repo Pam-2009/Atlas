@@ -6,38 +6,40 @@
 <title>Atlas Trip Planner</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* VOICE quiet and editorial: a well-made atlas, not a booking site
-   IDEA a printed atlas with tipped-in postcards: plain pages, fine rules, each place a small two-colour print
-   PICTURE the world map in pale grey with the chosen country in solid ink; postcards for each place
-   COLOUR white paper, near-black ink, light grey land, one cobalt accent used only for actions; night is the same in reverse
-   TYPE Instrument Serif display + Inter text
-   LAYOUT laptop: title left, search right, full-width map; guide full width below; planner list with chat beside; phone: one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#111111,#f0efec);--mute:light-dark(#6d6d6d,#9b9b9b);--line:light-dark(#e6e6e6,#29292b);--land:light-dark(#e2e2e2,#2b2b2e);--hov:light-dark(#bcbcbc,#4a4a4f);--acc:light-dark(#2438f0,#8d98ff);--soft:light-dark(#f6f6f5,#161618)}
+/* VOICE quiet and editorial with a hotel brand's polish: big photographs, black and white, fine rules
+   IDEA a printed atlas crossed with a hotel brochure: each city opens on a full-bleed photograph, stays are photo cards
+   PICTURE grey world map with the chosen country in ink; a wide city photograph heading each guide
+   COLOUR white paper, near-black ink, light grey land, one cobalt accent for actions; night reversed
+   TYPE Instrument Serif display + Inter text, Noto Thai fallbacks
+   LAYOUT laptop: header with language and currency, title + search over full-width map; guide with photo banner, places, stays; planner beside chat; phone: one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e0f);--ink:light-dark(#111111,#f0efec);--mute:light-dark(#6a6a6a,#9b9b9b);--line:light-dark(#e6e6e6,#29292b);--land:light-dark(#e2e2e2,#2b2b2e);--hov:light-dark(#bcbcbc,#4a4a4f);--acc:light-dark(#2438f0,#8d98ff);--soft:light-dark(#f5f5f4,#17171a);--serif:"Instrument Serif","Noto Serif Thai",Georgia,serif;--sans:Inter,"Noto Sans Thai",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-nav{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;padding:18px max(5vw,16px) 0;max-width:calc(1240px + 10vw);margin:0 auto}
-nav b{font:400 26px/1 "Instrument Serif",Georgia,serif;margin-right:auto}
-nav a{color:var(--mute);text-decoration:none;font-size:15px}
-nav a:hover{color:var(--ink)}
-h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.02;margin:0;text-wrap:balance}
+header.bar{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+header.bar b{font:400 28px/1 var(--serif);margin-right:auto}
+header.bar a{color:var(--mute);text-decoration:none;font-size:15px}
+header.bar a:hover{color:var(--ink)}
+.pick{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.pick select{width:auto;min-height:36px;padding:4px 2px;border-bottom-color:var(--line);font-size:15px;color:var(--ink)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,7vw,88px)}
-h2{font-size:clamp(40px,5.5vw,68px)}
+h2{font-size:clamp(38px,5.2vw,64px)}
 h3{font-size:24px}
-em{font-style:italic}
 .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);gap:20px 40px;align-items:end}
-.top p{margin:10px 0 0;color:var(--mute);max-width:46ch}
-input,select,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 0;min-height:44px;width:100%}
+.top p{margin:10px 0 0;color:var(--mute);max-width:48ch}
+input,select,textarea{font:16px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--ink);border-radius:0;padding:10px 0;min-height:44px;width:100%}
 select{cursor:pointer}
+select option{color:#111;background:#fff}
 input::placeholder{color:var(--mute)}
 input:focus-visible,select:focus-visible{outline:0;border-bottom:2px solid var(--acc)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
-button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button{font:500 15px var(--sans);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
 button:hover{background:var(--ink);color:var(--bg)}
 button.go{background:var(--acc);border-color:var(--acc);color:#fff}
 button.go:hover{filter:brightness(1.1);background:var(--acc);color:#fff}
@@ -50,7 +52,7 @@ button:disabled{opacity:.5;cursor:progress}
 #map{position:relative;height:clamp(260px,46vw,540px);margin-top:12px}
 .jvm-container{position:relative;width:100%;height:100%;overflow:hidden;touch-action:none}
 .jvm-container svg{width:100%;height:100%}
-.jvm-tooltip{position:absolute;display:none;background:var(--ink);color:var(--bg);font:400 14px Inter,system-ui,sans-serif;padding:4px 10px;border-radius:4px;pointer-events:none;z-index:9;white-space:nowrap}
+.jvm-tooltip{position:absolute;display:none;background:var(--ink);color:var(--bg);font:400 14px var(--sans);padding:4px 10px;border-radius:4px;pointer-events:none;z-index:9;white-space:nowrap}
 .jvm-tooltip.active{display:block}
 .jvm-zoom-btn{position:absolute;left:0;width:32px;height:32px;line-height:30px;text-align:center;border:1px solid var(--line);border-radius:50%;background:var(--bg);color:var(--ink);font:400 18px Inter,sans-serif;cursor:pointer;user-select:none}
 .jvm-zoom-btn.jvm-zoomin{top:0}
@@ -60,31 +62,54 @@ button:disabled{opacity:.5;cursor:progress}
 .country{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:16px 40px;align-items:baseline}
 .label{font-size:13px;color:var(--mute);margin:0 0 6px}
 .cities{display:flex;flex-wrap:wrap;gap:6px 26px;list-style:none;margin:0;padding:0}
-.cities button{border:0;padding:0;border-radius:0;background:none;min-height:40px;font:400 26px/1.2 "Instrument Serif",Georgia,serif;color:var(--mute)}
+.cities button{border:0;padding:0;border-radius:0;background:none;min-height:40px;font:400 26px/1.2 var(--serif);color:var(--mute)}
 .cities button:hover{background:none;color:var(--ink)}
 .cities button.on{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .addcity{display:flex;gap:14px;align-items:end;margin-top:12px;max-width:420px}
 .addcity button{flex:none}
-.ghead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
-.ghead p{margin:12px 0 0;max-width:58ch;font-size:18px}
-.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 40px;margin:28px 0 8px;padding:18px 0;border-block:1px solid var(--line)}
+.cover{position:relative;height:clamp(260px,38vw,460px);background:var(--soft);overflow:hidden;margin-bottom:28px}
+.cover img,.cover svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.62))}
+.cover .cap{position:absolute;left:clamp(16px,3vw,36px);right:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,32px);color:#fff;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px 24px}
+.cover .cap p{margin:0 0 4px;font-size:14px;opacity:.85}
+.cover h2{color:#fff}
+.cover .go{flex:none}
+.credit{position:absolute;right:10px;top:8px;font-size:12px;color:#fff;opacity:.8;text-decoration:none}
+.lede{font-size:19px;max-width:60ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px 40px;margin:24px 0 8px;padding:18px 0;border-block:1px solid var(--line)}
 .facts span{display:block;font-size:13px;color:var(--mute)}
-.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:40px 28px;margin:32px 0}
+.sec{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;margin:44px 0 0}
+.sec h3{font-size:clamp(28px,3vw,36px)}
+.places{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:40px 28px;margin:24px 0}
 .card{display:flex;flex-direction:column}
-.art{aspect-ratio:4/3;width:100%;display:block;border-radius:2px;overflow:hidden;object-fit:cover}
-.pic a{display:block}
+.pic{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--soft);border-radius:2px}
+.pic>svg,.pic>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pic>img{opacity:0;transition:opacity .4s}
+.pic>img.in{opacity:1}
 .card .meta{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);margin:12px 0 2px}
 .card .meta span:last-child{white-space:nowrap}
-.card h3{font-size:26px}
+.card h4{font:400 26px/1.1 var(--serif);margin:0}
 .card p{margin:6px 0 0;font-size:15px;color:var(--mute)}
-.card .acts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:auto;padding-top:10px}
-.card a{color:var(--ink);font-size:15px;min-height:36px;display:inline-flex;align-items:center;text-underline-offset:4px}
-.todo{columns:2 18em;column-gap:40px;margin:0;padding:0;list-style:none}
+.acts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:auto;padding-top:10px;align-items:center}
+.acts a{color:var(--ink);font-size:15px;min-height:36px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.todo{columns:2 18em;column-gap:40px;margin:16px 0 0;padding:0;list-style:none}
 .todo li{break-inside:avoid;padding:10px 0;border-top:1px solid var(--line)}
-.note{font-size:13px;color:var(--mute);margin:20px 0 0}
-.empty{padding:48px 0;color:var(--mute);font:400 26px/1.3 "Instrument Serif",Georgia,serif}
+.search{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(0,1fr)) auto;gap:14px 20px;align-items:end;padding:18px 20px;background:var(--soft);margin:18px 0 6px}
+.search label{display:block;font-size:12px;color:var(--mute)}
+.search a.go{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;white-space:nowrap}
+.tiers{display:flex;flex-wrap:wrap;gap:10px 36px;margin:20px 0 4px}
+.tiers div span{display:block;font-size:13px;color:var(--mute)}
+.tiers b{font:400 26px/1.15 var(--serif);white-space:nowrap}
+.price{font-weight:600;color:var(--ink);white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin:16px 0 0}
+.empty{padding:48px 0;color:var(--mute);font:400 26px/1.3 var(--serif)}
 .spin{display:inline-block;width:14px;height:14px;border:1.5px solid var(--line);border-top-color:var(--ink);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:10px}
 @keyframes sp{to{transform:rotate(360deg)}}
+.hlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 28px;margin-top:14px}
+.hotel{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.hotel h5{font:400 22px/1.15 var(--serif);margin:0}
+.hotel p{grid-column:1/-1;margin:2px 0 0;font-size:14px;color:var(--mute)}
+.hotel .acts{grid-column:1/-1;padding-top:4px}
 .pgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:28px}
 .form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
 .form label{display:block;font-size:13px;color:var(--mute)}
@@ -93,27 +118,35 @@ button:disabled{opacity:.5;cursor:progress}
 .status{font-size:14px;color:var(--mute);min-height:1.5em;margin:6px 0 18px}
 .ideas{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 24px}
 .idea{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:2px 4px 2px 14px;font-size:14px}
-.idea button{min-height:30px;width:30px;padding:0;border:0;color:var(--mute)}
-.idea button:hover{background:none;color:var(--ink)}
+.idea button,.items button{min-height:30px;width:30px;padding:0;border:0;color:var(--mute)}
+.idea button:hover,.items button:hover{background:none;color:var(--ink)}
+.stay{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) auto;gap:12px 24px;align-items:end;padding:18px 0;border-top:1px solid var(--line);margin-bottom:4px}
+.stay .tot span{display:block;font-size:13px;color:var(--mute)}
+.stay .tot b{font:400 30px/1.1 var(--serif);white-space:nowrap}
+.stay label{display:block;font-size:13px;color:var(--mute)}
 .day{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:8px 24px;padding:22px 0;border-top:1px solid var(--line)}
-.dlab .n{font:400 34px/1 "Instrument Serif",Georgia,serif}
+.dlab .n{font:400 34px/1 var(--serif)}
 .dlab .d{font-size:13px;color:var(--mute);margin-top:6px;white-space:nowrap}
-.day h3{font-size:22px;margin-bottom:6px}
+.day h4{font:400 22px/1.15 var(--serif);margin:0 0 6px}
 .items{list-style:none;margin:0;padding:0}
 .items li{display:grid;grid-template-columns:6.2em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:5px 0}
 .items b{font-weight:400;font-size:13px;color:var(--mute);white-space:nowrap}
-.items button{min-height:30px;width:30px;padding:0;border:0;color:var(--mute)}
-.items button:hover{background:none;color:var(--ink)}
 .dadd{display:flex;gap:12px;align-items:end;margin-top:6px}
 .dadd select{width:7.5em;flex:none}
 .dadd button{flex:none;min-height:36px;padding:0 14px}
-.chat{position:sticky;top:20px;border:1px solid var(--line);border-radius:6px;display:flex;flex-direction:column;max-height:min(82vh,740px);background:var(--bg)}
-.chat header{padding:18px 20px 12px}
-.chat header p{margin:4px 0 0;font-size:14px;color:var(--mute)}
-.log{flex:1;overflow-y:auto;padding:8px 20px;display:flex;flex-direction:column;gap:14px;min-height:220px}
+.side{display:grid;gap:24px;position:sticky;top:20px}
+.box{border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.box header{padding:18px 20px 10px}
+.box header p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.conv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:12px 16px;padding:0 20px 18px;align-items:end}
+.conv label{display:block;font-size:12px;color:var(--mute)}
+.conv output{grid-column:1/-1;font:400 30px/1.15 var(--serif);font-variant-numeric:tabular-nums}
+.conv small{grid-column:1/-1;font-size:12px;color:var(--mute)}
+.conv small a{color:var(--mute)}
+.chat{display:flex;flex-direction:column;max-height:min(70vh,640px)}
+.log{flex:1;overflow-y:auto;padding:8px 20px;display:flex;flex-direction:column;gap:14px;min-height:200px}
 .msg{white-space:pre-wrap;font-size:15px}
 .msg.user{align-self:flex-end;max-width:85%;background:var(--soft);padding:8px 14px;border-radius:14px}
-.msg.assistant{align-self:stretch}
 .sugg{display:flex;flex-wrap:wrap;gap:6px;padding:8px 20px 0}
 .sugg button{min-height:34px;font-size:13px;font-weight:400;padding:0 12px;border-color:var(--line);color:var(--mute)}
 .sugg button:hover{border-color:var(--ink);color:var(--bg)}
@@ -121,74 +154,98 @@ button:disabled{opacity:.5;cursor:progress}
 .ask button{flex:none}
 footer{font-size:14px;color:var(--mute)}
 footer p{margin:0 0 6px;max-width:80ch}
-@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}.chat{position:static;max-height:none}}
-@media(max-width:700px){.top,.country,.ghead{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.dlab{display:flex;gap:14px;align-items:baseline}}
-@media(max-width:480px){.form{grid-template-columns:minmax(0,1fr)}.items li{grid-template-columns:minmax(0,1fr) auto}.items b{grid-column:1/-1}}
-@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+footer a{color:var(--mute)}
+@media(max-width:960px){.search{grid-template-columns:repeat(2,minmax(0,1fr))}.search .wide{grid-column:1/-1}.search a.go{grid-column:1/-1}}
+@media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}.side{position:static}.chat{max-height:none}}
+@media(max-width:700px){.top,.country{grid-template-columns:minmax(0,1fr)}.day{grid-template-columns:minmax(0,1fr)}.dlab{display:flex;gap:14px;align-items:baseline}.stay{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.stay .tot{grid-column:1/-1}}
+@media(max-width:480px){.form,.search{grid-template-columns:minmax(0,1fr)}.items li{grid-template-columns:minmax(0,1fr) auto}.items b{grid-column:1/-1}.conv{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.conv .amt{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.spin{animation:none}.pic>img{transition:none}}
 </style>
 </head>
 <body>
-<nav aria-label="Main"><b>Atlas</b><a href="#explore">Explore</a><a href="#plan">Plan</a></nav>
+<header class="bar">
+ <b>Atlas</b>
+ <a href="#explore" data-t="explore">Explore</a>
+ <a href="#plan" data-t="plan">Plan</a>
+ <label class="pick"><span data-t="language">Language</span><select id="lang"><option value="en">English</option><option value="th">ไทย</option></select></label>
+ <label class="pick"><span data-t="currency">Currency</span><select id="cur"></select></label>
+</header>
 
-<header class="band" id="explore">
+<section class="band" id="explore" style="padding-top:clamp(12px,2vw,28px)">
  <div class="wrap">
   <div class="top">
-   <div><h1>Where <em>to?</em></h1><p>Choose a country on the map, then a city. Collect the places you like and turn them into a plan.</p></div>
-   <div><input id="csearch" list="clist" placeholder="Search a country" aria-label="Search a country"><datalist id="clist"></datalist></div>
+   <div><h1 data-th="heroTitle">Where <em>to?</em></h1><p data-t="heroSub">Choose a country on the map, then a city. Collect the places you like and turn them into a plan.</p></div>
+   <div><input id="csearch" list="clist" data-ph="searchPh" placeholder="Search a country" aria-label="Search a country"><datalist id="clist"></datalist></div>
   </div>
   <div class="quick" id="popular"></div>
   <div id="map" aria-label="World map"></div>
-  <p id="mapErr">The map could not load. Use the search box above to pick a country.</p>
- </div>
-</header>
-
-<hr class="rule">
-<section class="band">
- <div class="wrap">
-  <div class="country">
-   <div><p class="label">Country</p><h2 id="cname">Japan</h2></div>
-   <div>
-    <p class="label" id="chint">Cities</p>
-    <ul class="cities" id="cities"></ul>
-    <form class="addcity" id="addcity"><input id="cityIn" placeholder="Or type any city" aria-label="Another city"><button type="submit">Go</button></form>
-   </div>
-  </div>
+  <p id="mapErr" data-t="mapErr">The map could not load. Use the search box above to pick a country.</p>
  </div>
 </section>
 
 <hr class="rule">
-<section class="band" id="guideBand"><div class="wrap" id="guide"></div></section>
+<section class="band">
+ <div class="wrap country">
+  <div><p class="label" data-t="country">Country</p><h2 id="cname">Japan</h2></div>
+  <div>
+   <p class="label" id="chint">Cities</p>
+   <ul class="cities" id="cities"></ul>
+   <form class="addcity" id="addcity"><input id="cityIn" data-ph="otherCity" placeholder="Or type any city" aria-label="Another city"><button type="submit" data-t="go">Go</button></form>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="guideBand" style="padding-top:0"><div class="wrap" id="guide"></div></section>
 
 <hr class="rule">
 <section class="band" id="plan">
  <div class="wrap">
-  <h2>Your <em>trip</em></h2>
+  <h2 data-th="planTitle">Your <em>trip</em></h2>
   <div class="pgrid">
    <div>
     <form class="form" id="tripForm">
-     <div class="wide"><label for="dest">Destination</label><input id="dest" placeholder="City, Country"></div>
-     <div><label for="start">From</label><input type="date" id="start"></div>
-     <div><label for="end">To</label><input type="date" id="end"></div>
-     <div><label for="pace">Pace</label><select id="pace"><option>Relaxed</option><option selected>Balanced</option><option>Packed</option></select></div>
-     <div><label for="budget">Budget</label><select id="budget"><option>Low cost</option><option selected>Mid-range</option><option>Comfort</option></select></div>
-     <div class="wide"><label for="likes">I like</label><input id="likes" placeholder="Food, temples, nature, shopping"></div>
+     <div class="wide"><label for="dest" data-t="dest">Destination</label><input id="dest" data-ph="destPh" placeholder="City, Country"></div>
+     <div><label for="start" data-t="from">From</label><input type="date" id="start"></div>
+     <div><label for="end" data-t="to">To</label><input type="date" id="end"></div>
+     <div><label for="pace" data-t="pace">Pace</label><select id="pace"><option value="Relaxed">Relaxed</option><option value="Balanced" selected>Balanced</option><option value="Packed">Packed</option></select></div>
+     <div><label for="budget" data-t="budget">Budget</label><select id="budget"><option value="Low cost">Low cost</option><option value="Mid-range" selected>Mid-range</option><option value="Comfort">Comfort</option></select></div>
+     <div class="wide"><label for="likes" data-t="likes">I like</label><input id="likes" data-ph="likesPh" placeholder="Food, temples, nature, shopping"></div>
     </form>
     <div class="btns">
-     <button type="button" class="go" id="aiDraft">Draft the plan with AI</button>
-     <button type="button" id="mkDays">Create days</button>
-     <button type="button" class="txt" id="clearTrip">Start over</button>
+     <button type="button" class="go" id="aiDraft" data-t="draft">Draft the plan with AI</button>
+     <button type="button" id="mkDays" data-t="mkDays">Create days</button>
+     <button type="button" class="txt" id="clearTrip" data-t="clear">Start over</button>
     </div>
     <p class="status" id="pstatus" role="status"></p>
-    <p class="label">Places to see</p>
+    <p class="label" data-t="stayBlock">Where I'm staying</p>
+    <div class="stay" id="stayRow">
+     <div><label for="sName" data-t="hotelName">Hotel</label><input id="sName"></div>
+     <div><label for="sPrice"><span data-t="perNight">Per night</span> (<span id="sCur">USD</span>)</label><input id="sPrice" type="number" min="0" step="1" inputmode="decimal"></div>
+     <div class="tot"><span id="sNights"></span><b id="sTotal">–</b></div>
+    </div>
+    <p class="note" id="stayHint" style="margin:0 0 24px"></p>
+    <p class="label" data-t="placesLabel">Places to see</p>
     <div class="ideas" id="ideas"></div>
     <div id="days"></div>
-    <p class="note" id="sampleNote">An example trip is loaded so you can see how it works. Start over to plan your own.</p>
+    <p class="note" id="sampleNote" data-t="sample">An example trip is loaded so you can see how it works. Start over to plan your own.</p>
    </div>
-   <div class="chat" aria-label="Trip assistant">
-    <header><h3>Ask anything</h3><p>The assistant can see your dates, places and plan.</p></header>
-    <div class="log" id="log"></div>
-    <div class="sugg" id="sugg"></div>
-    <form class="ask" id="askForm"><input id="q" placeholder="Where should I stay?" aria-label="Your question"><button class="go" type="submit">Ask</button></form>
+   <div class="side">
+    <div class="box">
+     <header><h3 data-t="conv">Currency converter</h3></header>
+     <div class="conv">
+      <div class="amt"><label for="cAmt" data-t="amount">Amount</label><input id="cAmt" type="number" min="0" step="any" value="1000" inputmode="decimal"></div>
+      <div><label for="cFrom" data-t="fromCur">From</label><select id="cFrom"></select></div>
+      <div><label for="cTo" data-t="toCur">To</label><select id="cTo"></select></div>
+      <output id="cOut">–</output>
+      <small id="cInfo"></small>
+     </div>
+    </div>
+    <div class="box chat" aria-label="Trip assistant">
+     <header><h3 data-t="chatTitle">Ask anything</h3><p data-t="chatSub">The assistant can see your dates, places, hotel and plan.</p></header>
+     <div class="log" id="log"></div>
+     <div class="sugg" id="sugg"></div>
+     <form class="ask" id="askForm"><input id="q" data-ph="qPh" placeholder="Where should I stay?" aria-label="Your question"><button class="go" type="submit" data-t="ask">Ask</button></form>
+    </div>
    </div>
   </div>
  </div>
@@ -196,8 +253,9 @@ footer p{margin:0 0 6px;max-width:80ch}
 
 <hr class="rule">
 <footer class="band"><div class="wrap">
- <p>Nine cities have built-in guides. Other cities are written by AI and can be wrong, so check opening hours, prices and entry rules before you go. Place photos come from Wikipedia; where none is found, a drawn print is shown instead.</p>
- <p>Atlas, a trip planner prototype</p>
+ <p data-t="foot1">Nine cities have built-in guides. Other cities are written by AI and can be wrong, so check opening hours, prices and entry rules before you go.</p>
+ <p><span data-t="foot3">Photos from Wikipedia and Wikimedia Commons. Exchange rates by</span> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>.</p>
+ <p data-t="foot2">Atlas, a trip planner</p>
 </div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsvectormap/1.5.0/js/jsvectormap.min.js"></script>
@@ -207,6 +265,7 @@ footer p{margin:0 0 6px;max-width:80ch}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=(name,kind,why,time)=>({name,kind,why,time});
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
 const COUNTRIES={
  TH:["Bangkok","Chiang Mai","Phuket","Krabi","Ayutthaya","Pattaya"],
@@ -246,7 +305,79 @@ const GUIDES={
   places:[P("Colosseum & Roman Forum","Ancient site","The heart of ancient Rome. Book ahead.","3 h"),P("Vatican Museums","Museum","Ends at the Sistine Chapel. Book ahead.","3 h"),P("St Peter's Basilica","Church","Climb the dome for the view.","1.5 h"),P("Pantheon","Ancient site","A 2,000-year-old dome, still standing.","45 min"),P("Trevi Fountain","Landmark","Go early morning to avoid crowds.","30 min"),P("Trastevere","Neighbourhood","Cobbled lanes and trattorias.","2–3 h")],
   todo:["Eat cacio e pepe and carbonara","Get gelato from a proper gelateria","Book the Borghese Gallery in advance","Watch sunset from the Pincio terrace"]}
 };
-const POPULAR=[["JP","Japan"],["TH","Thailand"],["FR","France"],["IT","Italy"],["KR","South Korea"],["US","United States"],["GB","United Kingdom"]];
+
+const S=(b,m,l,areas)=>({tiers:{budget:b,mid:m,lux:l},areas:areas.map(([name,why])=>({name,why}))});
+const STAYS={
+ "Bangkok":S([15,40],[50,120],[180,450],[["Sukhumvit","Nightlife, malls and the BTS Skytrain on your doorstep."],["Riverside","Grand river-view hotels, close to the old town by boat."],["Banglamphu","Budget stays around Khao San Road, walking distance to the Grand Palace."]]),
+ "Chiang Mai":S([12,30],[35,90],[130,350],[["Old City","Walk to temples and the Sunday Walking Street."],["Nimmanhaemin","Cafes, boutiques and modern hotels."],["Riverside","Quiet stays near the Night Bazaar."]]),
+ "Tokyo":S([40,90],[110,220],[350,900],[["Shinjuku","Biggest transport hub, endless food and nightlife."],["Shibuya","Central and lively, easy to reach most sights."],["Asakusa","Better value and a traditional feel near Senso-ji."]]),
+ "Kyoto":S([40,90],[110,250],[400,1000],[["Kyoto Station","Easiest for trains, airport links and day trips."],["Kawaramachi","Downtown restaurants, Nishiki Market and Gion nearby."],["Higashiyama","Ryokan near the temples, calm in the evening."]]),
+ "Paris":S([80,140],[160,300],[500,1200],[["Le Marais","Central, lively and full of small restaurants."],["Saint-Germain","The classic Left Bank, cafes and bookshops."],["Montmartre","Better value with a village feel, but hilly."]]),
+ "London":S([80,150],[170,320],[450,1100],[["South Bank","Walk to Westminster, Tate Modern and Borough Market."],["Kensington","Museums, Hyde Park and quiet streets."],["King's Cross","Great train links and good value."]]),
+ "New York":S([100,180],[220,400],[550,1300],[["Midtown","Near Times Square, Central Park and most subway lines."],["Lower Manhattan","Downtown, close to the Brooklyn Bridge and ferries."],["Williamsburg","Cheaper, with a local Brooklyn feel."]]),
+ "Seoul":S([30,70],[90,180],[250,600],[["Myeongdong","Shopping, street food and the airport bus."],["Hongdae","Young, lively nightlife and cafes."],["Jongno","Near the palaces and Insadong's traditional streets."]]),
+ "Rome":S([70,130],[150,280],[400,1000],[["Centro Storico","Walk to the Pantheon, Trevi Fountain and Piazza Navona."],["Trastevere","Charming lanes and the best dinners."],["Monti","Close to the Colosseum with good restaurants."]])
+};
+const POPULAR=["JP","TH","FR","IT","KR","US","GB"];
+const CCY={JP:"JPY",TH:"THB",FR:"EUR",IT:"EUR",ES:"EUR",DE:"EUR",NL:"EUR",PT:"EUR",GR:"EUR",AT:"EUR",IE:"EUR",BE:"EUR",FI:"EUR",HR:"EUR",GB:"GBP",US:"USD",KR:"KRW",CN:"CNY",HK:"HKD",TW:"TWD",SG:"SGD",MY:"MYR",ID:"IDR",VN:"VND",PH:"PHP",IN:"INR",AU:"AUD",NZ:"NZD",CA:"CAD",CH:"CHF",AE:"AED",TR:"TRY",MX:"MXN",BR:"BRL",EG:"EGP",ZA:"ZAR",KH:"KHR",LA:"LAK",MM:"MMK",NP:"NPR",LK:"LKR",MV:"MVR",SE:"SEK",NO:"NOK",DK:"DKK",CZ:"CZK",HU:"HUF",PL:"PLN",IS:"ISK",MA:"MAD",PE:"PEN",AR:"ARS",CL:"CLP",SA:"SAR",QA:"QAR",IL:"ILS",JO:"JOD",RU:"RUB"};
+const CURS=["USD","THB","EUR","GBP","JPY","KRW","CNY","HKD","TWD","SGD","MYR","IDR","VND","PHP","INR","AUD","NZD","CAD","CHF","AED"];
+const KIND_TH={Temple:"วัด",Shrine:"ศาลเจ้า",Church:"โบสถ์",Cathedral:"มหาวิหาร",Museum:"พิพิธภัณฑ์",Art:"ศิลปะ",Park:"สวนสาธารณะ",Nature:"ธรรมชาติ",Beach:"ชายหาด",Market:"ตลาด",Food:"อาหาร",Neighbourhood:"ย่าน",Landmark:"แลนด์มาร์ก",Viewpoint:"จุดชมวิว",Palace:"พระราชวัง",Castle:"ปราสาท","Ancient site":"โบราณสถาน",Shopping:"ช้อปปิ้ง"};
+
+/* ---------- language ---------- */
+const T={
+en:{explore:"Explore",plan:"Plan",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Choose a country on the map, then a city. Collect the places you like and turn them into a plan.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",translating:"Translating",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",enOnly:"This guide is shown in English.",stayTitle:"Where to stay",stayNote:"Typical price per night for a double room. Prices change with the season.",budgetT:"Budget",midT:"Mid-range",luxT:"Upscale",checkin:"Check in",checkout:"Check out",guests:"Guests",where:"Where",find:"Find hotels",map:"Map ↗",book:"Booking.com ↗",aiHotels:"Suggest hotels with AI",findingHotels:"Finding hotels",stayHere:"Stay here",staying:"Your hotel",aiHotelNote:"Prices are AI estimates. Check live prices before you book.",planTitle:"Your <em>trip</em>",dest:"Destination",destPh:"City, Country",from:"From",to:"To",pace:"Pace",budget:"Budget",likes:"I like",likesPh:"Food, temples, nature, shopping",Relaxed:"Relaxed",Balanced:"Balanced",Packed:"Packed","Low cost":"Low cost","Mid-range":"Mid-range",Comfort:"Comfort",draft:"Draft the plan with AI",mkDays:"Create days",clear:"Start over",stayBlock:"Where I'm staying",hotelName:"Hotel",perNight:"Per night",nightsN:"{n} nights",total:"Total",noStay:"Pick a hotel with “Stay here” in a city guide, or type one in.",placesLabel:"Places to see",ideasEmpty:"Press “Add to trip” on any place to collect it here.",sample:"An example trip is loaded so you can see how it works. Start over to plan your own.",day:"Day",nothing:"Nothing planned yet.",addPh:"Add an activity",add:"Add",Morning:"Morning",Afternoon:"Afternoon",Evening:"Evening",noDays:"Choose dates, then create days or let AI draft them.",needDates:"Choose a start date and an end date on or after it.",maxDays:"Plans are limited to 21 days.",needDest:"Add a destination first.",drafting:"Drafting your days",draftReady:"Draft ready. Edit anything, or ask the assistant to change it.",cleared:"Cleared. Pick a destination and dates to begin.",conv:"Currency converter",amount:"Amount",fromCur:"From",toCur:"To",rateLine:"1 {a} = {r} {b}. Rates update once a day.",noRates:"Exchange rates could not load, so prices are shown in USD.",chatTitle:"Ask anything",chatSub:"The assistant can see your dates, places, hotel and plan.",chatEmpty:"Hotels, transport, food, weather, costs, or changes to the plan.",qPh:"Where should I stay?",ask:"Ask",sugg:["Where should I stay?","What should I pack?","Make day 2 more relaxed","Local food to try","Getting from the airport"],errNone:"AI is not set up yet. Add your API key (see the setup guide).",errBusy:"AI is busy. Wait a minute and try again.",errNet:"No connection. Check your internet and try again.",errGen:"AI could not answer that. Try again.",foot1:"Nine cities have built-in guides. Other cities are written by AI and can be wrong, so check opening hours, prices and entry rules before you go.",foot2:"Atlas, a trip planner",foot3:"Photos from Wikipedia and Wikimedia Commons. Exchange rates by"},
+th:{explore:"สำรวจ",plan:"วางแผน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ที่ชอบไว้ แล้วเปลี่ยนเป็นแผนเที่ยวรายวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",translating:"กำลังแปลเป็นภาษาไทย",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",enOnly:"ข้อมูลเมืองนี้แสดงเป็นภาษาอังกฤษ",stayTitle:"ที่พัก",stayNote:"ราคาโดยประมาณต่อคืนสำหรับห้องคู่ ราคาเปลี่ยนตามฤดูกาล",budgetT:"ประหยัด",midT:"ระดับกลาง",luxT:"หรู",checkin:"เช็กอิน",checkout:"เช็กเอาต์",guests:"ผู้เข้าพัก",where:"ย่าน",find:"ค้นหาโรงแรม",map:"แผนที่ ↗",book:"Booking.com ↗",aiHotels:"ให้ AI แนะนำโรงแรม",findingHotels:"กำลังหาโรงแรม",stayHere:"พักที่นี่",staying:"โรงแรมของคุณ",aiHotelNote:"ราคาเป็นการประมาณโดย AI ควรเช็กราคาจริงก่อนจอง",planTitle:"ทริป<em>ของคุณ</em>",dest:"จุดหมาย",destPh:"เมือง, ประเทศ",from:"วันไป",to:"วันกลับ",pace:"จังหวะการเที่ยว",budget:"งบประมาณ",likes:"ฉันชอบ",likesPh:"อาหาร วัด ธรรมชาติ ช้อปปิ้ง",Relaxed:"สบาย ๆ",Balanced:"พอดี",Packed:"แน่น","Low cost":"ประหยัด","Mid-range":"ปานกลาง",Comfort:"สบาย",draft:"ให้ AI ร่างแผน",mkDays:"สร้างวัน",clear:"เริ่มใหม่",stayBlock:"ที่พักของฉัน",hotelName:"ชื่อที่พัก",perNight:"ต่อคืน",nightsN:"{n} คืน",total:"รวม",noStay:"กด “พักที่นี่” ในข้อมูลเมือง หรือพิมพ์ชื่อที่พักเอง",placesLabel:"สถานที่ที่อยากไป",ideasEmpty:"กด “เพิ่มในทริป” ที่สถานที่ใดก็ได้เพื่อเก็บไว้ที่นี่",sample:"นี่คือทริปตัวอย่าง กดเริ่มใหม่เพื่อวางแผนของคุณเอง",day:"วันที่",nothing:"ยังไม่มีแผน",addPh:"เพิ่มกิจกรรม",add:"เพิ่ม",Morning:"เช้า",Afternoon:"บ่าย",Evening:"เย็น",noDays:"เลือกวันที่ แล้วกดสร้างวัน หรือให้ AI ร่างแผน",needDates:"เลือกวันไปและวันกลับ โดยวันกลับต้องไม่ก่อนวันไป",maxDays:"วางแผนได้สูงสุด 21 วัน",needDest:"ใส่จุดหมายก่อน",drafting:"กำลังร่างแผน",draftReady:"ร่างเสร็จแล้ว แก้ไขได้ตามต้องการ หรือถามผู้ช่วยให้ปรับ",cleared:"ล้างแล้ว เลือกจุดหมายและวันที่เพื่อเริ่ม",conv:"แปลงสกุลเงิน",amount:"จำนวน",fromCur:"จาก",toCur:"เป็น",rateLine:"1 {a} = {r} {b} อัตราอัปเดตวันละครั้ง",noRates:"โหลดอัตราแลกเปลี่ยนไม่ได้ จึงแสดงราคาเป็น USD",chatTitle:"ถามได้ทุกเรื่อง",chatSub:"ผู้ช่วยเห็นวันที่ สถานที่ โรงแรม และแผนของคุณ",chatEmpty:"ที่พัก การเดินทาง อาหาร อากาศ ค่าใช้จ่าย หรือขอให้ปรับแผน",qPh:"ควรพักแถวไหนดี?",ask:"ถาม",sugg:["ควรพักแถวไหน?","ควรเตรียมอะไรไปบ้าง?","ทำให้วันที่ 2 สบายขึ้น","อาหารท้องถิ่นที่ต้องลอง","เดินทางจากสนามบินยังไง?"],errNone:"ยังไม่ได้ตั้งค่า AI ให้ใส่ API key ตามคู่มือ",errBusy:"AI ไม่ว่าง รอสักครู่แล้วลองใหม่",errNet:"ไม่มีการเชื่อมต่ออินเทอร์เน็ต ลองใหม่อีกครั้ง",errGen:"AI ตอบไม่ได้ ลองใหม่อีกครั้ง",foot1:"มีข้อมูลในตัวเว็บ 9 เมือง เมืองอื่นเขียนโดย AI และอาจผิดพลาด ควรตรวจสอบเวลาเปิด ราคา และกฎการเข้าประเทศก่อนเดินทาง",foot2:"Atlas เว็บวางแผนเที่ยว",foot3:"ภาพจาก Wikipedia และ Wikimedia Commons อัตราแลกเปลี่ยนจาก"}
+};
+let lang=LS.get('atlas-lang',(navigator.language||'').startsWith('th')?'th':'en');
+const t=(k,v)=>{let s=(T[lang]&&T[lang][k]!==undefined)?T[lang][k]:(T.en[k]!==undefined?T.en[k]:k);if(v)for(const x in v)s=String(s).replace('{'+x+'}',v[x]);return s};
+const loc=()=>lang==='th'?'th-TH':'en-GB';
+let dn=null;
+const cname=code=>{try{return (dn&&dn.of(code))||code}catch(e){return code}};
+const kindL=k=>lang==='th'?(KIND_TH[k]||k):k;
+const langLine=()=>lang==='th'?' Write every text value in Thai (keep "name" values and "kind" categories in English).':'';
+
+function applyStatic(){
+  document.documentElement.lang=lang;
+  try{dn=new Intl.DisplayNames([lang],{type:'region'})}catch(e){dn=null}
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
+  document.querySelectorAll('[data-th]').forEach(el=>el.innerHTML=t(el.dataset.th));
+  document.querySelectorAll('[data-ph]').forEach(el=>el.placeholder=t(el.dataset.ph));
+  ['pace','budget'].forEach(id=>[...$(id).options].forEach(o=>o.textContent=t(o.value)));
+  $('popular').innerHTML=POPULAR.map(c=>'<button type="button" data-c="'+c+'"'+(c===current.code?' class="on"':'')+'>'+esc(cname(c))+'</button>').join('');
+  $('sugg').innerHTML=t('sugg').map(s=>'<button type="button">'+esc(s)+'</button>').join('');
+  $('lang').value=lang;
+}
+
+/* ---------- currency ---------- */
+let rates=LS.get('atlas-rates',null);
+let cur=LS.get('atlas-cur',lang==='th'?'THB':'USD');
+const rateOf=c=>c==='USD'?1:(rates&&rates.rates&&rates.rates[c]);
+const showCur=()=>rateOf(cur)?cur:'USD';
+function fmtMoney(v,c){const d=v>=10||['JPY','KRW','VND','IDR','KHR','LAK','CLP','HUF','ISK'].includes(c)?0:2;try{return new Intl.NumberFormat(loc(),{style:'currency',currency:c,minimumFractionDigits:d,maximumFractionDigits:d}).format(v)}catch(e){return Math.round(v)+' '+c}}
+const money=usd=>{const c=showCur();return fmtMoney(usd*rateOf(c),c)};
+const moneyR=(a,b)=>{const c=showCur(),r=rateOf(c);return fmtMoney(a*r,c)+' – '+fmtMoney(b*r,c)};
+function fillCurSelects(){
+  const list=CURS.filter(c=>c==='USD'||!rates||rateOf(c));
+  const opts=list.map(c=>'<option value="'+c+'">'+c+'</option>').join('');
+  $('cur').innerHTML=opts;$('cur').value=showCur();
+  const f=$('cFrom').value||'USD',to=$('cTo').value||(showCur()==='USD'?'THB':showCur());
+  $('cFrom').innerHTML=opts;$('cTo').innerHTML=opts;$('cFrom').value=f;$('cTo').value=list.includes(to)?to:'THB';
+}
+async function loadRates(){
+  const fresh=rates&&rates.at&&Date.now()-rates.at<6*3600e3;
+  if(!fresh){
+    try{const r=await fetch('/api/rates');if(r.ok){const j=await r.json();if(j&&j.rates){rates={rates:j.rates,updated:j.updated||'',at:Date.now()};LS.set('atlas-rates',rates)}}}catch(e){}
+  }
+  fillCurSelects();convert();rerenderMoney();
+}
+function convert(){
+  const a=parseFloat($('cAmt').value)||0,f=$('cFrom').value,to=$('cTo').value,rf=rateOf(f),rt=rateOf(to);
+  if(!rf||!rt){$('cOut').textContent='–';$('cInfo').textContent=t('noRates');return}
+  $('cOut').textContent=fmtMoney(a/rf*rt,to);
+  const one=rt/rf;$('cInfo').textContent=t('rateLine',{a:f,r:one>=100?one.toFixed(0):one>=1?one.toFixed(2):one.toFixed(4),b:to});
+}
+['cAmt','cFrom','cTo'].forEach(id=>$(id).addEventListener('input',convert));
+$('cur').addEventListener('change',()=>{cur=$('cur').value;LS.set('atlas-cur',cur);rerenderMoney()});
 
 /* ---------- postcard prints ---------- */
 const PAL=[["#e8e3f3","#3a2d8c","#c4b8ec"],["#f5e2d6","#a83a1c","#e6b096"],["#dbebe8","#1d5a53","#a3cfc7"],["#f1ebcd","#5a4a10","#d8ca86"],["#e0e7f4","#1d3887","#a9b9e4"],["#eedfe5","#77204a","#d9abbd"]];
@@ -281,13 +412,12 @@ function art(name,kind){
   return '<svg class="art" viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of '+esc(name)+'">'+f+'</svg>';
 }
 
-let dn=null;try{dn=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
-const cname=code=>{try{return (dn&&dn.of(code))||code}catch(e){return code}};
+
 const cache={};
 let current={code:'JP',city:'Kyoto'};
-let map=null;
+let map=null,guideState=null;
 
-/* AI goes through this site's own server function (functions/api/ai.js), which holds the API key */
+/* ---------- AI (through this site's /api/ai) ---------- */
 async function callAI(messages){
   let r;
   try{r=await fetch('/api/ai',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({messages})})}catch(e){throw{code:'network'}}
@@ -297,61 +427,63 @@ async function callAI(messages){
   const j=await r.json();return String(j.text||'');
 }
 async function askJSON(prompt){
-  const t=await callAI([{role:'user',content:prompt}]);
-  const a=t.indexOf('{'),b=t.lastIndexOf('}');
-  return JSON.parse(t.slice(a,b+1));
+  const s=await callAI([{role:'user',content:prompt}]);
+  const a=s.indexOf('{'),b=s.lastIndexOf('}');
+  return JSON.parse(s.slice(a,b+1));
 }
-const aiErr=e=>e&&e.code==='none'?'AI is not set up yet. Add your API key (see the setup guide).':e&&e.code==='rate_limited'?'AI is busy. Wait a minute and try again.':e&&e.code==='network'?'No connection. Check your internet and try again.':'AI could not answer that. Try again.';
+const aiErr=e=>t(e&&e.code==='none'?'errNone':e&&e.code==='rate_limited'?'errBusy':e&&e.code==='network'?'errNet':'errGen');
 
-/* real photos from Wikipedia, with the drawn print as fallback */
+/* ---------- Wikipedia photos ---------- */
 const photoCache={};
-async function wikiPhoto(q){
-  if(q in photoCache)return photoCache[q];
-  const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize=800&gsrsearch='+encodeURIComponent(q);
-  let res=null;
-  try{const j=await (await fetch(u)).json();const pg=j.query&&Object.values(j.query.pages||{})[0];if(pg&&pg.thumbnail&&/^https:\/\//.test(pg.thumbnail.source))res={src:pg.thumbnail.source,url:pg.fullurl,title:pg.title}}catch(e){}
-  photoCache[q]=res;return res;
+async function wikiPhoto(q,size){
+  const key=q+'|'+size;if(key in photoCache)return photoCache[key];
+  const u='https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&prop=pageimages|info&inprop=url&piprop=thumbnail&pithumbsize='+size+'&gsrsearch='+encodeURIComponent(q);
+  const p=fetch(u).then(r=>r.json()).then(j=>{const pg=j.query&&Object.values(j.query.pages||{})[0];return pg&&pg.thumbnail&&/^https:\/\//.test(pg.thumbnail.source)?{src:pg.thumbnail.source,url:pg.fullurl,title:pg.title}:null}).catch(()=>null);
+  photoCache[key]=p;return p;
 }
-function loadPhotos(places,city){
-  document.querySelectorAll('#guide .pic').forEach(async el=>{
-    const p=places[+el.dataset.i];if(!p)return;
-    const r=await wikiPhoto(p.name+' '+city);
-    if(!r||!el.isConnected)return;
-    const img=new Image();img.alt=p.name;img.loading='lazy';img.className='art';
-    img.onload=()=>{el.textContent='';const a=document.createElement('a');a.href=r.url;a.target='_blank';a.rel='noopener';a.title='Photo from Wikipedia: '+r.title;a.appendChild(img);el.appendChild(a)};
-    img.src=r.src;
+function putPhoto(el,r,alt){
+  if(!r||!el.isConnected)return;
+  const img=document.createElement('img');img.alt=alt;img.decoding='async';
+  img.onload=()=>{if(!el.isConnected)return;el.querySelectorAll('svg,img').forEach(x=>x!==img&&x.remove());img.classList.add('in')};
+  img.onerror=()=>img.remove();
+  el.prepend(img);img.src=r.src;
+}
+function loadPhotos(){
+  document.querySelectorAll('#guide [data-photo]').forEach(async el=>{
+    const r=await wikiPhoto(el.dataset.photo,+el.dataset.size||800);
+    putPhoto(el,r,el.dataset.alt||'');
+    const cr=el.querySelector('.credit');if(cr&&r){cr.href=r.url;cr.hidden=false}
   });
 }
 
 /* ---------- Explore ---------- */
-$('popular').innerHTML=POPULAR.map(([c,n])=>'<button type="button" data-c="'+c+'">'+n+'</button>').join('');
 $('popular').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)selectCountry(b.dataset.c,true)});
 
 function selectCountry(code,fromUI){
-  current={code,city:null};
+  current={code,city:null};guideState=null;
   try{if(map){map.clearSelectedRegions();map.setSelectedRegions([code])}}catch(e){}
   document.querySelectorAll('#popular button').forEach(c=>c.classList.toggle('on',c.dataset.c===code));
   $('cname').textContent=cname(code);
   renderCities();
-  $('guide').innerHTML='<p class="empty">Choose a city to open its page.</p>';
+  $('guide').innerHTML='<p class="empty">'+esc(t('chooseCity'))+'</p>';
   if(fromUI)$('cname').scrollIntoView({behavior:'smooth',block:'center'});
 }
-
 async function renderCities(){
   const code=current.code,list=$('cities');
   if(COUNTRIES[code]){drawCities(COUNTRIES[code].map(n=>({name:n})));return}
-  if(cache['c:'+code]){drawCities(cache['c:'+code]);return}
-  $('chint').textContent='Finding popular cities';
-  list.innerHTML='<li class="muted"><span class="spin"></span></li>';
+  const key='c:'+code+':'+lang;
+  if(cache[key]){drawCities(cache[key]);return}
+  $('chint').textContent=t('finding');
+  list.innerHTML='<li><span class="spin"></span></li>';
   try{
-    const r=await askJSON('List the 8 places tourists most often visit in '+cname(code)+' (cities, towns or islands). Return only JSON: {"cities":[{"name":"","why":"under 8 words"}]}');
+    const r=await askJSON('List the 8 places tourists most often visit in '+cname(code)+' (cities, towns or islands). Return only JSON: {"cities":[{"name":"name in English","why":"under 8 words'+(lang==='th'?', in Thai':'')+'"}]}');
     if(current.code!==code)return;
     const cs=(r.cities||[]).slice(0,10).map(c=>({name:String(c.name||''),why:String(c.why||'')})).filter(c=>c.name);
-    cache['c:'+code]=cs;drawCities(cs);
-  }catch(e){if(current.code!==code)return;list.innerHTML='';$('chint').textContent=aiErr(e)+' You can still type a city below.'}
+    cache[key]=cs;drawCities(cs);
+  }catch(e){if(current.code!==code)return;list.innerHTML='';$('chint').textContent=aiErr(e)}
 }
 function drawCities(cs){
-  $('chint').textContent='Cities';
+  $('chint').textContent=t('cities');
   $('cities').innerHTML=cs.map(c=>'<li><button type="button" data-city="'+esc(c.name)+'" title="'+esc(c.why||'')+'"'+(c.name===current.city?' class="on"':'')+'>'+esc(c.name)+'</button></li>').join('');
 }
 $('cities').addEventListener('click',e=>{const b=e.target.closest('[data-city]');if(b)openCity(b.dataset.city,true)});
@@ -360,65 +492,146 @@ $('addcity').addEventListener('submit',e=>{e.preventDefault();const v=$('cityIn'
 async function openCity(city,fromUI){
   current.city=city;
   document.querySelectorAll('#cities [data-city]').forEach(b=>b.classList.toggle('on',b.dataset.city===city));
-  const g=$('guide'),key='g:'+current.code+':'+city;
+  const g=$('guide'),code=current.code,key='g:'+code+':'+city+':'+lang;
   if(fromUI)$('guideBand').scrollIntoView({behavior:'smooth',block:'start'});
-  if(GUIDES[city]&&COUNTRIES[current.code]){renderGuide(GUIDES[city],city,false);return}
-  if(cache[key]){renderGuide(cache[key],city,true);return}
-  g.innerHTML='<p class="empty"><span class="spin"></span>Writing a page on '+esc(city)+'</p>';
+  if(GUIDES[city]&&COUNTRIES[code]){
+    const base={...GUIDES[city],stay:STAYS[city]};
+    if(lang==='en'){guideState={g:base,city,isAI:false};renderGuide();return}
+    const tr=cache['tr:'+city]||LS.get('atlas-tr-'+city,null);
+    guideState={g:tr?mergeTr(base,tr):base,city,isAI:false,enOnly:!tr};renderGuide();
+    if(!tr)translateBuiltIn(city,base);
+    return;
+  }
+  if(cache[key]){guideState={g:cache[key],city,isAI:true};renderGuide();return}
+  g.innerHTML='<p class="empty"><span class="spin"></span>'+esc(t('writing'))+' '+esc(city)+'</p>';
   try{
-    const r=await askJSON('You are a careful travel guide. Write a guide to '+city+', '+cname(current.code)+' for a first-time visitor. Return only JSON: {"summary":"one sentence","bestTime":"short","gettingAround":"short","places":[{"name":"","kind":"one of: Temple, Shrine, Church, Museum, Park, Nature, Beach, Market, Food, Neighbourhood, Landmark, Viewpoint, Palace","why":"one sentence","time":"e.g. 2 h"}],"todo":["short tip"]}. Give 8 places and 4 todo items. Only name real places you are confident exist.');
+    const r=await askJSON('You are a careful travel guide. Write a guide to '+city+', '+cname(code)+' for a first-time visitor. Return only JSON: {"summary":"one sentence","bestTime":"short","gettingAround":"short","places":[{"name":"","kind":"one of: Temple, Shrine, Church, Museum, Park, Nature, Beach, Market, Food, Neighbourhood, Landmark, Viewpoint, Palace","why":"one sentence","time":"e.g. 2 h"}],"todo":["short tip"],"stay":{"tiers":{"budget":[lowUSD,highUSD],"mid":[lowUSD,highUSD],"lux":[lowUSD,highUSD]},"areas":[{"name":"area name in English","why":"one sentence"}]}}. Give 8 places, 4 todo items and 3 areas to stay. Tiers are typical nightly prices in US dollars for a double room. Only name real places you are confident exist.'+langLine());
     if(current.city!==city)return;
-    const clean={summary:String(r.summary||''),bestTime:String(r.bestTime||''),gettingAround:String(r.gettingAround||''),places:(r.places||[]).slice(0,10).map(p=>P(String(p.name||''),String(p.kind||''),String(p.why||''),String(p.time||''))).filter(p=>p.name),todo:(r.todo||[]).slice(0,6).map(String)};
-    cache[key]=clean;renderGuide(clean,city,true);
+    const st=r.stay||{},ti=st.tiers||{},rng=x=>Array.isArray(x)&&x.length===2&&x.every(n=>isFinite(+n))?[+x[0],+x[1]]:null;
+    const clean={summary:String(r.summary||''),bestTime:String(r.bestTime||''),gettingAround:String(r.gettingAround||''),
+      places:(r.places||[]).slice(0,10).map(p=>P(String(p.name||''),String(p.kind||''),String(p.why||''),String(p.time||''))).filter(p=>p.name),
+      todo:(r.todo||[]).slice(0,6).map(String),
+      stay:{tiers:{budget:rng(ti.budget),mid:rng(ti.mid),lux:rng(ti.lux)},areas:(st.areas||[]).slice(0,4).map(a=>({name:String(a.name||''),why:String(a.why||'')})).filter(a=>a.name)}};
+    cache[key]=clean;guideState={g:clean,city,isAI:true};renderGuide();
   }catch(e){if(current.city===city)g.innerHTML='<p class="empty">'+esc(aiErr(e))+'</p>'}
 }
+function mergeTr(base,tr){
+  const g=JSON.parse(JSON.stringify(base));
+  if(tr.s)g.summary=tr.s;if(tr.b)g.bestTime=tr.b;if(tr.g)g.gettingAround=tr.g;
+  (tr.w||[]).forEach((w,i)=>{if(g.places[i]&&w)g.places[i].why=w});
+  (tr.tm||[]).forEach((w,i)=>{if(g.places[i]&&w)g.places[i].time=w});
+  if(Array.isArray(tr.t)&&tr.t.length)g.todo=tr.t;
+  (tr.a||[]).forEach((w,i)=>{if(g.stay&&g.stay.areas[i]&&w)g.stay.areas[i].why=w});
+  return g;
+}
+async function translateBuiltIn(city,base){
+  const src={s:base.summary,b:base.bestTime,g:base.gettingAround,w:base.places.map(p=>p.why),tm:base.places.map(p=>p.time),t:base.todo,a:(base.stay?base.stay.areas:[]).map(a=>a.why)};
+  try{
+    const tr=await askJSON('Translate every string in this JSON into natural Thai for travellers. Keep the same keys and array lengths. Return only JSON.\n'+JSON.stringify(src));
+    cache['tr:'+city]=tr;LS.set('atlas-tr-'+city,tr);
+    if(lang==='th'&&current.city===city&&guideState&&!guideState.isAI){guideState={g:mergeTr(base,tr),city,isAI:false};renderGuide()}
+  }catch(e){}
+}
 
-function renderGuide(g,city,isAI){
-  const where=city+', '+cname(current.code);
-  const photo=p=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(p+' '+city);
+function bookUrl(q){
+  let u='https://www.booking.com/searchresults.html?ss='+encodeURIComponent(q)+'&group_adults='+(+$('hGuests')?.value||2);
+  const ci=$('hIn')?.value,co=$('hOut')?.value;if(ci&&co&&co>ci)u+='&checkin='+ci+'&checkout='+co;
+  return u;
+}
+const mapUrl=q=>'https://www.google.com/maps/search/'+encodeURIComponent(q);
+
+function renderGuide(){
+  if(!guideState)return;
+  const {g,city,isAI,enOnly}=guideState,code=current.code,where=city+', '+cname(code);
+  const lc=CCY[code],sc=showCur();
+  let curFact='';
+  if(lc){let nm=lc;try{nm=new Intl.DisplayNames([lang],{type:'currency'}).of(lc)}catch(e){}
+    const r1=rateOf(sc),r2=rateOf(lc);curFact='<div><span>'+esc(t('localCur'))+'</span>'+esc(nm)+(r1&&r2&&sc!==lc?' · 1 '+sc+' = '+esc((r2/r1)>=100?(r2/r1).toFixed(0):(r2/r1).toFixed(2))+' '+lc:'')+'</div>'}
+  const sameTrip=trip.dest===where,ci=sameTrip&&trip.start?trip.start:'',co=sameTrip&&trip.end?trip.end:'';
+  const st=g.stay;
+  let stayHtml='';
+  if(st){
+    const tiers=[['budgetT',st.tiers.budget],['midT',st.tiers.mid],['luxT',st.tiers.lux]].filter(x=>x[1]);
+    stayHtml='<div class="sec"><h3>'+esc(t('stayTitle'))+'</h3></div>'+
+     '<form class="search" id="hForm"><div class="wide"><label for="hWhere">'+esc(t('where'))+'</label><input id="hWhere" value="'+esc(city)+'"></div>'+
+     '<div><label for="hIn">'+esc(t('checkin'))+'</label><input type="date" id="hIn" value="'+esc(ci)+'"></div>'+
+     '<div><label for="hOut">'+esc(t('checkout'))+'</label><input type="date" id="hOut" value="'+esc(co)+'"></div>'+
+     '<div><label for="hGuests">'+esc(t('guests'))+'</label><select id="hGuests">'+[1,2,3,4,5,6].map(n=>'<option'+(n===2?' selected':'')+'>'+n+'</option>').join('')+'</select></div>'+
+     '<a class="go" id="hFind" href="#" target="_blank" rel="noopener">'+esc(t('find'))+'</a></form>'+
+     (tiers.length?'<div class="tiers">'+tiers.map(([k,r])=>'<div><span>'+esc(t(k))+'</span><b data-usd="'+r[0]+','+r[1]+'">'+esc(moneyR(r[0],r[1]))+'</b></div>').join('')+'</div><p class="note" style="margin-top:4px">'+esc(t('stayNote'))+'</p>':'')+
+     '<div class="places">'+st.areas.map((a,i)=>'<article class="card"><div class="pic" data-photo="'+esc(a.name+' '+city)+'" data-alt="'+esc(a.name)+'">'+art(a.name,'Neighbourhood')+'</div><div class="meta"><span>'+esc(kindL('Neighbourhood'))+'</span><span></span></div><h4>'+esc(a.name)+'</h4><p>'+esc(a.why)+'</p><div class="acts"><a data-book="'+esc(a.name+', '+city)+'" href="'+bookUrl(a.name+', '+city)+'" target="_blank" rel="noopener">'+esc(t('book'))+'</a><a href="'+mapUrl('hotels in '+a.name+' '+city)+'" target="_blank" rel="noopener">'+esc(t('map'))+'</a></div></article>').join('')+'</div>'+
+     '<button type="button" id="aiHotels">'+esc(t('aiHotels'))+'</button><div id="hotelList"></div>';
+  }
   $('guide').innerHTML=
-   '<div class="ghead"><div><p class="label">'+esc(cname(current.code))+'</p><h2>'+esc(city)+'</h2><p>'+esc(g.summary)+'</p></div>'+
-   '<button class="go" type="button" id="planHere">Plan a trip here</button></div>'+
-   '<div class="facts"><div><span>Best time to go</span>'+esc(g.bestTime)+'</div><div><span>Getting around</span>'+esc(g.gettingAround)+'</div></div>'+
-   '<div class="places">'+g.places.map((p,i)=>'<article class="card"><div class="pic" data-i="'+i+'">'+art(p.name,p.kind)+'</div><div class="meta"><span>'+esc(p.kind)+'</span><span>'+esc(p.time)+'</span></div><h3>'+esc(p.name)+'</h3><p>'+esc(p.why)+'</p><div class="acts"><button class="txt" type="button" data-add="'+i+'">Add to trip</button><a href="'+photo(p.name)+'" target="_blank" rel="noopener">Photos ↗</a></div></article>').join('')+'</div>'+
-   '<p class="label">Also worth doing</p><ul class="todo">'+g.todo.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+
-   '<p class="note">'+(isAI?'Written by AI. Check details before you go.':'Built-in guide. Check opening times before you go.')+' Photos from Wikipedia; tap one to see its source and licence.</p>';
-  loadPhotos(g.places,city);
+   '<div class="cover" data-photo="'+esc(city+' '+cname(code))+'" data-size="1600" data-alt="'+esc(city)+'">'+art(city,'Landmark')+'<div class="shade"></div><a class="credit" target="_blank" rel="noopener" hidden>Wikipedia</a>'+
+   '<div class="cap"><div><p>'+esc(cname(code))+'</p><h2>'+esc(city)+'</h2></div><button class="go" type="button" id="planHere">'+esc(t('planHere'))+'</button></div></div>'+
+   '<p class="lede">'+esc(g.summary)+'</p>'+
+   '<div class="facts"><div><span>'+esc(t('best'))+'</span>'+esc(g.bestTime)+'</div><div><span>'+esc(t('around'))+'</span>'+esc(g.gettingAround)+'</div>'+curFact+'</div>'+
+   '<div class="sec"><h3>'+esc(t('places'))+'</h3></div>'+
+   '<div class="places">'+g.places.map((p,i)=>'<article class="card"><div class="pic" data-photo="'+esc(p.name+' '+city)+'" data-alt="'+esc(p.name)+'">'+art(p.name,p.kind)+'</div><div class="meta"><span>'+esc(kindL(p.kind))+'</span><span>'+esc(p.time)+'</span></div><h4>'+esc(p.name)+'</h4><p>'+esc(p.why)+'</p><div class="acts"><button class="txt" type="button" data-add="'+i+'">'+esc(t('addTrip'))+'</button><a href="'+mapUrl(p.name+' '+city)+'" target="_blank" rel="noopener">'+esc(t('map'))+'</a></div></article>').join('')+'</div>'+
+   stayHtml+
+   '<div class="sec"><h3>'+esc(t('alsoDo'))+'</h3></div><ul class="todo">'+g.todo.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
+   '<p class="note">'+esc(t(isAI?'noteAI':'noteBuilt'))+(enOnly?' '+esc(t('enOnly')):'')+'</p>';
   $('planHere').onclick=()=>{setDest(where);$('plan').scrollIntoView({behavior:'smooth'})};
   $('guide').querySelectorAll('[data-add]').forEach(b=>{
     const p=g.places[+b.dataset.add];
-    if(trip.dest===where&&trip.ideas.includes(p.name)){b.textContent='Added';b.disabled=true}
-    b.onclick=()=>{
-      if(trip.dest!==where)setDest(where);
-      if(!trip.ideas.includes(p.name)){trip.ideas.push(p.name);save();renderIdeas()}
-      b.textContent='Added';b.disabled=true;
-    };
+    if(trip.dest===where&&trip.ideas.includes(p.name)){b.textContent=t('added');b.disabled=true}
+    b.onclick=()=>{if(trip.dest!==where)setDest(where);if(!trip.ideas.includes(p.name)){trip.ideas.push(p.name);save();renderIdeas()}b.textContent=t('added');b.disabled=true};
   });
+  if(st){
+    const upd=()=>{$('hFind').href=bookUrl($('hWhere').value||city);document.querySelectorAll('#guide [data-book]').forEach(a=>a.href=bookUrl(a.dataset.book));document.querySelectorAll('#hotelList [data-hb]').forEach(a=>a.href=bookUrl(a.dataset.hb))};
+    $('hForm').addEventListener('input',upd);$('hForm').addEventListener('submit',e=>e.preventDefault());upd();
+    $('aiHotels').onclick=()=>suggestHotels(city,where);
+    if(guideState.hotels)drawHotels(guideState.hotels,where);
+  }
+  loadPhotos();
+}
+
+async function suggestHotels(city,where){
+  const btn=$('aiHotels'),box=$('hotelList');btn.disabled=true;
+  box.innerHTML='<p class="note"><span class="spin"></span>'+esc(t('findingHotels'))+'</p>';
+  try{
+    const r=await askJSON('Suggest 6 real, well-reviewed hotels in '+where+': 2 budget, 2 mid-range and 2 upscale. Return only JSON: {"hotels":[{"name":"","area":"","tier":"budget|mid|lux","priceUSD":typical nightly price for a double room as a number,"why":"one sentence"}]}. Only name hotels you are confident exist.'+langLine());
+    const hs=(r.hotels||[]).slice(0,8).map(h=>({name:String(h.name||''),area:String(h.area||''),tier:['budget','mid','lux'].includes(h.tier)?h.tier:'mid',usd:Math.max(0,+h.priceUSD||0),why:String(h.why||'')})).filter(h=>h.name);
+    if(guideState&&guideState.city===city){guideState.hotels=hs;drawHotels(hs,where)}
+  }catch(e){box.innerHTML='<p class="note">'+esc(aiErr(e))+'</p>'}
+  if($('aiHotels'))$('aiHotels').disabled=false;
+}
+function drawHotels(hs,where){
+  const box=$('hotelList');if(!box)return;
+  box.innerHTML='<div class="hlist">'+hs.map((h,i)=>'<div class="hotel"><h5>'+esc(h.name)+'</h5><span class="price" data-usd1="'+h.usd+'">'+(h.usd?esc(money(h.usd)):'')+'</span><p>'+esc(t(h.tier==='lux'?'luxT':h.tier==='budget'?'budgetT':'midT'))+(h.area?' · '+esc(h.area):'')+'. '+esc(h.why)+'</p><div class="acts">'+
+   (trip.stay&&trip.stay.name===h.name&&trip.dest===where?'<span class="note" style="margin:0">'+esc(t('staying'))+'</span>':'<button class="txt" type="button" data-stay="'+i+'">'+esc(t('stayHere'))+'</button>')+
+   '<a data-hb="'+esc(h.name+', '+where)+'" href="'+bookUrl(h.name+', '+where)+'" target="_blank" rel="noopener">'+esc(t('book'))+'</a></div></div>').join('')+'</div><p class="note">'+esc(t('aiHotelNote'))+'</p>';
+  box.querySelectorAll('[data-stay]').forEach(b=>b.onclick=()=>{const h=hs[+b.dataset.stay];if(trip.dest!==where)setDest(where);trip.stay={name:h.name,usd:h.usd};save();renderStay();drawHotels(hs,where)});
 }
 
 function setDest(where){
-  if(trip.dest&&trip.dest!==where){trip.ideas=[];trip.days.forEach(d=>{d.items=[];d.title=''});trip.chat=[];renderChat()}
+  if(trip.dest&&trip.dest!==where){trip.ideas=[];trip.days.forEach(d=>{d.items=[];d.title=''});trip.chat=[];trip.stay=null;renderChat()}
   trip.dest=where;trip.sample=false;$('dest').value=where;save();renderPlan();
 }
 
 /* map + search */
 function cssColor(v){const d=document.createElement('i');d.style.color='var('+v+')';document.body.appendChild(d);const c=getComputedStyle(d).color;d.remove();return c}
+let mapCodes=[];
 function initMap(){
-  if(typeof window.jsVectorMap!=='function'){$('map').style.display='none';$('mapErr').style.display='block';fillSearch(Object.keys(COUNTRIES));return}
+  if(typeof window.jsVectorMap!=='function'){$('map').style.display='none';$('mapErr').style.display='block';mapCodes=Object.keys(COUNTRIES);fillSearch();return}
   try{
     const land=cssColor('--land'),hov=cssColor('--hov'),ink=cssColor('--ink'),bg=cssColor('--bg');
     map=new jsVectorMap({selector:'#map',map:'world',backgroundColor:'transparent',zoomOnScroll:false,zoomButtons:true,
-      regionsSelectable:true,regionsSelectableOne:true,selectedRegions:['JP'],
+      regionsSelectable:true,regionsSelectableOne:true,selectedRegions:[current.code],
       regionStyle:{initial:{fill:land,stroke:bg,strokeWidth:0.6,fillOpacity:1},hover:{fill:hov,cursor:'pointer',fillOpacity:1},selected:{fill:ink}},
-      onRegionClick:(e,code)=>selectCountry(code,true)});
-    fillSearch(Object.keys(map.regions||{}));
-  }catch(e){$('map').style.display='none';$('mapErr').style.display='block';fillSearch(Object.keys(COUNTRIES))}
+      onRegionClick:(e,code)=>selectCountry(code,true),
+      onRegionTooltipShow:(e,tip,code)=>{try{tip.text(cname(code))}catch(x){}}});
+    mapCodes=Object.keys(map.regions||{});
+  }catch(e){$('map').style.display='none';$('mapErr').style.display='block';mapCodes=Object.keys(COUNTRIES)}
+  fillSearch();
 }
 let nameToCode={};
-function fillSearch(codes){
-  if(!codes.length)codes=Object.keys(COUNTRIES);
-  const items=codes.map(c=>[cname(c),c]).sort((a,b)=>a[0].localeCompare(b[0]));
+function fillSearch(){
+  const codes=mapCodes.length?mapCodes:Object.keys(COUNTRIES);
+  const items=codes.map(c=>[cname(c),c]).sort((a,b)=>a[0].localeCompare(b[0],lang));
   nameToCode={};items.forEach(([n,c])=>nameToCode[n.toLowerCase()]=c);
+  codes.forEach(c=>{try{nameToCode[new Intl.DisplayNames(['en'],{type:'region'}).of(c).toLowerCase()]=c}catch(e){}});
   $('clist').innerHTML=items.map(([n])=>'<option value="'+esc(n)+'">').join('');
 }
 $('csearch').addEventListener('change',()=>{
@@ -428,51 +641,65 @@ $('csearch').addEventListener('change',()=>{
 });
 
 /* ---------- Planner ---------- */
-const SAMPLE={sample:true,dest:"Kyoto, Japan",start:"2027-04-03",end:"2027-04-06",pace:"Balanced",budget:"Mid-range",likes:"Temples, food, gardens",ideas:["Fushimi Inari Taisha","Arashiyama Bamboo Grove","Nishiki Market"],
+const SAMPLE={sample:true,dest:"Kyoto, Japan",start:"2027-04-03",end:"2027-04-06",pace:"Balanced",budget:"Mid-range",likes:"Temples, food, gardens",ideas:["Fushimi Inari Taisha","Arashiyama Bamboo Grove","Nishiki Market"],stay:{name:"Hotel near Kyoto Station",usd:140},
  days:[{title:"Shrines and markets",items:[["Morning","Fushimi Inari before 8 am, walk up to the Yotsutsuji viewpoint"],["Afternoon","Lunch and snacks at Nishiki Market"],["Evening","Walk Gion and Hanamikoji Street"]]},
   {title:"Bamboo and gold",items:[["Morning","Arashiyama Bamboo Grove and Tenryu-ji garden"],["Afternoon","Kinkaku-ji, the Golden Pavilion"],["Evening","Dinner along Pontocho alley"]]},
   {title:"Old streets and blossoms",items:[["Morning","Kiyomizu-dera, then down Sannenzaka and Ninenzaka"],["Afternoon","Philosopher's Path, cherry blossom season"],["Evening","Relax at a local sento bath"]]},
   {title:"Nara day trip",items:[["Morning","Train to Nara: deer park and Todai-ji"],["Afternoon","Back to Kyoto Station for souvenirs"]]}].map(d=>({title:d.title,items:d.items.map(([t,x])=>({t,x}))})),chat:[]};
-let trip;
-try{trip=JSON.parse(localStorage.getItem('atlas-trip-v1')||'null')}catch(e){trip=null}
+let trip=LS.get('atlas-trip-v1',null);
 if(!trip||!Array.isArray(trip.days))trip=JSON.parse(JSON.stringify(SAMPLE));
-trip.ideas=trip.ideas||[];trip.chat=trip.chat||[];
-function save(){try{localStorage.setItem('atlas-trip-v1',JSON.stringify(trip))}catch(e){}}
+trip.ideas=trip.ideas||[];trip.chat=trip.chat||[];if(trip.stay===undefined)trip.stay=null;
+function save(){LS.set('atlas-trip-v1',trip)}
 
 const F=['dest','start','end','pace','budget','likes'];
 function fillForm(){F.forEach(k=>{if(trip[k])$(k).value=trip[k];else if($(k).tagName!=='SELECT')$(k).value=''})}
-$('tripForm').addEventListener('input',()=>{F.forEach(k=>trip[k]=$(k).value);save();renderDayDates()});
+$('tripForm').addEventListener('input',()=>{F.forEach(k=>trip[k]=$(k).value);save();renderDayDates();renderStay()});
 $('tripForm').addEventListener('submit',e=>e.preventDefault());
 
 const parseD=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(Date.UTC(+m[1],+m[2]-1,+m[3])):null};
-const fmtD=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const fmtD=d=>d.toLocaleDateString(loc(),{weekday:'short',day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
 function dayDate(i){const s=parseD(trip.start);return s?new Date(s.getTime()+i*864e5):null}
 function dayCount(){const s=parseD(trip.start),e=parseD(trip.end);if(!s||!e||e<s)return 0;return Math.min(21,Math.round((e-s)/864e5)+1)}
+function nights(){const s=parseD(trip.start),e=parseD(trip.end);return s&&e&&e>s?Math.round((e-s)/864e5):0}
+
+/* stay row */
+function renderStay(){
+  const c=showCur(),r=rateOf(c)||1;
+  $('sCur').textContent=c;
+  if(document.activeElement!==$('sName'))$('sName').value=trip.stay?trip.stay.name:'';
+  if(document.activeElement!==$('sPrice'))$('sPrice').value=trip.stay&&trip.stay.usd?Math.round(trip.stay.usd*r):'';
+  const n=nights();
+  $('sNights').textContent=t('total')+(n?' · '+t('nightsN',{n}):'');
+  $('sTotal').textContent=trip.stay&&trip.stay.usd&&n?money(trip.stay.usd*n):'–';
+  $('stayHint').textContent=trip.stay&&trip.stay.name?'':t('noStay');
+}
+$('sName').addEventListener('input',()=>{const v=$('sName').value;trip.stay=trip.stay||{name:'',usd:0};trip.stay.name=v;save();$('stayHint').textContent=v?'':t('noStay')});
+$('sPrice').addEventListener('input',()=>{const v=parseFloat($('sPrice').value)||0,r=rateOf(showCur())||1;trip.stay=trip.stay||{name:'',usd:0};trip.stay.usd=v/r;save();renderStay()});
 
 function makeDays(){
   const n=dayCount();
-  if(!n){$('pstatus').textContent='Choose a start date and an end date on or after it.';return false}
+  if(!n){$('pstatus').textContent=t('needDates');return false}
   const old=trip.days;trip.days=Array.from({length:n},(_,i)=>old[i]||{title:'',items:[]});
-  $('pstatus').textContent=(parseD(trip.end)-parseD(trip.start)>20*864e5)?'Plans are limited to 21 days.':'';
+  $('pstatus').textContent=(parseD(trip.end)-parseD(trip.start)>20*864e5)?t('maxDays'):'';
   trip.sample=false;save();renderPlan();return true;
 }
 $('mkDays').onclick=makeDays;
-$('clearTrip').onclick=()=>{trip={sample:false,dest:'',start:'',end:'',pace:'Balanced',budget:'Mid-range',likes:'',ideas:[],days:[],chat:[]};save();fillForm();renderPlan();renderChat();$('pstatus').textContent='Cleared. Pick a destination and dates to begin.'};
+$('clearTrip').onclick=()=>{trip={sample:false,dest:'',start:'',end:'',pace:'Balanced',budget:'Mid-range',likes:'',ideas:[],days:[],chat:[],stay:null};save();fillForm();renderPlan();renderChat();$('pstatus').textContent=t('cleared')};
 
 function renderIdeas(){
-  $('ideas').innerHTML=trip.ideas.length?trip.ideas.map((x,i)=>'<span class="idea">'+esc(x)+'<button type="button" aria-label="Remove '+esc(x)+'" data-rmi="'+i+'">×</button></span>').join(''):'<span class="muted" style="font-size:14px;color:var(--mute)">Press “Add to trip” on any place to collect it here.</span>';
+  $('ideas').innerHTML=trip.ideas.length?trip.ideas.map((x,i)=>'<span class="idea">'+esc(x)+'<button type="button" aria-label="Remove" data-rmi="'+i+'">×</button></span>').join(''):'<span style="font-size:14px;color:var(--mute)">'+esc(t('ideasEmpty'))+'</span>';
 }
 $('ideas').addEventListener('click',e=>{const b=e.target.closest('[data-rmi]');if(b){trip.ideas.splice(+b.dataset.rmi,1);save();renderIdeas()}});
 
 function renderPlan(){
   $('sampleNote').style.display=trip.sample?'block':'none';
-  renderIdeas();
+  renderIdeas();renderStay();
   $('days').innerHTML=trip.days.length?trip.days.map((d,i)=>
-   '<div class="day"><div class="dlab"><div class="n">Day '+(i+1)+'</div><div class="d" data-dd="'+i+'"></div></div><div>'+
-   (d.title?'<h3>'+esc(d.title)+'</h3>':'')+
-   '<ul class="items">'+(d.items.length?d.items.map((it,j)=>'<li><b>'+esc(it.t)+'</b><span>'+esc(it.x)+'</span><button type="button" aria-label="Remove" data-rm="'+i+':'+j+'">×</button></li>').join(''):'<li><span style="grid-column:1/-1;color:var(--mute)">Nothing planned yet.</span></li>')+'</ul>'+
-   '<form class="dadd" data-day="'+i+'"><select aria-label="Time of day"><option>Morning</option><option>Afternoon</option><option>Evening</option></select><input placeholder="Add an activity" aria-label="Add an activity"><button type="submit">Add</button></form></div></div>').join('')
-   :'<p class="empty">Choose dates, then create days or let AI draft them.</p>';
+   '<div class="day"><div class="dlab"><div class="n">'+esc(t('day'))+' '+(i+1)+'</div><div class="d" data-dd="'+i+'"></div></div><div>'+
+   (d.title?'<h4>'+esc(d.title)+'</h4>':'')+
+   '<ul class="items">'+(d.items.length?d.items.map((it,j)=>'<li><b>'+esc(t(it.t))+'</b><span>'+esc(it.x)+'</span><button type="button" aria-label="Remove" data-rm="'+i+':'+j+'">×</button></li>').join(''):'<li><span style="grid-column:1/-1;color:var(--mute)">'+esc(t('nothing'))+'</span></li>')+'</ul>'+
+   '<form class="dadd" data-day="'+i+'"><select aria-label="Time of day">'+['Morning','Afternoon','Evening'].map(x=>'<option value="'+x+'">'+esc(t(x))+'</option>').join('')+'</select><input placeholder="'+esc(t('addPh'))+'" aria-label="'+esc(t('addPh'))+'"><button type="submit">'+esc(t('add'))+'</button></form></div></div>').join('')
+   :'<p class="empty">'+esc(t('noDays'))+'</p>';
   renderDayDates();
 }
 function renderDayDates(){document.querySelectorAll('[data-dd]').forEach(s=>{const d=dayDate(+s.dataset.dd);s.textContent=d?fmtD(d):''})}
@@ -484,31 +711,31 @@ $('days').addEventListener('submit',e=>{
 });
 
 function tripText(){
+  const c=showCur();
   return 'Destination: '+(trip.dest||'not set')+'\nDates: '+(trip.start||'?')+' to '+(trip.end||'?')+' ('+trip.days.length+' days)\nPace: '+trip.pace+'. Budget: '+trip.budget+'. Likes: '+(trip.likes||'not given')+
-   '\nPlaces they want: '+(trip.ideas.join('; ')||'none yet')+'\nCurrent plan:\n'+trip.days.map((d,i)=>{const dt=dayDate(i);return 'Day '+(i+1)+(dt?' ('+fmtD(dt)+')':'')+(d.title?' '+d.title:'')+': '+(d.items.map(it=>it.t+': '+it.x).join('; ')||'empty')}).join('\n');
+   '\nHotel: '+(trip.stay&&trip.stay.name?trip.stay.name+(trip.stay.usd?', about '+money(trip.stay.usd)+' a night':''):'not chosen')+'\nTraveller currency: '+c+
+   '\nPlaces they want: '+(trip.ideas.join('; ')||'none yet')+'\nCurrent plan:\n'+trip.days.map((d,i)=>{const dt=dayDate(i);return 'Day '+(i+1)+(dt?' ('+dt.toISOString().slice(0,10)+')':'')+(d.title?' '+d.title:'')+': '+(d.items.map(it=>it.t+': '+it.x).join('; ')||'empty')}).join('\n');
 }
 
 $('aiDraft').onclick=async()=>{
-  if(!trip.dest){$('pstatus').textContent='Add a destination first.';return}
-  if(!dayCount()){$('pstatus').textContent='Choose a start and end date first.';return}
+  if(!trip.dest){$('pstatus').textContent=t('needDest');return}
+  if(!dayCount()){$('pstatus').textContent=t('needDates');return}
   if(trip.days.length!==dayCount()&&!makeDays())return;
-  const btn=$('aiDraft');btn.disabled=true;$('pstatus').innerHTML='<span class="spin"></span>Drafting your days';
+  const btn=$('aiDraft');btn.disabled=true;$('pstatus').innerHTML='<span class="spin"></span>'+esc(t('drafting'));
   try{
-    const r=await askJSON('You are an expert trip planner. Plan this trip day by day.\n'+tripText()+'\nInclude every place they want. Group nearby places on the same day, match the pace and budget, and consider the season for those dates. Keep each activity under 20 words, with a practical tip where useful. Return only JSON: {"days":[{"title":"2-4 words","items":[{"t":"Morning|Afternoon|Evening","x":"activity"}]}]} with exactly '+trip.days.length+' days.');
+    const r=await askJSON('You are an expert trip planner. Plan this trip day by day.\n'+tripText()+'\nInclude every place they want. Start and end days near their hotel if one is chosen. Group nearby places on the same day, match the pace and budget, and consider the season for those dates. Keep each activity under 20 words, with a practical tip where useful. Return only JSON: {"days":[{"title":"2-4 words","items":[{"t":"Morning|Afternoon|Evening","x":"activity"}]}]} with exactly '+trip.days.length+' days. Keep "t" in English.'+(lang==='th'?' Write titles and activities in Thai.':''));
     const ds=Array.isArray(r.days)?r.days:[];
     trip.days=trip.days.map((d,i)=>{const n=ds[i];if(!n)return d;return{title:String(n.title||''),items:(n.items||[]).slice(0,6).map(it=>({t:['Morning','Afternoon','Evening'].includes(it.t)?it.t:'Morning',x:String(it.x||'')})).filter(it=>it.x)}});
-    trip.sample=false;save();renderPlan();$('pstatus').textContent='Draft ready. Edit anything, or ask the assistant to change it.';
+    trip.sample=false;save();renderPlan();$('pstatus').textContent=t('draftReady');
   }catch(e){$('pstatus').textContent=aiErr(e)}
   btn.disabled=false;
 };
 
 /* chat */
-const SUGG=['Where should I stay?','What should I pack?','Make day 2 more relaxed','Local food to try','Getting from the airport'];
-$('sugg').innerHTML=SUGG.map(s=>'<button type="button">'+esc(s)+'</button>').join('');
 $('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('q').value=b.textContent;send()}});
 function renderChat(){
   const log=$('log');
-  log.innerHTML=trip.chat.length?'':'<p style="margin:auto 0;color:var(--mute);font:400 22px/1.3 \'Instrument Serif\',Georgia,serif">Hotels, transport, food, weather, costs, or changes to the plan.</p>';
+  log.innerHTML=trip.chat.length?'':'<p style="margin:auto 0;color:var(--mute);font:400 22px/1.3 var(--serif)">'+esc(t('chatEmpty'))+'</p>';
   trip.chat.forEach(m=>{const d=document.createElement('div');d.className='msg '+m.role;d.textContent=m.content;log.appendChild(d)});
   log.scrollTop=log.scrollHeight;
 }
@@ -520,19 +747,34 @@ async function send(){
   const bub=document.createElement('div');bub.className='msg assistant';bub.innerHTML='<span class="spin"></span>';$('log').appendChild(bub);$('log').scrollTop=1e9;
   try{
     const hist=trip.chat.slice(-9,-1);while(hist.length&&hist[0].role!=='user')hist.shift();
-    const msgs=hist.concat([{role:'user',content:'You are a friendly, practical travel assistant. Answer in plain text without markdown headings, in under 180 words unless asked for more. If you are unsure about prices, rules or opening hours, say so.\n\nTheir trip:\n'+tripText()+'\n\nQuestion: '+q}]);
+    const msgs=hist.concat([{role:'user',content:'You are a friendly, practical travel assistant. Answer in plain text without markdown headings, in under 180 words unless asked for more. Give prices in '+showCur()+' where useful and say they are estimates. If you are unsure about prices, rules or opening hours, say so.'+(lang==='th'?' Reply in Thai.':'')+'\n\nTheir trip:\n'+tripText()+'\n\nQuestion: '+q}]);
     const text=await callAI(msgs);
-    trip.chat.push({role:'assistant',content:text.trim()||'Sorry, I could not answer that.'});
+    trip.chat.push({role:'assistant',content:text.trim()||t('errGen')});
   }catch(e){trip.chat.push({role:'assistant',content:aiErr(e)})}
   trip.chat=trip.chat.slice(-30);save();renderChat();busy=false;
 }
 $('askForm').addEventListener('submit',e=>{e.preventDefault();send()});
 
+/* re-render on language or currency change */
+function rerenderMoney(){
+  renderStay();
+  if(guideState)renderGuide();
+}
+$('lang').addEventListener('change',()=>{
+  lang=$('lang').value;LS.set('atlas-lang',lang);
+  applyStatic();fillSearch();$('cname').textContent=cname(current.code);
+  renderCities();if(current.city)openCity(current.city,false);
+  renderPlan();renderChat();convert();
+});
+
 /* boot */
+applyStatic();
+fillCurSelects();convert();
 fillForm();renderPlan();renderChat();
 initMap();
 selectCountry('JP',false);
 openCity('Kyoto',false);
+loadRates();
 }
 </script>
 </body>
