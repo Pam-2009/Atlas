@@ -230,7 +230,7 @@ footer a{color:var(--mute)}
   </form>
   <div class="chips" id="hFilter"></div>
   <div class="grid" id="hGrid"></div>
-  <div class="more"><button type="button" id="hMore" data-t="seeMore">See more hotels</button></div>
+  <div class="more" style="gap:12px;flex-wrap:wrap"><button type="button" id="hMore" data-t="seeMore">See more hotels</button><a class="btn" id="hBooking" href="#" target="_blank" rel="noopener"><span data-t="moreBooking">See more hotels on Booking.com</span> ↗</a></div>
   <p class="note" data-t="hotelNote">Prices are typical estimates per night for a double room and change with dates and season. Check live prices before you book.</p>
  </div></div>
 </section>
@@ -357,11 +357,11 @@ const KIND_TH={Temple:"วัด",Shrine:"ศาลเจ้า",Church:"โบ�
 /* ---------- language ---------- */
 const T={
 en:{tabExplore:"Explore",tabHotels:"Hotels",tabTrip:"My trip",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Pick a country on the map, then a city. Collect places, choose a hotel, and lay out your days.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",seeHotels:"See hotels",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",map:"Map ↗",
-hotelsIn:"Hotels in {c}",where:"Where",checkin:"Check in",checkout:"Check out",guests:"Guests",find:"See live prices",seeMore:"See more hotels",seeMorePlaces:"See more places",all:"All",budgetT:"Budget",midT:"Mid-range",luxT:"Luxury",perNightEst:"per night, est.",addToTrip:"Add to my trip",inTrip:"In my trip",book:"Booking.com ↗",ownHotel:"Add a hotel yourself",hotelName:"Hotel name",perNight:"Per night",hotelNote:"Prices are typical estimates per night for a double room and change with dates and season. Check live prices before you book.",noHotels:"We don't have hotel picks for this city yet. Use “See live prices” or add a hotel yourself.",pickCityFirst:"Pick a city in Explore first.",
+hotelsIn:"Hotels in {c}",where:"Where",checkin:"Check in",checkout:"Check out",guests:"Guests",find:"See live prices",seeMore:"See more hotels",seeMorePlaces:"See more places",moreBooking:"See more hotels on Booking.com",all:"All",budgetT:"Budget",midT:"Mid-range",luxT:"Luxury",perNightEst:"per night, est.",addToTrip:"Add to my trip",inTrip:"In my trip",book:"Booking.com ↗",ownHotel:"Add a hotel yourself",hotelName:"Hotel name",perNight:"Per night",hotelNote:"Prices are typical estimates per night for a double room and change with dates and season. Check live prices before you book.",noHotels:"We don't have hotel picks for this city yet. Use “See live prices” or add a hotel yourself.",pickCityFirst:"Pick a city in Explore first.",
 from:"From",to:"To",days:"Days",placesN:"Places",hotelCost:"Hotels · {n} nights",hotelCost0:"Hotels",searchPlace:"Search a place to add",search:"Search",mapHint:"Or tap the map to drop a pin and name it.",placesTitle:"Places",suggested:"Suggested",hotelsTitle:"Hotels",browseHotels:"Browse hotels",noPlaces:"No places yet. Add some from the suggestions, the search box or the map.",noHotelsYet:"No hotels yet.",notPlanned:"Not planned",dayN:"Day {n}",addToDay:"Add to day",chooseDay:"Day…",night:"Night at",noHotel:"No hotel",allNights:"Use for every night",nothing:"Nothing planned yet.",choosePlace:"Choose a place…",add:"Add",Morning:"Morning",Afternoon:"Afternoon",Evening:"Evening",noDates:"Choose your dates above to create the days.",maxDays:"Plans are limited to 21 days.",sample:"An example trip is loaded so you can see how it works.",clear:"Start a new trip",clearQ:"Clear this trip?",pinName:"Name this place",addPin:"Add to trip",noResults:"No places found.",searching:"Searching",remove:"Remove",up:"Move up",down:"Move down",newTrip:"New trip to {c}. Your previous trip was replaced.",
 errNone:"AI is not set up yet. Add your API key (see the setup guide).",errBusy:"AI is busy. Wait a minute and try again.",errNet:"No connection. Check your internet and try again.",errGen:"AI could not answer that. Try again.",enOnly:"This guide is shown in English.",foot1:"Nine cities have built-in guides and hotel picks. Check opening hours, prices and entry rules before you go.",foot3:"Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors, © CARTO. Exchange rates by"},
 th:{tabExplore:"สำรวจ",tabHotels:"ที่พัก",tabTrip:"ทริปของฉัน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ เลือกที่พัก แล้วจัดแผนเที่ยวแต่ละวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",seeHotels:"ดูที่พัก",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",map:"แผนที่ ↗",
-hotelsIn:"ที่พักใน{c}",where:"ที่ไหน",checkin:"เช็กอิน",checkout:"เช็กเอาต์",guests:"ผู้เข้าพัก",find:"ดูราคาจริง",seeMore:"ดูที่พักเพิ่มเติม",seeMorePlaces:"ดูสถานที่เพิ่มเติม",all:"ทั้งหมด",budgetT:"ประหยัด",midT:"ระดับกลาง",luxT:"หรู",perNightEst:"ต่อคืน (ประมาณ)",addToTrip:"เพิ่มในทริป",inTrip:"อยู่ในทริปแล้ว",book:"Booking.com ↗",ownHotel:"เพิ่มที่พักเอง",hotelName:"ชื่อที่พัก",perNight:"ต่อคืน",hotelNote:"ราคาเป็นราคาประมาณต่อคืนสำหรับห้องคู่ และเปลี่ยนตามวันและฤดูกาล ควรเช็กราคาจริงก่อนจอง",noHotels:"ยังไม่มีรายชื่อที่พักแนะนำสำหรับเมืองนี้ กด “ดูราคาจริง” หรือเพิ่มที่พักเอง",pickCityFirst:"เลือกเมืองในหน้าสำรวจก่อน",
+hotelsIn:"ที่พักใน{c}",where:"ที่ไหน",checkin:"เช็กอิน",checkout:"เช็กเอาต์",guests:"ผู้เข้าพัก",find:"ดูราคาจริง",seeMore:"ดูที่พักเพิ่มเติม",seeMorePlaces:"ดูสถานที่เพิ่มเติม",moreBooking:"ดูโรงแรมเพิ่มเติมใน Booking.com",all:"ทั้งหมด",budgetT:"ประหยัด",midT:"ระดับกลาง",luxT:"หรู",perNightEst:"ต่อคืน (ประมาณ)",addToTrip:"เพิ่มในทริป",inTrip:"อยู่ในทริปแล้ว",book:"Booking.com ↗",ownHotel:"เพิ่มที่พักเอง",hotelName:"ชื่อที่พัก",perNight:"ต่อคืน",hotelNote:"ราคาเป็นราคาประมาณต่อคืนสำหรับห้องคู่ และเปลี่ยนตามวันและฤดูกาล ควรเช็กราคาจริงก่อนจอง",noHotels:"ยังไม่มีรายชื่อที่พักแนะนำสำหรับเมืองนี้ กด “ดูราคาจริง” หรือเพิ่มที่พักเอง",pickCityFirst:"เลือกเมืองในหน้าสำรวจก่อน",
 from:"วันไป",to:"วันกลับ",days:"จำนวนวัน",placesN:"สถานที่",hotelCost:"ค่าที่พัก · {n} คืน",hotelCost0:"ค่าที่พัก",searchPlace:"ค้นหาสถานที่เพื่อเพิ่ม",search:"ค้นหา",mapHint:"หรือแตะบนแผนที่เพื่อปักหมุดและตั้งชื่อ",placesTitle:"สถานที่",suggested:"แนะนำ",hotelsTitle:"ที่พัก",browseHotels:"ดูที่พักทั้งหมด",noPlaces:"ยังไม่มีสถานที่ เพิ่มจากรายการแนะนำ ช่องค้นหา หรือแผนที่",noHotelsYet:"ยังไม่มีที่พัก",notPlanned:"ยังไม่ได้จัดวัน",dayN:"วันที่ {n}",addToDay:"เพิ่มในวัน",chooseDay:"เลือกวัน…",night:"คืนนี้พักที่",noHotel:"ไม่ระบุ",allNights:"ใช้ทุกคืน",nothing:"ยังไม่มีแผน",choosePlace:"เลือกสถานที่…",add:"เพิ่ม",Morning:"เช้า",Afternoon:"บ่าย",Evening:"เย็น",noDates:"เลือกวันไปและวันกลับด้านบนเพื่อสร้างแผนรายวัน",maxDays:"วางแผนได้สูงสุด 21 วัน",sample:"นี่คือทริปตัวอย่างเพื่อให้เห็นวิธีใช้",clear:"เริ่มทริปใหม่",clearQ:"ล้างทริปนี้?",pinName:"ตั้งชื่อสถานที่นี้",addPin:"เพิ่มในทริป",noResults:"ไม่พบสถานที่",searching:"กำลังค้นหา",remove:"ลบ",up:"เลื่อนขึ้น",down:"เลื่อนลง",newTrip:"เริ่มทริปใหม่ไป{c} ทริปเดิมถูกแทนที่แล้ว",
 errNone:"ยังไม่ได้ตั้งค่า AI ให้ใส่ API key ตามคู่มือ",errBusy:"AI ไม่ว่าง รอสักครู่แล้วลองใหม่",errNet:"ไม่มีการเชื่อมต่ออินเทอร์เน็ต ลองใหม่อีกครั้ง",errGen:"AI ตอบไม่ได้ ลองใหม่อีกครั้ง",enOnly:"ข้อมูลเมืองนี้แสดงเป็นภาษาอังกฤษ",foot1:"มีข้อมูลและที่พักแนะนำในตัวเว็บ 9 เมือง ควรตรวจสอบเวลาเปิด ราคา และกฎการเข้าประเทศก่อนเดินทาง",foot3:"ภาพจาก Wikipedia และ Wikimedia Commons แผนที่ © OpenStreetMap contributors, © CARTO อัตราแลกเปลี่ยนจาก"}
 };
@@ -521,21 +521,22 @@ function selectCountry(code,fromUI){
   try{if(map){map.clearSelectedRegions();map.setSelectedRegions([code])}}catch(e){}
   document.querySelectorAll('#popular button').forEach(c=>c.classList.toggle('on',c.dataset.c===code));
   $('cname').textContent=cname(code);
-  renderCities();
   $('guide').innerHTML='<p class="empty">'+esc(t('chooseCity'))+'</p>';
+  renderCities();
   if(fromUI)$('cname').scrollIntoView({behavior:'smooth',block:'center'});
 }
 async function renderCities(){
   const code=explore.code,list=$('cities');
-  if(COUNTRIES[code]){drawCities(COUNTRIES[code].map(n=>({name:n})));return}
+  const first=cs=>{if(!explore.city&&cs.length&&explore.code===code)openCity(cs[0].name,false)};
+  if(COUNTRIES[code]){const cs=COUNTRIES[code].map(n=>({name:n}));drawCities(cs);first(cs);return}
   const key='c:'+code;
-  if(cache[key]){drawCities(cache[key]);return}
+  if(cache[key]){drawCities(cache[key]);first(cache[key]);return}
   $('chint').textContent=t('finding');list.innerHTML='<li><span class="spin"></span></li>';
   try{
     const r=await askJSON('List the 8 places tourists most often visit in '+cname(code)+' (cities, towns or islands). Return only JSON: {"cities":[{"name":"name in English"}]}');
     if(explore.code!==code)return;
     const cs=(r.cities||[]).slice(0,10).map(c=>({name:String(c.name||'')})).filter(c=>c.name);
-    cache[key]=cs;drawCities(cs);
+    cache[key]=cs;drawCities(cs);first(cs);
   }catch(e){if(explore.code!==code)return;list.innerHTML='';$('chint').textContent=aiErr(e)}
 }
 function drawCities(cs){
@@ -637,7 +638,8 @@ function bookUrl(q){
 }
 function renderHotels(){
   const hc=hotelCity();
-  if(!hc){$('hTitle').textContent=t('tabHotels');$('hCountry').textContent='';$('hGrid').innerHTML='<p class="empty">'+esc(t('pickCityFirst'))+'</p>';$('hMore').hidden=true;$('hFilter').innerHTML='';return}
+  if(!hc){$('hTitle').textContent=t('tabHotels');$('hCountry').textContent='';$('hGrid').innerHTML='<p class="empty">'+esc(t('pickCityFirst'))+'</p>';$('hMore').hidden=true;$('hBooking').hidden=true;$('hFilter').innerHTML='';return}
+  $('hBooking').hidden=false;
   const {city,code}=hc;
   if(hCityShown!==city){hCityShown=city;hShowAll=false;hFilter='all';$('hWhere').value=city;
     if(trip.city===city){$('hIn').value=trip.start||'';$('hOut').value=trip.end||''}}
@@ -654,12 +656,12 @@ function renderHotels(){
     '<div class="acts">'+(inTrip(h[0])?'<span class="note" style="margin:0">'+esc(t('inTrip'))+' ✓</span>':'<button type="button" class="sm" data-h="'+i+'">'+esc(t('addToTrip'))+'</button>')+
     '<a data-hb="'+esc(h[0]+', '+city)+'" href="'+bookUrl(h[0]+', '+city)+'" target="_blank" rel="noopener">'+esc(t('book'))+'</a></div></article>'}).join('')
     :'<p class="empty" style="grid-column:1/-1">'+esc(t('noHotels'))+'</p>';
-  $('hFind').href=bookUrl($('hWhere').value||city);
+  $('hFind').href=bookUrl($('hWhere').value||city);$('hBooking').href=bookUrl(city);
   loadPhotos($('hGrid'));
 }
 $('hFilter').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){hFilter=b.dataset.f;hShowAll=false;renderHotels()}});
 $('hMore').onclick=()=>{hShowAll=true;renderHotels()};
-$('hForm').addEventListener('input',()=>{$('hFind').href=bookUrl($('hWhere').value||hCityShown);document.querySelectorAll('#hGrid [data-hb]').forEach(a=>a.href=bookUrl(a.dataset.hb))});
+$('hForm').addEventListener('input',()=>{$('hFind').href=bookUrl($('hWhere').value||hCityShown);$('hBooking').href=bookUrl(hCityShown);document.querySelectorAll('#hGrid [data-hb]').forEach(a=>a.href=bookUrl(a.dataset.hb))});
 $('hForm').addEventListener('submit',e=>e.preventDefault());
 $('hGrid').addEventListener('click',e=>{
   const b=e.target.closest('[data-h]');if(!b)return;
@@ -838,7 +840,6 @@ $('lang').addEventListener('change',()=>{
 applyStatic();save();
 initMap();
 selectCountry('JP',false);
-openCity('Kyoto',false);
 show(location.hash.slice(1)||'explore',true);
 loadRates();
 }
