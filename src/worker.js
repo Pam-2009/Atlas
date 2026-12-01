@@ -1,8 +1,8 @@
-// Cloudflare Pages Function: POST /api/ai
-// Keeps your Anthropic API key on the server so visitors can never see it.
-// Set ANTHROPIC_API_KEY in Cloudflare: Pages project > Settings > Variables and Secrets.
+// Cloudflare Worker for Atlas.
+// Serves the website from /public and answers AI requests at POST /api/ai.
+// Your API key lives in Cloudflare (Settings > Variables and Secrets > ANTHROPIC_API_KEY), never in the page.
 
-const MODEL = "claude-haiku-5-5"; // fast and low cost; change to "claude-sonnet-5-5" for better answers
+const MODEL = "claude-haiku-5-5"; // fast and low cost; set a variable AI_MODEL = "claude-sonnet-5-5" for better answers
 const SYSTEM =
   "You are the travel assistant of Atlas, a trip planning website. " +
   "Only help with travel: destinations, places, itineraries, transport, food, stays, weather, costs and packing. " +
@@ -11,13 +11,11 @@ const SYSTEM =
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { "content-type": "application/json" } });
 
-export async function onRequestPost({ request, env }) {
+async function handleAI(request, env) {
   if (!env.ANTHROPIC_API_KEY) return json({ error: "API key not set" }, 503);
-
   let body;
   try { body = await request.json(); } catch { return json({ error: "Bad request" }, 400); }
 
-  // Basic limits so the endpoint can't be used as a free general-purpose AI.
   const msgs = Array.isArray(body.messages) ? body.messages.slice(-10) : [];
   const clean = msgs
     .filter(m => (m.role === "user" || m.role === "assistant") && typeof m.content === "string")
@@ -34,11 +32,20 @@ export async function onRequestPost({ request, env }) {
     },
     body: JSON.stringify({ model: env.AI_MODEL || MODEL, max_tokens: 2000, system: SYSTEM, messages: clean }),
   });
-
   if (r.status === 429) return json({ error: "Busy" }, 429);
   if (!r.ok) return json({ error: "AI error", status: r.status }, 502);
-
   const data = await r.json();
   const text = (data.content || []).filter(b => b.type === "text").map(b => b.text).join("");
   return json({ text });
 }
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/ai") {
+      if (request.method !== "POST") return json({ error: "Use POST" }, 405);
+      return handleAI(request, env);
+    }
+    return env.ASSETS.fetch(request);
+  },
+};

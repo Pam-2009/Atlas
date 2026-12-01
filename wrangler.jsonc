@@ -1,0 +1,10 @@
+{
+  // Cloudflare settings for the Atlas site
+  "name": "atlas",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  }
+}

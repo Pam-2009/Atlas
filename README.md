@@ -6,8 +6,9 @@ You'll get a free address like `atlas-trip.pages.dev`. It takes about 20 minutes
 
 | File | What it does |
 |---|---|
-| `index.html` | The whole website: map, guides, planner and chat |
-| `functions/api/ai.js` | A small server function that talks to Claude for you and keeps your API key secret |
+| `public/index.html` | The whole website: map, guides, planner and chat |
+| `src/worker.js` | Small server code that serves the site and talks to Claude, keeping your API key secret |
+| `wrangler.jsonc` | Cloudflare settings (the Worker's name is `atlas`) |
 | `README.md` | This guide |
 
 ## Step 1: Get a Claude API key
