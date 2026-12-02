@@ -4,7 +4,7 @@ countries: {
   MA: ["Marrakech","Fes","Chefchaouen","Casablanca"], TN: ["Tunis"], ZA: ["Cape Town","Johannesburg","Kruger National Park"],
   KE: ["Nairobi","Maasai Mara","Mombasa"], TZ: ["Zanzibar","Arusha"], MU: ["Mauritius"], SC: ["Mahé"], NA: ["Windhoek","Sossusvlei"],
   BW: ["Maun"], ZW: ["Victoria Falls"], ZM: ["Livingstone"], UG: ["Kampala"], RW: ["Kigali"], ET: ["Addis Ababa","Lalibela"],
-  GH: ["Accra"], NG: ["Lagos"], SN: ["Dakar"], MG: ["Antananarivo"], CV: ["Sal"], DZ: ["Algiers"], CI: ["Abidjan"], MZ: ["Maputo"]
+  GH: ["Accra"], NG: ["Lagos, Nigeria"], SN: ["Dakar"], MG: ["Antananarivo"], CV: ["Sal"], DZ: ["Algiers"], CI: ["Abidjan"], MZ: ["Maputo"]
 },
 g: {
 "Marrakech": ["Red city of souks, riads, gardens and a buzzing main square.","March to May, or September to November","Walk the medina; petit taxis",
@@ -107,7 +107,7 @@ g: {
  ["Kwame Nkrumah Memorial Park|Museum|Founding president's mausoleum.|1 h","Jamestown|Neighbourhood|Lighthouse and fishing boats.|1.5 h","Makola Market|Market|Busy central market.|1.5 h","Labadi Beach|Beach|City beach with music.|2 h","Cape Coast Castle|Castle|Slave trade fort (day trip).|Full day","Kakum National Park|Nature|Canopy walkway.|Full day"],
  ["Eat jollof and kelewele","Visit Cape Coast Castle","Shop for kente cloth"],
  ["Kempinski Hotel Gold Coast City Accra|Centre|mid|250"]],
-"Lagos": ["Nigeria's mega-city of music, markets and beaches.","November to February","Ride-hailing; avoid rush hour",
+"Lagos, Nigeria": ["Nigeria's mega-city of music, markets and beaches.","November to February","Ride-hailing; avoid rush hour",
  ["Nike Art Gallery|Art|Huge Nigerian art house.|1.5 h","Lekki Conservation Centre|Nature|Long canopy walkway.|2 h","Tarkwa Bay|Beach|Beach by boat.|Half day","Freedom Park|Park|Former prison turned park.|1 h","Balogun Market|Market|Fabric market.|1.5 h","New Afrika Shrine|Landmark|Afrobeat music venue.|2 h"],
  ["Eat suya","Plan around traffic","Use trusted drivers"],
  ["Eko Hotels & Suites|Victoria Island|mid|250"]],
