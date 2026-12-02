@@ -154,13 +154,40 @@ button:disabled{opacity:.5;cursor:default}
 .night{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
 .night select{width:auto;max-width:230px;min-height:34px;padding:2px 0;font-size:14px;border-bottom-color:var(--line)}
 .items{list-style:none;margin:10px 0 0;padding:0}
-.items li{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 0}
+.items li{display:grid;grid-template-columns:7.6em minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:5px 0}
 .items li select{min-height:32px;padding:0;font-size:13px;color:var(--mute);border-bottom-color:transparent}
 .items .ctl{display:flex}
 .dadd{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin-top:10px}
 .dadd select{flex:1 1 180px;width:auto;min-height:38px;padding:4px 0;font-size:14px;border-bottom-color:var(--line)}
 .dadd .tm{flex:0 0 7em}
 .leaflet-container{font:14px var(--sans)}
+.dtabs{display:flex;gap:6px;overflow-x:auto;margin:22px 0 0;padding-bottom:4px;scrollbar-width:thin}
+.dtabs button{flex:none;min-height:40px;font-size:14px;font-weight:400;border-color:var(--line);display:flex;flex-direction:column;line-height:1.15;padding:4px 16px}
+.dtabs button small{font-size:11px;color:var(--mute)}
+.dtabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dtabs button.on small{color:var(--bg);opacity:.75}
+.dtabs button:hover small{color:inherit}
+.ttools{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:16px 0 0}
+.ttools button{min-height:40px;font-size:14px}
+#shareLink{margin-top:8px;font-size:14px}
+.sharedbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 18px;background:var(--soft);border-left:3px solid var(--acc);margin-bottom:22px}
+.sharedbar span{margin-right:auto}
+.items li input[type=time]{min-height:34px;padding:2px 0;font-size:15px;border-bottom-color:var(--line);font-variant-numeric:tabular-nums}
+.items li small{display:block;font-size:12px;color:var(--mute)}
+.items li select{width:auto}
+.dh .span{font-size:13px;color:var(--mute);display:block;margin-top:4px}
+.dh .busy{color:#c8341a}
+.dadd input[type=time]{flex:0 0 7.6em;width:7.6em;min-height:38px;padding:4px 0;font-size:14px;border-bottom-color:var(--line)}
+.bform{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 18px;margin-top:6px}
+.bform label{display:block;font-size:12px;color:var(--mute)}
+.bform .w{grid-column:1/-1}
+.blines{margin-top:16px}
+.blines div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.blines div span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.blines .tot{font:400 26px/1.2 var(--serif);border-top:1px solid var(--ink)}
+.blines .pp{color:var(--mute);font-size:14px;border-top:0;padding-top:0}
+#printOut{display:none}
+@media print{body>*:not(#printOut){display:none!important}#printOut{display:block;color:#000;font:12pt/1.5 Inter,"Noto Sans Thai",Arial,sans-serif}#printOut h1{font:400 30pt/1.1 "Instrument Serif",Georgia,serif;margin:0 0 4pt}#printOut h2{font:400 18pt/1.2 "Instrument Serif",Georgia,serif;margin:16pt 0 4pt;border-top:1pt solid #000;padding-top:8pt}#printOut table{width:100%;border-collapse:collapse}#printOut td{padding:3pt 6pt 3pt 0;vertical-align:top;border-bottom:.5pt solid #ccc}#printOut td.r{text-align:right;white-space:nowrap}#printOut .m{color:#555}}
 .leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
 .pin{display:grid;gap:8px;min-width:200px}
 .pin input{min-height:36px;padding:6px 0;color:#111;border-bottom-color:#111}
@@ -171,7 +198,7 @@ footer a{color:var(--mute)}
 @media(max-width:960px){.search{grid-template-columns:repeat(2,minmax(0,1fr))}.search .wide,.search .btn{grid-column:1/-1}}
 @media(max-width:820px){.tgrid,.thead{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.top,.country{grid-template-columns:minmax(0,1fr)}.barin b{font-size:24px}}
-@media(max-width:480px){.search,.own{grid-template-columns:minmax(0,1fr)}.thead .dates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.items li{grid-template-columns:minmax(0,1fr) auto}.items li select{grid-column:1/-1;order:-1}}
+@media(max-width:480px){.search,.own{grid-template-columns:minmax(0,1fr)}.thead .dates{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.items li{grid-template-columns:5.8em minmax(0,1fr) auto}.items li select{grid-column:2/3}.items li .x{grid-row:1;grid-column:3}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.pic>img{transition:none}}
 </style>
 </head>
@@ -239,6 +266,7 @@ footer a{color:var(--mute)}
 <!-- ============ MY TRIP ============ -->
 <section class="view" id="v-trip" hidden>
  <div class="band"><div class="wrap">
+  <div class="sharedbar" id="sharedBar" hidden><span id="sharedTxt"></span><button type="button" class="go" id="saveShared" data-t="saveShared">Save as my trip</button><button type="button" id="discardShared" data-t="discardShared">Keep my own trip</button></div>
   <div class="thead">
    <div><p class="label" data-t="tabTrip">My trip</p><h2 id="tTitle">–</h2></div>
    <div class="dates">
@@ -250,7 +278,11 @@ footer a{color:var(--mute)}
    <div><span data-t="days">Days</span><b id="sDays">0</b></div>
    <div><span data-t="placesN">Places</span><b id="sPlaces">0</b></div>
    <div><span id="sHotelLbl">Hotels</span><b id="sHotel">–</b></div>
+   <div><span data-t="statBudget">Total budget</span><b id="sBudget">–</b></div>
   </div>
+  <div class="ttools"><button type="button" id="shareBtn" data-t="share">Share</button><button type="button" id="printBtn" data-t="print">Print or PDF</button><button type="button" id="calBtn" data-t="calendar">Add to calendar</button><span class="note" id="toolMsg" role="status" style="margin:0"></span></div>
+  <input id="shareLink" hidden readonly aria-label="Share link">
+  <div class="dtabs" id="dTabs" role="tablist"></div>
   <div class="tmapw"><div id="tmap" aria-label="City map"></div></div>
   <form class="tsearch" id="tSearch"><input id="tq" data-ph="searchPlace" placeholder="Search a place to add"><button type="submit" data-t="search">Search</button></form>
   <ul class="results" id="tRes"></ul>
@@ -269,6 +301,18 @@ footer a{color:var(--mute)}
      <div id="hList"></div>
      <button type="button" class="txt" id="goHotels" data-t="browseHotels">Browse hotels</button>
     </div>
+    <div class="panel">
+     <h3 data-t="budgetTitle">Budget</h3>
+     <div class="bform">
+      <div class="w"><label for="bPeople" data-t="travellers">Travellers</label><input id="bPeople" type="number" min="1" max="20" step="1" inputmode="numeric"></div>
+      <div><label for="bFood"><span data-t="foodPP">Food per person per day</span> (<span class="curCode">USD</span>)</label><input id="bFood" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="bTrans"><span data-t="transPP">Transport per person per day</span> (<span class="curCode">USD</span>)</label><input id="bTrans" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="bTickets"><span data-t="tickets">Tickets and activities</span> (<span class="curCode">USD</span>)</label><input id="bTickets" type="number" min="0" step="1" inputmode="decimal"></div>
+      <div><label for="bOther"><span data-t="other">Flights and other</span> (<span class="curCode">USD</span>)</label><input id="bOther" type="number" min="0" step="1" inputmode="decimal"></div>
+     </div>
+     <div class="blines" id="bLines"></div>
+     <p class="note" data-t="budgetNote">Estimates. Change food and transport to fit your travel style.</p>
+    </div>
    </div>
    <div>
     <div id="days"></div>
@@ -286,6 +330,7 @@ footer a{color:var(--mute)}
  <p><span data-t="foot3">Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors. Exchange rates by</span> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>.</p>
 </div></footer>
 
+<div id="printOut"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsvectormap/1.5.0/js/jsvectormap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsvectormap/1.5.0/maps/world.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -357,11 +402,11 @@ const KIND_TH={Temple:"วัด",Shrine:"ศาลเจ้า",Church:"โบ�
 
 /* ---------- language ---------- */
 const T={
-en:{tabExplore:"Explore",tabHotels:"Hotels",tabTrip:"My trip",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Pick a country on the map, then a city. Collect places, choose a hotel, and lay out your days.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",seeHotels:"See hotels",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",map:"Map ↗",
+en:{allDays:"All days",startT:"Start",until:"until {t}",planned:"{h} planned",busy:"Busy day: over 10 hours",hrs:"{n} h",d30:"30 min",d60:"1 h",d90:"1.5 h",d120:"2 h",d180:"3 h",d240:"Half day",d480:"Full day",budgetTitle:"Budget",travellers:"Travellers",foodPP:"Food per person per day",transPP:"Transport per person per day",tickets:"Tickets and activities",other:"Flights and other",bHotels:"Hotels",bFood:"Food",bTrans:"Local transport",bTickets:"Tickets and activities",bOther:"Flights and other",bTotal:"Total",perPerson:"{v} per person",budgetNote:"Estimates. Food and transport start at rough averages; change them to fit your travel style.",statBudget:"Total budget",share:"Share",print:"Print or PDF",calendar:"Add to calendar",copied:"Link copied. Send it to anyone.",copyFail:"Copy this link:",sharedBanner:"You are viewing a shared trip to {c}.",saveShared:"Save as my trip",discardShared:"Keep my own trip",noItemsCal:"Add dates and put places into days first.",calDone:"Calendar file downloaded. Open it to add the events.",nightAt:"Night at {h}",tabExplore:"Explore",tabHotels:"Hotels",tabTrip:"My trip",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Pick a country on the map, then a city. Collect places, choose a hotel, and lay out your days.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",seeHotels:"See hotels",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",map:"Map ↗",
 hotelsIn:"Hotels in {c}",where:"Where",checkin:"Check in",checkout:"Check out",guests:"Guests",find:"See live prices",seeMore:"See more hotels",seeMorePlaces:"See more places",moreBooking:"See more hotels on Booking.com",all:"All",budgetT:"Budget",midT:"Mid-range",luxT:"Luxury",perNightEst:"per night, est.",addToTrip:"Add to my trip",inTrip:"In my trip",book:"Booking.com ↗",ownHotel:"Add a hotel yourself",hotelName:"Hotel name",perNight:"Per night",hotelNote:"Prices are typical estimates per night for a double room and change with dates and season. Check live prices before you book.",noHotels:"We don't have hotel picks for this city yet. Use “See live prices” or add a hotel yourself.",pickCityFirst:"Pick a city in Explore first.",
 from:"From",to:"To",days:"Days",placesN:"Places",hotelCost:"Hotels · {n} nights",hotelCost0:"Hotels",searchPlace:"Search a place to add",search:"Search",mapHint:"Or tap the map to drop a pin and name it.",placesTitle:"Places",suggested:"Suggested",hotelsTitle:"Hotels",browseHotels:"Browse hotels",noPlaces:"No places yet. Add some from the suggestions, the search box or the map.",noHotelsYet:"No hotels yet.",notPlanned:"Not planned",dayN:"Day {n}",addToDay:"Add to day",chooseDay:"Day…",night:"Night at",noHotel:"No hotel",allNights:"Use for every night",nothing:"Nothing planned yet.",choosePlace:"Choose a place…",add:"Add",Morning:"Morning",Afternoon:"Afternoon",Evening:"Evening",noDates:"Choose your dates above to create the days.",maxDays:"Plans are limited to 21 days.",sample:"An example trip is loaded so you can see how it works.",clear:"Start a new trip",clearQ:"Clear this trip?",pinName:"Name this place",addPin:"Add to trip",noResults:"No places found.",searching:"Searching",remove:"Remove",up:"Move up",down:"Move down",newTrip:"New trip to {c}. Your previous trip was replaced.",
 errNone:"AI is not set up yet. Add your API key (see the setup guide).",errBusy:"AI is busy. Wait a minute and try again.",errNet:"No connection. Check your internet and try again.",errGen:"AI could not answer that. Try again.",enOnly:"This guide is shown in English.",foot1:"Nine cities have built-in guides and hotel picks. Check opening hours, prices and entry rules before you go.",foot3:"Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors. Exchange rates by"},
-th:{tabExplore:"สำรวจ",tabHotels:"ที่พัก",tabTrip:"ทริปของฉัน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ เลือกที่พัก แล้วจัดแผนเที่ยวแต่ละวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",seeHotels:"ดูที่พัก",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",map:"แผนที่ ↗",
+th:{allDays:"ทุกวัน",startT:"เริ่ม",until:"ถึง {t}",planned:"วางแผนไว้ {h}",busy:"วันนี้แน่นเกิน 10 ชั่วโมง",hrs:"{n} ชม.",d30:"30 นาที",d60:"1 ชม.",d90:"1.5 ชม.",d120:"2 ชม.",d180:"3 ชม.",d240:"ครึ่งวัน",d480:"ทั้งวัน",budgetTitle:"งบประมาณ",travellers:"จำนวนคน",foodPP:"ค่าอาหารต่อคนต่อวัน",transPP:"ค่าเดินทางต่อคนต่อวัน",tickets:"ค่าตั๋วและกิจกรรม",other:"ค่าเครื่องบินและอื่น ๆ",bHotels:"ที่พัก",bFood:"อาหาร",bTrans:"เดินทางในเมือง",bTickets:"ตั๋วและกิจกรรม",bOther:"เครื่องบินและอื่น ๆ",bTotal:"รวม",perPerson:"คนละ {v}",budgetNote:"เป็นการประมาณ ค่าอาหารและค่าเดินทางเริ่มจากค่าเฉลี่ยคร่าว ๆ ปรับได้ตามสไตล์การเที่ยวของคุณ",statBudget:"งบรวม",share:"แชร์",print:"พิมพ์ / PDF",calendar:"เพิ่มลงปฏิทิน",copied:"คัดลอกลิงก์แล้ว ส่งให้ใครก็ได้",copyFail:"คัดลอกลิงก์นี้:",sharedBanner:"คุณกำลังดูทริปที่แชร์มา ไป {c}",saveShared:"บันทึกเป็นทริปของฉัน",discardShared:"ใช้ทริปเดิมของฉัน",noItemsCal:"ใส่วันที่และจัดสถานที่ลงในแต่ละวันก่อน",calDone:"ดาวน์โหลดไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มกิจกรรม",nightAt:"พักที่ {h}",tabExplore:"สำรวจ",tabHotels:"ที่พัก",tabTrip:"ทริปของฉัน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ เลือกที่พัก แล้วจัดแผนเที่ยวแต่ละวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",seeHotels:"ดูที่พัก",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",map:"แผนที่ ↗",
 hotelsIn:"ที่พักใน{c}",where:"ที่ไหน",checkin:"เช็กอิน",checkout:"เช็กเอาต์",guests:"ผู้เข้าพัก",find:"ดูราคาจริง",seeMore:"ดูที่พักเพิ่มเติม",seeMorePlaces:"ดูสถานที่เพิ่มเติม",moreBooking:"ดูโรงแรมเพิ่มเติมใน Booking.com",all:"ทั้งหมด",budgetT:"ประหยัด",midT:"ระดับกลาง",luxT:"หรู",perNightEst:"ต่อคืน (ประมาณ)",addToTrip:"เพิ่มในทริป",inTrip:"อยู่ในทริปแล้ว",book:"Booking.com ↗",ownHotel:"เพิ่มที่พักเอง",hotelName:"ชื่อที่พัก",perNight:"ต่อคืน",hotelNote:"ราคาเป็นราคาประมาณต่อคืนสำหรับห้องคู่ และเปลี่ยนตามวันและฤดูกาล ควรเช็กราคาจริงก่อนจอง",noHotels:"ยังไม่มีรายชื่อที่พักแนะนำสำหรับเมืองนี้ กด “ดูราคาจริง” หรือเพิ่มที่พักเอง",pickCityFirst:"เลือกเมืองในหน้าสำรวจก่อน",
 from:"วันไป",to:"วันกลับ",days:"จำนวนวัน",placesN:"สถานที่",hotelCost:"ค่าที่พัก · {n} คืน",hotelCost0:"ค่าที่พัก",searchPlace:"ค้นหาสถานที่เพื่อเพิ่ม",search:"ค้นหา",mapHint:"หรือแตะบนแผนที่เพื่อปักหมุดและตั้งชื่อ",placesTitle:"สถานที่",suggested:"แนะนำ",hotelsTitle:"ที่พัก",browseHotels:"ดูที่พักทั้งหมด",noPlaces:"ยังไม่มีสถานที่ เพิ่มจากรายการแนะนำ ช่องค้นหา หรือแผนที่",noHotelsYet:"ยังไม่มีที่พัก",notPlanned:"ยังไม่ได้จัดวัน",dayN:"วันที่ {n}",addToDay:"เพิ่มในวัน",chooseDay:"เลือกวัน…",night:"คืนนี้พักที่",noHotel:"ไม่ระบุ",allNights:"ใช้ทุกคืน",nothing:"ยังไม่มีแผน",choosePlace:"เลือกสถานที่…",add:"เพิ่ม",Morning:"เช้า",Afternoon:"บ่าย",Evening:"เย็น",noDates:"เลือกวันไปและวันกลับด้านบนเพื่อสร้างแผนรายวัน",maxDays:"วางแผนได้สูงสุด 21 วัน",sample:"นี่คือทริปตัวอย่างเพื่อให้เห็นวิธีใช้",clear:"เริ่มทริปใหม่",clearQ:"ล้างทริปนี้?",pinName:"ตั้งชื่อสถานที่นี้",addPin:"เพิ่มในทริป",noResults:"ไม่พบสถานที่",searching:"กำลังค้นหา",remove:"ลบ",up:"เลื่อนขึ้น",down:"เลื่อนลง",newTrip:"เริ่มทริปใหม่ไป{c} ทริปเดิมถูกแทนที่แล้ว",
 errNone:"ยังไม่ได้ตั้งค่า AI ให้ใส่ API key ตามคู่มือ",errBusy:"AI ไม่ว่าง รอสักครู่แล้วลองใหม่",errNet:"ไม่มีการเชื่อมต่ออินเทอร์เน็ต ลองใหม่อีกครั้ง",errGen:"AI ตอบไม่ได้ ลองใหม่อีกครั้ง",enOnly:"ข้อมูลเมืองนี้แสดงเป็นภาษาอังกฤษ",foot1:"มีข้อมูลและที่พักแนะนำในตัวเว็บ 9 เมือง ควรตรวจสอบเวลาเปิด ราคา และกฎการเข้าประเทศก่อนเดินทาง",foot3:"ภาพจาก Wikipedia และ Wikimedia Commons แผนที่ © OpenStreetMap contributors อัตราแลกเปลี่ยนจาก"}
@@ -379,7 +424,7 @@ let rates=LS.get('atlas-rates',null);
 let cur=LS.get('atlas-cur',lang==='th'?'THB':'USD');
 const rateOf=c=>c==='USD'?1:(rates&&rates.rates&&rates.rates[c]);
 const showCur=()=>rateOf(cur)?cur:'USD';
-function fmtMoney(v,c){const d=v>=10||['JPY','KRW','VND','IDR','KHR','LAK','CLP','HUF','ISK'].includes(c)?0:2;try{return new Intl.NumberFormat(loc(),{style:'currency',currency:c,minimumFractionDigits:d,maximumFractionDigits:d}).format(v)}catch(e){return Math.round(v)+' '+c}}
+function fmtMoney(v,c){const d=v>=10||v===0||['JPY','KRW','VND','IDR','KHR','LAK','CLP','HUF','ISK'].includes(c)?0:2;try{return new Intl.NumberFormat(loc(),{style:'currency',currency:c,minimumFractionDigits:d,maximumFractionDigits:d}).format(v)}catch(e){return Math.round(v)+' '+c}}
 const money=usd=>{const c=showCur();return fmtMoney(usd*rateOf(c),c)};
 function fillCur(){
   const list=CURS.filter(c=>c==='USD'||rateOf(c));
@@ -476,16 +521,18 @@ let explore={code:'JP',city:'Kyoto'},guideState=null,map=null;
 const SAMPLE=()=>({v:2,sample:true,city:"Kyoto",code:"JP",start:"2027-04-03",end:"2027-04-06",
   places:[{id:'p1',name:"Fushimi Inari Taisha"},{id:'p2',name:"Nishiki Market"},{id:'p3',name:"Gion"},{id:'p4',name:"Arashiyama Bamboo Grove"},{id:'p5',name:"Kinkaku-ji"},{id:'p6',name:"Kiyomizu-dera"}],
   hotels:[{id:'h1',name:"Hotel Granvia Kyoto",area:"Kyoto Station",tier:"mid",usd:250}],
-  days:[{hotel:'h1',items:[{p:'p1',t:'Morning'},{p:'p2',t:'Afternoon'},{p:'p3',t:'Evening'}]},{hotel:'h1',items:[{p:'p4',t:'Morning'},{p:'p5',t:'Afternoon'}]},{hotel:'h1',items:[{p:'p6',t:'Morning'}]},{hotel:null,items:[]}]});
+  days:[{hotel:'h1',items:[{p:'p1',s:'08:00',m:150},{p:'p2',s:'12:00',m:90},{p:'p3',s:'17:30',m:90}]},{hotel:'h1',items:[{p:'p4',s:'08:30',m:180},{p:'p5',s:'13:30',m:60}]},{hotel:'h1',items:[{p:'p6',s:'09:00',m:90}]},{hotel:null,items:[]}],budget:{people:2,food:35,trans:10,tickets:60,other:0}});
 let trip=LS.get('atlas-trip-v2',null);
 if(!trip||trip.v!==2)trip=SAMPLE();
-function save(){LS.set('atlas-trip-v2',trip);$('tripCount').textContent=trip.places.length+trip.hotels.length}
+if(!trip.budget)trip.budget=null;
+let sharedMode=false,sharedBackup=null;
+function save(){if(!sharedMode)LS.set('atlas-trip-v2',trip);$('tripCount').textContent=trip.places.length+trip.hotels.length}
 const placeById=id=>trip.places.find(p=>p.id===id);
 
 function ensureTrip(city,code){
   if(trip.city===city)return false;
   const had=trip.city&&!trip.sample&&(trip.places.length||trip.hotels.length);
-  trip={v:2,sample:false,city,code,start:trip.start||'',end:trip.end||'',places:[],hotels:[],days:[]};
+  trip={v:2,sample:false,city,code,start:trip.start||'',end:trip.end||'',places:[],hotels:[],days:[],budget:trip.budget};
   syncDays();save();
   return had;
 }
@@ -502,7 +549,7 @@ function show(v,noScroll){
   if(!noScroll)window.scrollTo(0,0);
 }
 function go(v){if(location.hash!=='#'+v)location.hash=v;else show(v)}
-addEventListener('hashchange',()=>show(location.hash.slice(1)));
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#share='))checkShared();else show(location.hash.slice(1))});
 
 /* ---------- static text ---------- */
 function applyStatic(){
@@ -696,7 +743,7 @@ function renderTrip(fromShow){
   $('sDays').textContent=trip.days.length;$('sPlaces').textContent=trip.places.length;
   $('sHotelLbl').textContent=hc.n?t('hotelCost',{n:hc.n}):t('hotelCost0');
   $('sHotel').textContent=hc.sum?money(hc.sum):'–';
-  renderPlaces();renderHotelList();renderDays();
+  renderDayTabs();renderPlaces();renderHotelList();renderDays();renderBudget();
   if(fromShow)initTripMap();else drawMarkers();
 }
 function renderPlaces(){
@@ -710,26 +757,73 @@ function renderPlaces(){
 function renderHotelList(){
   $('hList').innerHTML=trip.hotels.length?trip.hotels.map(h=>'<div class="row"><span class="dot h">H</span><span class="nm">'+esc(h.name)+'<small>'+(h.usd?esc(money(h.usd))+' '+esc(t('perNightEst')):'')+'</small></span><button class="txt" type="button" data-alln="'+h.id+'" style="font-size:13px">'+esc(t('allNights'))+'</button><button class="x" type="button" data-delh="'+h.id+'" aria-label="'+esc(t('remove'))+'">×</button></div>').join(''):'<p class="note" style="margin:0">'+esc(t('noHotelsYet'))+'</p>';
 }
+const DURS=[30,60,90,120,180,240,480];
+const toMin=v=>{const m=/^(\d{1,2}):(\d{2})/.exec(v||'');return m?+m[1]*60+ +m[2]:540};
+const toHM=n=>{n=Math.max(0,Math.min(1439,Math.round(n)));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')};
+const fmtH=m=>t('hrs',{n:String(Math.round(m/30)/2)});
+function guideDur(name){
+  const g=GUIDES[trip.city]||cache['g:'+trip.code+':'+trip.city+':'+lang];const p=g&&g.places.find(x=>x.name===name);const v=p?String(p.time).toLowerCase():'';
+  if(/full/.test(v))return 480;if(/half/.test(v))return 240;const m=/(\d+(?:\.\d+)?)/.exec(v);if(!m)return 60;
+  return /min/.test(v)?Math.max(30,Math.round(+m[1]/15)*15):Math.max(30,Math.round(+m[1]*2)*30);
+}
+function nextStart(d){if(!d.items.length)return '09:00';let end=0;d.items.forEach(x=>{end=Math.max(end,toMin(x.s)+(x.m||60))});return toHM(Math.min(end+30,22*60))}
+function sortDay(d){d.items.sort((a,b)=>toMin(a.s)-toMin(b.s))}
+function migrateTrip(){
+  trip.budget=sanitizeBudget(trip.budget);
+  (trip.days||[]).forEach(d=>{let cur=540;d.items.forEach(it=>{if(!it.s){it.s=toHM(cur)}if(!it.m)it.m=60;cur=toMin(it.s)+it.m+30;delete it.t});sortDay(d)});
+}
+function sanitizeBudget(b){b=b||{};const n=(v,d)=>isFinite(+v)&&+v>=0?+v:d;return{people:Math.max(1,Math.min(20,Math.round(n(b.people,2))||2)),food:n(b.food,30),trans:n(b.trans,10),tickets:n(b.tickets,0),other:n(b.other,0)}}
+function budgetCalc(){const b=trip.budget,days=trip.days.length,h=hotelCost().sum,food=b.food*b.people*days,trans=b.trans*b.people*days,total=h+food+trans+b.tickets+b.other;return{h,food,trans,tickets:b.tickets,other:b.other,total,per:total/b.people}}
+function renderBudget(){
+  const r=rateOf(showCur())||1,b=trip.budget;
+  const setv=(id,v)=>{if(document.activeElement!==$(id))$(id).value=v};
+  setv('bPeople',b.people);setv('bFood',Math.round(b.food*r));setv('bTrans',Math.round(b.trans*r));setv('bTickets',Math.round(b.tickets*r));setv('bOther',Math.round(b.other*r));
+  renderBudgetLines();
+}
+function renderBudgetLines(){
+  const c=budgetCalc();
+  $('bLines').innerHTML=[['bHotels',c.h],['bFood',c.food],['bTrans',c.trans],['bTickets',c.tickets],['bOther',c.other]].map(([k,v])=>'<div><span>'+esc(t(k))+'</span><span>'+esc(money(v))+'</span></div>').join('')+
+    '<div class="tot"><span>'+esc(t('bTotal'))+'</span><span>'+esc(money(c.total))+'</span></div>'+(trip.budget.people>1?'<div class="pp"><span></span><span>'+esc(t('perPerson',{v:money(c.per)}))+'</span></div>':'');
+  $('sBudget').textContent=c.total?money(c.total):'–';
+}
+['bPeople','bFood','bTrans','bTickets','bOther'].forEach(id=>$(id).addEventListener('input',()=>{
+  const r=rateOf(showCur())||1,v=parseFloat($(id).value);const b=trip.budget;
+  if(id==='bPeople')b.people=Math.max(1,Math.min(20,Math.round(v)||1));
+  else b[{bFood:'food',bTrans:'trans',bTickets:'tickets',bOther:'other'}[id]]=isFinite(v)&&v>=0?v/r:0;
+  trip.sample=false;save();renderBudgetLines();
+}));
+let dayTab=-1;
+function renderDayTabs(){
+  if(dayTab>=trip.days.length)dayTab=-1;
+  const s=parseD(trip.start);
+  $('dTabs').hidden=!trip.days.length;
+  $('dTabs').innerHTML='<button type="button" role="tab" data-tab="-1"'+(dayTab===-1?' class="on" aria-selected="true"':'')+'>'+esc(t('allDays'))+'<small>'+esc(t('placesN'))+' '+trip.places.length+'</small></button>'+trip.days.map((d,i)=>'<button type="button" role="tab" data-tab="'+i+'"'+(dayTab===i?' class="on" aria-selected="true"':'')+'>'+esc(t('dayN',{n:i+1}))+'<small>'+esc(s?fmtD(new Date(s.getTime()+i*864e5)):'')+(d.items.length?' · '+d.items.length:'')+'</small></button>').join('');
+}
+$('dTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;dayTab=+b.dataset.tab;if(tmap)tmap._fitted=false;renderDayTabs();renderDays();drawMarkers()});
 function renderDays(){
   if(!trip.days.length){$('days').innerHTML='<p class="empty">'+esc(t('noDates'))+'</p>';return}
   const s=parseD(trip.start);
   const placeOpts='<option value="">'+esc(t('choosePlace'))+'</option>'+trip.places.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
-  const tm=sel=>['Morning','Afternoon','Evening'].map(x=>'<option value="'+x+'"'+(x===sel?' selected':'')+'>'+esc(t(x))+'</option>').join('');
+  const durOpts=m=>{const list=DURS.includes(m)?DURS:[...DURS,m].sort((a,b)=>a-b);return list.map(x=>'<option value="'+x+'"'+(x===m?' selected':'')+'>'+esc(T[lang]['d'+x]?t('d'+x):fmtH(x))+'</option>').join('')};
   $('days').innerHTML=trip.days.map((d,i)=>{
+    if(dayTab>=0&&i!==dayTab)return '';
     const date=s?fmtD(new Date(s.getTime()+i*864e5)):'';
     const last=i===trip.days.length-1;
-    return '<div class="day"><div class="dh"><div><span class="n">'+esc(t('dayN',{n:i+1}))+'</span><span class="d">'+esc(date)+'</span></div>'+
+    const total=d.items.reduce((a,x)=>a+(x.m||60),0);
+    let span='';
+    if(d.items.length){const st=toMin(d.items[0].s);let en=0;d.items.forEach(x=>{en=Math.max(en,toMin(x.s)+(x.m||60))});span='<span class="span'+(total>600?' busy':'')+'">'+esc(toHM(st)+'–'+toHM(en))+' · '+esc(total>600?t('busy'):t('planned',{h:fmtH(total)}))+'</span>'}
+    return '<div class="day"><div class="dh"><div><span class="n">'+esc(t('dayN',{n:i+1}))+'</span><span class="d">'+esc(date)+'</span>'+span+'</div>'+
      (!last&&trip.hotels.length?'<label class="night">'+esc(t('night'))+' <select data-night="'+i+'"><option value="">'+esc(t('noHotel'))+'</option>'+trip.hotels.map(h=>'<option value="'+h.id+'"'+(h.id===d.hotel?' selected':'')+'>'+esc(h.name)+'</option>').join('')+'</select></label>':'')+'</div>'+
-     '<ul class="items">'+(d.items.length?d.items.map((it,j)=>{const p=placeById(it.p);return '<li><select data-time="'+i+':'+j+'" aria-label="Time">'+tm(it.t)+'</select><span>'+esc(p?p.name:'?')+'</span><span class="ctl"><button class="x" type="button" data-mv="'+i+':'+j+':-1" aria-label="'+esc(t('up'))+'"'+(j===0?' disabled':'')+'>↑</button><button class="x" type="button" data-mv="'+i+':'+j+':1" aria-label="'+esc(t('down'))+'"'+(j===d.items.length-1?' disabled':'')+'>↓</button><button class="x" type="button" data-rm="'+i+':'+j+'" aria-label="'+esc(t('remove'))+'">×</button></span></li>'}).join(''):'<li><span style="grid-column:1/-1;color:var(--mute)">'+esc(t('nothing'))+'</span></li>')+'</ul>'+
-     (trip.places.length?'<form class="dadd" data-day="'+i+'"><select class="tm" aria-label="Time">'+tm('Morning')+'</select><select aria-label="'+esc(t('choosePlace'))+'">'+placeOpts+'</select><button type="submit" class="sm">'+esc(t('add'))+'</button></form>':'')+'</div>';
+     '<ul class="items">'+(d.items.length?d.items.map((it,j)=>{const p=placeById(it.p);return '<li><input type="time" value="'+esc(it.s)+'" data-st="'+i+':'+j+'" aria-label="'+esc(t('startT'))+'"><span>'+esc(p?p.name:'?')+'<small>'+esc(t('until',{t:toHM(toMin(it.s)+(it.m||60))}))+'</small></span><select data-du="'+i+':'+j+'" aria-label="Length">'+durOpts(it.m||60)+'</select><button class="x" type="button" data-rm="'+i+':'+j+'" aria-label="'+esc(t('remove'))+'">×</button></li>'}).join(''):'<li><span style="grid-column:1/-1;color:var(--mute)">'+esc(t('nothing'))+'</span></li>')+'</ul>'+
+     (trip.places.length?'<form class="dadd" data-day="'+i+'"><input type="time" value="'+nextStart(d)+'" aria-label="'+esc(t('startT'))+'"><select aria-label="'+esc(t('choosePlace'))+'">'+placeOpts+'</select><button type="submit" class="sm">'+esc(t('add'))+'</button></form>':'')+'</div>';
   }).join('');
 }
 function changed(){trip.sample=false;save();renderTrip(false)}
 $('tStart').addEventListener('change',()=>{trip.start=$('tStart').value;syncDays();changed()});
 $('tEnd').addEventListener('change',()=>{trip.end=$('tEnd').value;syncDays();changed()});
-$('pList').addEventListener('change',e=>{const s=e.target.closest('[data-assign]');if(!s||s.value==='')return;trip.days[+s.value].items.push({p:s.dataset.assign,t:'Morning'});changed()});
+$('pList').addEventListener('change',e=>{const s=e.target.closest('[data-assign]');if(!s||s.value==='')return;const d=trip.days[+s.value],p=placeById(s.dataset.assign);d.items.push({p:s.dataset.assign,s:nextStart(d),m:guideDur(p?p.name:'')});sortDay(d);changed()});
 $('pList').addEventListener('click',e=>{const b=e.target.closest('[data-delp]');if(!b)return;const id=b.dataset.delp;trip.places=trip.places.filter(p=>p.id!==id);trip.days.forEach(d=>d.items=d.items.filter(x=>x.p!==id));changed()});
-$('pSugg').addEventListener('click',e=>{const b=e.target.closest('[data-sug]');if(!b)return;trip.places.push({id:uid(),name:b.dataset.sug});changed()});
+$('pSugg').addEventListener('click',e=>{const b=e.target.closest('[data-sug]');if(!b)return;const np={id:uid(),name:b.dataset.sug};trip.places.push(np);if(dayTab>=0&&trip.days[dayTab]){const d=trip.days[dayTab];d.items.push({p:np.id,s:nextStart(d),m:guideDur(np.name)});sortDay(d)}changed()});
 $('hList').addEventListener('click',e=>{
   const a=e.target.closest('[data-alln]');if(a){trip.days.forEach((d,i)=>{if(i<trip.days.length-1)d.hotel=a.dataset.alln});changed();return}
   const b=e.target.closest('[data-delh]');if(b){const id=b.dataset.delh;trip.hotels=trip.hotels.filter(h=>h.id!==id);trip.days.forEach(d=>{if(d.hotel===id)d.hotel=null});changed()}
@@ -737,14 +831,92 @@ $('hList').addEventListener('click',e=>{
 $('goHotels').onclick=()=>{if(trip.city){explore={code:trip.code||explore.code,city:trip.city}}go('hotels')};
 $('days').addEventListener('change',e=>{
   const n=e.target.closest('[data-night]');if(n){trip.days[+n.dataset.night].hotel=n.value||null;changed();return}
-  const tmS=e.target.closest('[data-time]');if(tmS){const[i,j]=tmS.dataset.time.split(':').map(Number);trip.days[i].items[j].t=tmS.value;changed()}
+  const st=e.target.closest('[data-st]');if(st){const[i,j]=st.dataset.st.split(':').map(Number);if(/^\d{2}:\d{2}/.test(st.value)){trip.days[i].items[j].s=st.value.slice(0,5);sortDay(trip.days[i])}changed();return}
+  const du=e.target.closest('[data-du]');if(du){const[i,j]=du.dataset.du.split(':').map(Number);trip.days[i].items[j].m=+du.value||60;changed()}
 });
 $('days').addEventListener('click',e=>{
-  const m=e.target.closest('[data-mv]');if(m){const[i,j,dd]=m.dataset.mv.split(':').map(Number);const it=trip.days[i].items;const k=j+dd;if(k<0||k>=it.length)return;[it[j],it[k]]=[it[k],it[j]];changed();return}
   const r=e.target.closest('[data-rm]');if(r){const[i,j]=r.dataset.rm.split(':').map(Number);trip.days[i].items.splice(j,1);changed()}
 });
-$('days').addEventListener('submit',e=>{const f=e.target.closest('[data-day]');if(!f)return;e.preventDefault();const sels=f.querySelectorAll('select');if(!sels[1].value)return;trip.days[+f.dataset.day].items.push({p:sels[1].value,t:sels[0].value});changed()});
-$('clearTrip').onclick=()=>{if(!confirm(t('clearQ')))return;trip={v:2,sample:false,city:trip.city,code:trip.code,start:'',end:'',places:[],hotels:[],days:[]};changed()};
+$('days').addEventListener('submit',e=>{const f=e.target.closest('[data-day]');if(!f)return;e.preventDefault();const sel=f.querySelector('select'),tm=f.querySelector('input[type=time]');if(!sel.value)return;const d=trip.days[+f.dataset.day],p=placeById(sel.value);d.items.push({p:sel.value,s:/^\d{2}:\d{2}/.test(tm.value)?tm.value.slice(0,5):nextStart(d),m:guideDur(p?p.name:'')});sortDay(d);changed()});
+$('clearTrip').onclick=()=>{if(!confirm(t('clearQ')))return;trip={v:2,sample:false,city:trip.city,code:trip.code,start:'',end:'',places:[],hotels:[],days:[],budget:trip.budget};changed()};
+
+
+/* ---------- share, print, calendar ---------- */
+const toolMsg=m=>{$('toolMsg').textContent=m;clearTimeout(toolMsg._t);toolMsg._t=setTimeout(()=>$('toolMsg').textContent='',6000)};
+const b64u=u8=>{let x='';for(let i=0;i<u8.length;i++)x+=String.fromCharCode(u8[i]);return btoa(x).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+async function packTrip(){
+  const pi=new Map(trip.places.map((p,i)=>[p.id,i])),hi=new Map(trip.hotels.map((h,i)=>[h.id,i]));
+  const o={c:trip.city,k:trip.code,s:trip.start,e:trip.end,
+    p:trip.places.map(p=>[p.name,p.lat!=null?+(+p.lat).toFixed(5):null,p.lon!=null?+(+p.lon).toFixed(5):null]),
+    h:trip.hotels.map(h=>[h.name,Math.round(h.usd||0),h.area||'',h.tier||'mid']),
+    d:trip.days.map(d=>[d.hotel&&hi.has(d.hotel)?hi.get(d.hotel):-1,d.items.filter(it=>pi.has(it.p)).map(it=>[pi.get(it.p),it.s,it.m])]),
+    b:trip.budget};
+  const json=JSON.stringify(o);
+  if(window.CompressionStream){try{const st=new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw'));return 'z'+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}catch(e){}}
+  return 'j'+b64u(new TextEncoder().encode(json));
+}
+async function unpackTrip(str){
+  let x=str.slice(1).replace(/-/g,'+').replace(/_/g,'/');while(x.length%4)x+='=';
+  const u8=Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+  const json=str[0]==='z'?await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text():new TextDecoder().decode(u8);
+  const o=JSON.parse(json);
+  const places=(o.p||[]).map(r=>({id:uid(),name:String(r[0]||''),lat:r[1]==null?undefined:+r[1],lon:r[2]==null?undefined:+r[2]})).filter(p=>p.name);
+  const hotels=(o.h||[]).map(r=>({id:uid(),name:String(r[0]||''),usd:+r[1]||0,area:String(r[2]||''),tier:['budget','mid','lux'].includes(r[3])?r[3]:'mid'})).filter(h=>h.name);
+  const days=(o.d||[]).slice(0,21).map(r=>({hotel:r[0]>=0&&hotels[r[0]]?hotels[r[0]].id:null,items:(r[1]||[]).filter(x=>places[x[0]]).map(x=>({p:places[x[0]].id,s:/^\d{2}:\d{2}$/.test(x[1])?x[1]:'09:00',m:Math.max(15,Math.min(720,+x[2]||60))}))}));
+  return {v:2,sample:false,city:String(o.c||''),code:String(o.k||'').slice(0,3),start:String(o.s||''),end:String(o.e||''),places,hotels,days,budget:sanitizeBudget(o.b)};
+}
+$('shareBtn').onclick=async()=>{
+  const url=location.origin+location.pathname+'#share='+await packTrip();
+  if(navigator.share){try{await navigator.share({title:'Atlas · '+trip.city,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(url);$('shareLink').hidden=true;toolMsg(t('copied'))}
+  catch(e){$('shareLink').value=url;$('shareLink').hidden=false;$('shareLink').select();toolMsg(t('copyFail'))}
+};
+async function checkShared(){
+  if(!location.hash.startsWith('#share='))return;
+  const code=location.hash.slice(7);
+  history.replaceState(null,'',location.pathname+'#trip');
+  try{const st=await unpackTrip(code);sharedBackup=trip;trip=st;sharedMode=true;
+    $('sharedTxt').textContent=t('sharedBanner',{c:st.city+(st.code?', '+cname(st.code):'')});$('sharedBar').hidden=false;
+    if(tmap)tmap._fitted=false;tCityShown='';
+  }catch(e){}
+  show('trip');
+}
+$('saveShared').onclick=()=>{sharedMode=false;sharedBackup=null;$('sharedBar').hidden=true;save();renderTrip(false)};
+$('discardShared').onclick=()=>{trip=sharedBackup||SAMPLE();sharedBackup=null;sharedMode=false;$('sharedBar').hidden=true;migrateTrip();save();if(tmap)tmap._fitted=false;tCityShown='';renderTrip(true)};
+
+$('printBtn').onclick=()=>{
+  const s=parseD(trip.start),c=budgetCalc();
+  let h='<h1>'+esc(trip.city+(trip.code?', '+cname(trip.code):''))+'</h1><p class="m">'+esc(s?fmtD(s)+' – '+fmtD(new Date(s.getTime()+(trip.days.length-1)*864e5)):'')+'</p>';
+  trip.days.forEach((d,i)=>{
+    const hot=trip.hotels.find(x=>x.id===d.hotel);
+    h+='<h2>'+esc(t('dayN',{n:i+1}))+(s?' · '+esc(fmtD(new Date(s.getTime()+i*864e5))):'')+'</h2><table>'+
+      (d.items.length?d.items.map(it=>{const p=placeById(it.p);return '<tr><td class="r">'+esc(it.s+'–'+toHM(toMin(it.s)+(it.m||60)))+'</td><td>'+esc(p?p.name:'')+'</td></tr>'}).join(''):'<tr><td class="m">'+esc(t('nothing'))+'</td></tr>')+'</table>'+
+      (hot?'<p class="m">'+esc(t('nightAt',{h:hot.name}))+'</p>':'');
+  });
+  h+='<h2>'+esc(t('budgetTitle'))+'</h2><table>'+[['bHotels',c.h],['bFood',c.food],['bTrans',c.trans],['bTickets',c.tickets],['bOther',c.other],['bTotal',c.total]].map(([k,v])=>'<tr><td>'+esc(t(k))+'</td><td class="r">'+esc(money(v))+'</td></tr>').join('')+'</table>';
+  $('printOut').innerHTML=h;
+  setTimeout(()=>window.print(),50);
+};
+$('calBtn').onclick=()=>{
+  const s=parseD(trip.start);
+  if(!s||!trip.days.some(d=>d.items.length)){toolMsg(t('noItemsCal'));return}
+  const pad=n=>String(n).padStart(2,'0'),ie=v=>String(v).replace(/\\/g,'\\\\').replace(/;/g,'\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const ymd=dt=>dt.getUTCFullYear()+pad(dt.getUTCMonth()+1)+pad(dt.getUTCDate());
+  const hm=n=>pad(Math.floor(n/60))+pad(n%60)+'00';
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Atlas//Trip planner//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH'];
+  trip.days.forEach((d,i)=>{
+    const dt=new Date(s.getTime()+i*864e5),day=ymd(dt);
+    d.items.forEach((it,j)=>{const p=placeById(it.p);if(!p)return;const a=toMin(it.s),b=Math.min(a+(it.m||60),1439);
+      L.push('BEGIN:VEVENT','UID:'+uid()+'-'+i+'-'+j+'@atlas','DTSTAMP:'+stamp,'DTSTART:'+day+'T'+hm(a),'DTEND:'+day+'T'+hm(b),'SUMMARY:'+ie(p.name),'LOCATION:'+ie(p.name+', '+trip.city),'END:VEVENT')});
+    const hot=trip.hotels.find(x=>x.id===d.hotel);
+    if(hot)L.push('BEGIN:VEVENT','UID:'+uid()+'-n'+i+'@atlas','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+day,'DTEND;VALUE=DATE:'+ymd(new Date(dt.getTime()+864e5)),'SUMMARY:'+ie(t('nightAt',{h:hot.name})),'TRANSP:TRANSPARENT','END:VEVENT');
+  });
+  L.push('END:VCALENDAR');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([L.join('\r\n')],{type:'text/calendar'}));
+  a.download='atlas-'+String(trip.city||'trip').replace(/[^a-z0-9]+/gi,'-').toLowerCase()+'.ics';document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toolMsg(t('calDone'));
+};
 
 /* ---------- city map (Leaflet + OpenStreetMap) ---------- */
 let tmap=null,tlayer=null,tCityShown='';
@@ -779,24 +951,29 @@ function initTripMap(){
   }
   drawMarkers();
 }
+const pinIcon=(txt,blue)=>L.divIcon({className:'',html:'<span style="display:grid;place-items:center;width:26px;height:26px;border-radius:'+(blue?'7px':'50%')+';background:'+(blue?'#2438f0':'#111')+';color:#fff;font:600 12px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)">'+txt+'</span>',iconSize:[26,26],iconAnchor:[13,13]});
+function geoFor(o){if(o.lat!=null)return true;if(!o.geoTried){o.geoTried=true;geocode(o.name+', '+trip.city).then(r=>{if(r){o.lat=r.lat;o.lon=r.lon;save();drawMarkers()}})}return false}
 function drawMarkers(){
   if(!tmap)return;tlayer.clearLayers();
   const pts=[];
-  trip.places.forEach((p,i)=>{
-    if(p.lat==null){if(!p.geoTried){p.geoTried=true;geocode(p.name+', '+trip.city).then(r=>{if(r){p.lat=r.lat;p.lon=r.lon;save();drawMarkers()}})}return}
-    pts.push([p.lat,p.lon]);
-    L.marker([p.lat,p.lon],{icon:L.divIcon({className:'',html:'<span style="display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#111;color:#fff;font:600 11px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)">'+(i+1)+'</span>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(p.name).addTo(tlayer);
-  });
-  trip.hotels.forEach(h=>{
-    if(h.lat==null){if(!h.geoTried){h.geoTried=true;geocode(h.name+', '+trip.city).then(r=>{if(r){h.lat=r.lat;h.lon=r.lon;save();drawMarkers()}})}return}
-    pts.push([h.lat,h.lon]);
-    L.marker([h.lat,h.lon],{icon:L.divIcon({className:'',html:'<span style="display:grid;place-items:center;width:24px;height:24px;border-radius:6px;background:#2438f0;color:#fff;font:600 11px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)">H</span>',iconSize:[24,24],iconAnchor:[12,12]})}).bindTooltip(h.name).addTo(tlayer);
-  });
-  if(pts.length>1&&!tmap._fitted){tmap.fitBounds(pts,{padding:[30,30],maxZoom:14});tmap._fitted=true}
+  if(dayTab>=0&&trip.days[dayTab]){
+    const d=trip.days[dayTab],line=[];
+    const hid=d.hotel||(dayTab>0?trip.days[dayTab-1].hotel:null),hot=trip.hotels.find(h=>h.id===hid);
+    if(hot&&geoFor(hot)){pts.push([hot.lat,hot.lon]);line.push([hot.lat,hot.lon]);L.marker([hot.lat,hot.lon],{icon:pinIcon('H',true)}).bindTooltip(hot.name).addTo(tlayer)}
+    d.items.forEach((it,j)=>{const p=placeById(it.p);if(!p||!geoFor(p))return;pts.push([p.lat,p.lon]);line.push([p.lat,p.lon]);
+      L.marker([p.lat,p.lon],{icon:pinIcon(j+1)}).bindTooltip(it.s+' · '+p.name).addTo(tlayer)});
+    if(line.length>1)L.polyline(line,{color:'#2438f0',weight:3,opacity:.8,dashArray:'6 8'}).addTo(tlayer);
+  }else{
+    trip.places.forEach((p,i)=>{if(!geoFor(p))return;pts.push([p.lat,p.lon]);L.marker([p.lat,p.lon],{icon:pinIcon(i+1)}).bindTooltip(p.name).addTo(tlayer)});
+    trip.hotels.forEach(h=>{if(!geoFor(h))return;pts.push([h.lat,h.lon]);L.marker([h.lat,h.lon],{icon:pinIcon('H',true)}).bindTooltip(h.name).addTo(tlayer)});
+  }
+  if(!tmap._fitted&&pts.length){if(pts.length>1)tmap.fitBounds(pts,{padding:[34,34],maxZoom:15});else tmap.setView(pts[0],14);tmap._fitted=true}
 }
 function addPlace(name,lat,lon){
   if(!trip.city)return;
-  trip.places.push({id:uid(),name,lat,lon,mine:true});changed();
+  const np={id:uid(),name,lat,lon,mine:true};trip.places.push(np);
+  if(dayTab>=0&&trip.days[dayTab]){const d=trip.days[dayTab];d.items.push({p:np.id,s:nextStart(d),m:60});sortDay(d)}
+  changed();
 }
 function dropPin(ll){
   if(!trip.city)return;
@@ -841,7 +1018,9 @@ $('lang').addEventListener('change',()=>{
 applyStatic();save();
 initMap();
 selectCountry('JP',false);
-show(location.hash.slice(1)||'explore',true);
+migrateTrip();
+show(location.hash.startsWith('#share=')?'trip':(location.hash.slice(1)||'explore'),true);
+checkShared();
 loadRates();
 }
 </script>
