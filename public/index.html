@@ -343,6 +343,7 @@ footer a{color:var(--mute)}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsvectormap/1.5.0/maps/world.js"></script>
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="data.js"></script>
+<script src="data-europe1.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -408,6 +409,13 @@ if(window.ATLAS_EXTRA){const X=window.ATLAS_EXTRA;
   for(const c in X.countries||{})COUNTRIES[c]=[...new Set([...(COUNTRIES[c]||[]),...X.countries[c]])];
   for(const n in X.guides||{}){const g=X.guides[n];GUIDES[n]={summary:g.summary,bestTime:g.bestTime,gettingAround:g.gettingAround,places:(g.places||[]).map(a=>P(a[0],a[1],a[2],a[3])),todo:g.todo||[]}}
   for(const n in X.hotels||{})HOTELS[n]=X.hotels[n];
+}
+for(const D of (window.ATLAS_DATA||[])){
+  for(const c in D.countries||{})COUNTRIES[c]=[...new Set([...(COUNTRIES[c]||[]),...D.countries[c]])];
+  for(const n in D.g||{}){const r=D.g[n];
+    GUIDES[n]={summary:r[0],bestTime:r[1],gettingAround:r[2],places:(r[3]||[]).map(x=>{const a=x.split('|');return P(a[0],a[1]||'Landmark',a[2]||'',a[3]||'')}),todo:r[4]||[]};
+    if(r[5]&&r[5].length)HOTELS[n]=r[5].map(x=>{const a=x.split('|');return [a[0],a[1]||'',['budget','mid','lux'].includes(a[2])?a[2]:'mid',+a[3]||0]});
+  }
 }
 const POPULAR=["TH","JP","KR","VN","SG","HK","TW","FR","IT","GB","US"];
 const CCY={JP:"JPY",TH:"THB",FR:"EUR",IT:"EUR",ES:"EUR",DE:"EUR",NL:"EUR",PT:"EUR",GR:"EUR",AT:"EUR",IE:"EUR",BE:"EUR",FI:"EUR",HR:"EUR",GB:"GBP",US:"USD",KR:"KRW",CN:"CNY",HK:"HKD",TW:"TWD",SG:"SGD",MY:"MYR",ID:"IDR",VN:"VND",PH:"PHP",IN:"INR",AU:"AUD",NZ:"NZD",CA:"CAD",CH:"CHF",AE:"AED",TR:"TRY",MX:"MXN",BR:"BRL",EG:"EGP",ZA:"ZAR",KH:"KHR",LA:"LAK",MM:"MMK",NP:"NPR",LK:"LKR",MV:"MVR",SE:"SEK",NO:"NOK",DK:"DKK",CZ:"CZK",HU:"HUF",PL:"PLN",IS:"ISK",MA:"MAD",PE:"PEN",AR:"ARS",CL:"CLP",SA:"SAR",QA:"QAR",IL:"ILS",JO:"JOD"};
