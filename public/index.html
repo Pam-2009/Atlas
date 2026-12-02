@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600&family=Noto+Serif+Thai:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
 <style>
 /* VOICE quiet and editorial with a hotel brand's polish: big photographs, black and white, fine rules
    IDEA a printed atlas in three chapters: explore a place, choose a stay, then lay out the trip day by day
@@ -128,7 +128,7 @@ button:disabled{opacity:.5;cursor:default}
 .sum span{display:block;font-size:13px;color:var(--mute)}
 .sum b{font:400 30px/1.1 var(--serif);white-space:nowrap}
 .tmapw{position:relative;margin-top:22px}
-#tmap{height:clamp(300px,40vw,440px);background:var(--soft);z-index:0}
+#tmap{height:clamp(320px,44vw,500px);background:#e8eef1;z-index:0;border-radius:4px;overflow:hidden}
 .tsearch{display:flex;gap:12px;align-items:end;margin-top:12px}
 .tsearch button{flex:none}
 .results{list-style:none;margin:6px 0 0;padding:0;border:1px solid var(--line);background:var(--bg)}
@@ -188,7 +188,15 @@ button:disabled{opacity:.5;cursor:default}
 .blines .pp{color:var(--mute);font-size:14px;border-top:0;padding-top:0}
 #printOut{display:none}
 @media print{body>*:not(#printOut){display:none!important}#printOut{display:block;color:#000;font:12pt/1.5 Inter,"Noto Sans Thai",Arial,sans-serif}#printOut h1{font:400 30pt/1.1 "Instrument Serif",Georgia,serif;margin:0 0 4pt}#printOut h2{font:400 18pt/1.2 "Instrument Serif",Georgia,serif;margin:16pt 0 4pt;border-top:1pt solid #000;padding-top:8pt}#printOut table{width:100%;border-collapse:collapse}#printOut td{padding:3pt 6pt 3pt 0;vertical-align:top;border-bottom:.5pt solid #ccc}#printOut td.r{text-align:right;white-space:nowrap}#printOut .m{color:#555}}
-.leaflet-tile-pane{filter:grayscale(1) contrast(.92) brightness(1.04)}
+.mk{width:28px;height:28px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font:600 12px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45);cursor:pointer}
+.mk.h{border-radius:8px;background:#2438f0}
+.mk.s{width:34px;height:34px;background:#ea4335;font-size:16px}
+.maplibregl-popup-content{color:#111;font:14px/1.4 var(--sans);padding:12px 14px;border-radius:10px;max-width:260px}
+.maplibregl-popup-content b{display:block;font-weight:600}
+.maplibregl-popup-content small{display:block;color:#666;margin:2px 0 8px}
+.maplibregl-popup-content .go{min-height:36px;font-size:13px;width:100%}
+.results li.on{background:var(--soft)}
+.results li .nm{cursor:pointer;flex:1}
 .pin{display:grid;gap:8px;min-width:200px}
 .pin input{min-height:36px;padding:6px 0;color:#111;border-bottom-color:#111}
 .pin button{min-height:34px;font-size:13px;color:#fff}
@@ -327,13 +335,13 @@ footer a{color:var(--mute)}
 <hr class="rule">
 <footer class="band"><div class="wrap">
  <p data-t="foot1">Nine cities have built-in guides and hotel picks. Check opening hours, prices and entry rules before you go.</p>
- <p><span data-t="foot3">Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors. Exchange rates by</span> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>.</p>
+ <p><span data-t="foot3">Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors, OpenFreeMap. Exchange rates by</span> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>.</p>
 </div></footer>
 
 <div id="printOut"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsvectormap/1.5.0/js/jsvectormap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsvectormap/1.5.0/maps/world.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -405,11 +413,11 @@ const T={
 en:{allDays:"All days",startT:"Start",until:"until {t}",planned:"{h} planned",busy:"Busy day: over 10 hours",hrs:"{n} h",d30:"30 min",d60:"1 h",d90:"1.5 h",d120:"2 h",d180:"3 h",d240:"Half day",d480:"Full day",budgetTitle:"Budget",travellers:"Travellers",foodPP:"Food per person per day",transPP:"Transport per person per day",tickets:"Tickets and activities",other:"Flights and other",bHotels:"Hotels",bFood:"Food",bTrans:"Local transport",bTickets:"Tickets and activities",bOther:"Flights and other",bTotal:"Total",perPerson:"{v} per person",budgetNote:"Estimates. Food and transport start at rough averages; change them to fit your travel style.",statBudget:"Total budget",share:"Share",print:"Print or PDF",calendar:"Add to calendar",copied:"Link copied. Send it to anyone.",copyFail:"Copy this link:",sharedBanner:"You are viewing a shared trip to {c}.",saveShared:"Save as my trip",discardShared:"Keep my own trip",noItemsCal:"Add dates and put places into days first.",calDone:"Calendar file downloaded. Open it to add the events.",nightAt:"Night at {h}",tabExplore:"Explore",tabHotels:"Hotels",tabTrip:"My trip",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Pick a country on the map, then a city. Collect places, choose a hotel, and lay out your days.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",seeHotels:"See hotels",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",map:"Map ↗",
 hotelsIn:"Hotels in {c}",where:"Where",checkin:"Check in",checkout:"Check out",guests:"Guests",find:"See live prices",seeMore:"See more hotels",seeMorePlaces:"See more places",moreBooking:"See more hotels on Booking.com",all:"All",budgetT:"Budget",midT:"Mid-range",luxT:"Luxury",perNightEst:"per night, est.",addToTrip:"Add to my trip",inTrip:"In my trip",book:"Booking.com ↗",ownHotel:"Add a hotel yourself",hotelName:"Hotel name",perNight:"Per night",hotelNote:"Prices are typical estimates per night for a double room and change with dates and season. Check live prices before you book.",noHotels:"We don't have hotel picks for this city yet. Use “See live prices” or add a hotel yourself.",pickCityFirst:"Pick a city in Explore first.",
 from:"From",to:"To",days:"Days",placesN:"Places",hotelCost:"Hotels · {n} nights",hotelCost0:"Hotels",searchPlace:"Search a place to add",search:"Search",mapHint:"Or tap the map to drop a pin and name it.",placesTitle:"Places",suggested:"Suggested",hotelsTitle:"Hotels",browseHotels:"Browse hotels",noPlaces:"No places yet. Add some from the suggestions, the search box or the map.",noHotelsYet:"No hotels yet.",notPlanned:"Not planned",dayN:"Day {n}",addToDay:"Add to day",chooseDay:"Day…",night:"Night at",noHotel:"No hotel",allNights:"Use for every night",nothing:"Nothing planned yet.",choosePlace:"Choose a place…",add:"Add",Morning:"Morning",Afternoon:"Afternoon",Evening:"Evening",noDates:"Choose your dates above to create the days.",maxDays:"Plans are limited to 21 days.",sample:"An example trip is loaded so you can see how it works.",clear:"Start a new trip",clearQ:"Clear this trip?",pinName:"Name this place",addPin:"Add to trip",noResults:"No places found.",searching:"Searching",remove:"Remove",up:"Move up",down:"Move down",newTrip:"New trip to {c}. Your previous trip was replaced.",
-errNone:"AI is not set up yet. Add your API key (see the setup guide).",errBusy:"AI is busy. Wait a minute and try again.",errNet:"No connection. Check your internet and try again.",errGen:"AI could not answer that. Try again.",enOnly:"This guide is shown in English.",foot1:"Nine cities have built-in guides and hotel picks. Check opening hours, prices and entry rules before you go.",foot3:"Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors. Exchange rates by"},
+errNone:"AI is not set up yet. Add your API key (see the setup guide).",errBusy:"AI is busy. Wait a minute and try again.",errNet:"No connection. Check your internet and try again.",errGen:"AI could not answer that. Try again.",enOnly:"This guide is shown in English.",foot1:"Nine cities have built-in guides and hotel picks. Check opening hours, prices and entry rules before you go.",foot3:"Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors, OpenFreeMap. Exchange rates by"},
 th:{allDays:"ทุกวัน",startT:"เริ่ม",until:"ถึง {t}",planned:"วางแผนไว้ {h}",busy:"วันนี้แน่นเกิน 10 ชั่วโมง",hrs:"{n} ชม.",d30:"30 นาที",d60:"1 ชม.",d90:"1.5 ชม.",d120:"2 ชม.",d180:"3 ชม.",d240:"ครึ่งวัน",d480:"ทั้งวัน",budgetTitle:"งบประมาณ",travellers:"จำนวนคน",foodPP:"ค่าอาหารต่อคนต่อวัน",transPP:"ค่าเดินทางต่อคนต่อวัน",tickets:"ค่าตั๋วและกิจกรรม",other:"ค่าเครื่องบินและอื่น ๆ",bHotels:"ที่พัก",bFood:"อาหาร",bTrans:"เดินทางในเมือง",bTickets:"ตั๋วและกิจกรรม",bOther:"เครื่องบินและอื่น ๆ",bTotal:"รวม",perPerson:"คนละ {v}",budgetNote:"เป็นการประมาณ ค่าอาหารและค่าเดินทางเริ่มจากค่าเฉลี่ยคร่าว ๆ ปรับได้ตามสไตล์การเที่ยวของคุณ",statBudget:"งบรวม",share:"แชร์",print:"พิมพ์ / PDF",calendar:"เพิ่มลงปฏิทิน",copied:"คัดลอกลิงก์แล้ว ส่งให้ใครก็ได้",copyFail:"คัดลอกลิงก์นี้:",sharedBanner:"คุณกำลังดูทริปที่แชร์มา ไป {c}",saveShared:"บันทึกเป็นทริปของฉัน",discardShared:"ใช้ทริปเดิมของฉัน",noItemsCal:"ใส่วันที่และจัดสถานที่ลงในแต่ละวันก่อน",calDone:"ดาวน์โหลดไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มกิจกรรม",nightAt:"พักที่ {h}",tabExplore:"สำรวจ",tabHotels:"ที่พัก",tabTrip:"ทริปของฉัน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ เลือกที่พัก แล้วจัดแผนเที่ยวแต่ละวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",seeHotels:"ดูที่พัก",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",map:"แผนที่ ↗",
 hotelsIn:"ที่พักใน{c}",where:"ที่ไหน",checkin:"เช็กอิน",checkout:"เช็กเอาต์",guests:"ผู้เข้าพัก",find:"ดูราคาจริง",seeMore:"ดูที่พักเพิ่มเติม",seeMorePlaces:"ดูสถานที่เพิ่มเติม",moreBooking:"ดูโรงแรมเพิ่มเติมใน Booking.com",all:"ทั้งหมด",budgetT:"ประหยัด",midT:"ระดับกลาง",luxT:"หรู",perNightEst:"ต่อคืน (ประมาณ)",addToTrip:"เพิ่มในทริป",inTrip:"อยู่ในทริปแล้ว",book:"Booking.com ↗",ownHotel:"เพิ่มที่พักเอง",hotelName:"ชื่อที่พัก",perNight:"ต่อคืน",hotelNote:"ราคาเป็นราคาประมาณต่อคืนสำหรับห้องคู่ และเปลี่ยนตามวันและฤดูกาล ควรเช็กราคาจริงก่อนจอง",noHotels:"ยังไม่มีรายชื่อที่พักแนะนำสำหรับเมืองนี้ กด “ดูราคาจริง” หรือเพิ่มที่พักเอง",pickCityFirst:"เลือกเมืองในหน้าสำรวจก่อน",
 from:"วันไป",to:"วันกลับ",days:"จำนวนวัน",placesN:"สถานที่",hotelCost:"ค่าที่พัก · {n} คืน",hotelCost0:"ค่าที่พัก",searchPlace:"ค้นหาสถานที่เพื่อเพิ่ม",search:"ค้นหา",mapHint:"หรือแตะบนแผนที่เพื่อปักหมุดและตั้งชื่อ",placesTitle:"สถานที่",suggested:"แนะนำ",hotelsTitle:"ที่พัก",browseHotels:"ดูที่พักทั้งหมด",noPlaces:"ยังไม่มีสถานที่ เพิ่มจากรายการแนะนำ ช่องค้นหา หรือแผนที่",noHotelsYet:"ยังไม่มีที่พัก",notPlanned:"ยังไม่ได้จัดวัน",dayN:"วันที่ {n}",addToDay:"เพิ่มในวัน",chooseDay:"เลือกวัน…",night:"คืนนี้พักที่",noHotel:"ไม่ระบุ",allNights:"ใช้ทุกคืน",nothing:"ยังไม่มีแผน",choosePlace:"เลือกสถานที่…",add:"เพิ่ม",Morning:"เช้า",Afternoon:"บ่าย",Evening:"เย็น",noDates:"เลือกวันไปและวันกลับด้านบนเพื่อสร้างแผนรายวัน",maxDays:"วางแผนได้สูงสุด 21 วัน",sample:"นี่คือทริปตัวอย่างเพื่อให้เห็นวิธีใช้",clear:"เริ่มทริปใหม่",clearQ:"ล้างทริปนี้?",pinName:"ตั้งชื่อสถานที่นี้",addPin:"เพิ่มในทริป",noResults:"ไม่พบสถานที่",searching:"กำลังค้นหา",remove:"ลบ",up:"เลื่อนขึ้น",down:"เลื่อนลง",newTrip:"เริ่มทริปใหม่ไป{c} ทริปเดิมถูกแทนที่แล้ว",
-errNone:"ยังไม่ได้ตั้งค่า AI ให้ใส่ API key ตามคู่มือ",errBusy:"AI ไม่ว่าง รอสักครู่แล้วลองใหม่",errNet:"ไม่มีการเชื่อมต่ออินเทอร์เน็ต ลองใหม่อีกครั้ง",errGen:"AI ตอบไม่ได้ ลองใหม่อีกครั้ง",enOnly:"ข้อมูลเมืองนี้แสดงเป็นภาษาอังกฤษ",foot1:"มีข้อมูลและที่พักแนะนำในตัวเว็บ 9 เมือง ควรตรวจสอบเวลาเปิด ราคา และกฎการเข้าประเทศก่อนเดินทาง",foot3:"ภาพจาก Wikipedia และ Wikimedia Commons แผนที่ © OpenStreetMap contributors อัตราแลกเปลี่ยนจาก"}
+errNone:"ยังไม่ได้ตั้งค่า AI ให้ใส่ API key ตามคู่มือ",errBusy:"AI ไม่ว่าง รอสักครู่แล้วลองใหม่",errNet:"ไม่มีการเชื่อมต่ออินเทอร์เน็ต ลองใหม่อีกครั้ง",errGen:"AI ตอบไม่ได้ ลองใหม่อีกครั้ง",enOnly:"ข้อมูลเมืองนี้แสดงเป็นภาษาอังกฤษ",foot1:"มีข้อมูลและที่พักแนะนำในตัวเว็บ 9 เมือง ควรตรวจสอบเวลาเปิด ราคา และกฎการเข้าประเทศก่อนเดินทาง",foot3:"ภาพจาก Wikipedia และ Wikimedia Commons แผนที่ © OpenStreetMap contributors, OpenFreeMap อัตราแลกเปลี่ยนจาก"}
 };
 let lang=LS.get('atlas-lang',(navigator.language||'').startsWith('th')?'th':'en');
 const t=(k,v)=>{let s=(T[lang]&&T[lang][k]!==undefined)?T[lang][k]:(T.en[k]!==undefined?T.en[k]:k);if(v)for(const x in v)s=String(s).replace('{'+x+'}',v[x]);return s};
@@ -918,7 +926,7 @@ $('calBtn').onclick=()=>{
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000);toolMsg(t('calDone'));
 };
 
-/* ---------- city map (Leaflet + OpenStreetMap) ---------- */
+/* ---------- city map (MapLibre + OpenFreeMap) ---------- */
 let tmap=null,tlayer=null,tCityShown='';
 const geoCache=LS.get('atlas-geo',{});const geoQ=[];let geoBusy=false;
 function nominatim(params){return fetch('https://nominatim.openstreetmap.org/'+params+'&format=jsonv2&accept-language='+(lang==='th'?'th,en':'en')).then(r=>r.ok?r.json():null).catch(()=>null)}
@@ -936,38 +944,62 @@ function pumpGeo(){
     res(r);
   }).finally(()=>setTimeout(()=>{geoBusy=false;pumpGeo()},1100));
 }
+let tmarkers=[],searchMarker=null,mapReady=false;
+function labelLang(){
+  if(!tmap||!mapReady)return;
+  const expr=lang==='th'?['coalesce',['get','name:th'],['get','name:en'],['get','name']]:['coalesce',['get','name:en'],['get','name:latin'],['get','name']];
+  (tmap.getStyle().layers||[]).forEach(l=>{
+    if(l.type!=='symbol'||!l.layout||!l.layout['text-field'])return;
+    if(!/name/.test(JSON.stringify(l.layout['text-field'])))return;
+    try{tmap.setLayoutProperty(l.id,'text-field',expr)}catch(e){}
+  });
+}
 function initTripMap(){
-  if(typeof L==='undefined'){$('tmap').style.display='none';return}
+  if(typeof maplibregl==='undefined'){$('tmap').style.display='none';return}
   if(!tmap){
-    tmap=L.map('tmap',{scrollWheelZoom:false,zoomControl:true}).setView([20,0],2);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(tmap);
-    tlayer=L.layerGroup().addTo(tmap);
-    tmap.on('click',e=>dropPin(e.latlng));
+    tmap=new maplibregl.Map({container:'tmap',style:'https://tiles.openfreemap.org/styles/liberty',center:[100.5,13.75],zoom:2,cooperativeGestures:true,attributionControl:{compact:true}});
+    tmap.addControl(new maplibregl.NavigationControl({showCompass:false}),'top-right');
+    tmap.addControl(new maplibregl.GeolocateControl({trackUserLocation:false}),'top-right');
+    tmap.on('load',()=>{
+      mapReady=true;labelLang();
+      tmap.addSource('route',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
+      tmap.addLayer({id:'route',type:'line',source:'route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#2438f0','line-width':4,'line-opacity':.85,'line-dasharray':[1.5,1.5]}});
+      drawMarkers();
+    });
+    tmap.on('click',e=>dropPin(e.lngLat));
   }
-  setTimeout(()=>tmap.invalidateSize(),50);
+  setTimeout(()=>tmap.resize(),60);
   if(trip.city&&tCityShown!==trip.city){
     tCityShown=trip.city;
-    geocode(trip.city+(trip.code?', '+cname(trip.code):'')).then(r=>{if(r&&tCityShown===trip.city){trip.center=r;tmap.setView([r.lat,r.lon],12)}});
+    geocode(trip.city+(trip.code?', '+cname(trip.code):'')).then(r=>{if(r&&tCityShown===trip.city){trip.center=r;if(!tmarkers.length)tmap.jumpTo({center:[r.lon,r.lat],zoom:12})}});
   }
   drawMarkers();
 }
-const pinIcon=(txt,blue)=>L.divIcon({className:'',html:'<span style="display:grid;place-items:center;width:26px;height:26px;border-radius:'+(blue?'7px':'50%')+';background:'+(blue?'#2438f0':'#111')+';color:#fff;font:600 12px Inter,sans-serif;border:2px solid #fff;box-shadow:0 1px 3px rgba(0,0,0,.4)">'+txt+'</span>',iconSize:[26,26],iconAnchor:[13,13]});
 function geoFor(o){if(o.lat!=null)return true;if(!o.geoTried){o.geoTried=true;geocode(o.name+', '+trip.city).then(r=>{if(r){o.lat=r.lat;o.lon=r.lon;save();drawMarkers()}})}return false}
+function addMk(lon,lat,txt,cls,title){
+  const el=document.createElement('div');el.className='mk'+(cls?' '+cls:'');el.textContent=txt;el.setAttribute('aria-label',title);
+  const m=new maplibregl.Marker({element:el}).setLngLat([lon,lat]).setPopup(new maplibregl.Popup({offset:18,closeButton:false}).setText(title)).addTo(tmap);
+  tmarkers.push(m);return m;
+}
 function drawMarkers(){
-  if(!tmap)return;tlayer.clearLayers();
-  const pts=[];
+  if(!tmap)return;
+  tmarkers.forEach(m=>m.remove());tmarkers=[];
+  const pts=[],line=[];
   if(dayTab>=0&&trip.days[dayTab]){
-    const d=trip.days[dayTab],line=[];
+    const d=trip.days[dayTab];
     const hid=d.hotel||(dayTab>0?trip.days[dayTab-1].hotel:null),hot=trip.hotels.find(h=>h.id===hid);
-    if(hot&&geoFor(hot)){pts.push([hot.lat,hot.lon]);line.push([hot.lat,hot.lon]);L.marker([hot.lat,hot.lon],{icon:pinIcon('H',true)}).bindTooltip(hot.name).addTo(tlayer)}
-    d.items.forEach((it,j)=>{const p=placeById(it.p);if(!p||!geoFor(p))return;pts.push([p.lat,p.lon]);line.push([p.lat,p.lon]);
-      L.marker([p.lat,p.lon],{icon:pinIcon(j+1)}).bindTooltip(it.s+' · '+p.name).addTo(tlayer)});
-    if(line.length>1)L.polyline(line,{color:'#2438f0',weight:3,opacity:.8,dashArray:'6 8'}).addTo(tlayer);
+    if(hot&&geoFor(hot)){pts.push([hot.lon,hot.lat]);line.push([hot.lon,hot.lat]);addMk(hot.lon,hot.lat,'H','h',hot.name)}
+    d.items.forEach((it,j)=>{const p=placeById(it.p);if(!p||!geoFor(p))return;pts.push([p.lon,p.lat]);line.push([p.lon,p.lat]);addMk(p.lon,p.lat,j+1,'',it.s+' · '+p.name)});
   }else{
-    trip.places.forEach((p,i)=>{if(!geoFor(p))return;pts.push([p.lat,p.lon]);L.marker([p.lat,p.lon],{icon:pinIcon(i+1)}).bindTooltip(p.name).addTo(tlayer)});
-    trip.hotels.forEach(h=>{if(!geoFor(h))return;pts.push([h.lat,h.lon]);L.marker([h.lat,h.lon],{icon:pinIcon('H',true)}).bindTooltip(h.name).addTo(tlayer)});
+    trip.places.forEach((p,i)=>{if(!geoFor(p))return;pts.push([p.lon,p.lat]);addMk(p.lon,p.lat,i+1,'',p.name)});
+    trip.hotels.forEach(h=>{if(!geoFor(h))return;pts.push([h.lon,h.lat]);addMk(h.lon,h.lat,'H','h',h.name)});
   }
-  if(!tmap._fitted&&pts.length){if(pts.length>1)tmap.fitBounds(pts,{padding:[34,34],maxZoom:15});else tmap.setView(pts[0],14);tmap._fitted=true}
+  if(mapReady&&tmap.getSource('route'))tmap.getSource('route').setData({type:'FeatureCollection',features:line.length>1?[{type:'Feature',geometry:{type:'LineString',coordinates:line},properties:{}}]:[]});
+  if(!tmap._fitted&&pts.length){
+    if(pts.length>1){const b=new maplibregl.LngLatBounds(pts[0],pts[0]);pts.forEach(x=>b.extend(x));tmap.fitBounds(b,{padding:50,maxZoom:15,duration:700})}
+    else tmap.flyTo({center:pts[0],zoom:14});
+    tmap._fitted=true;
+  }
 }
 function addPlace(name,lat,lon){
   if(!trip.city)return;
@@ -975,30 +1007,55 @@ function addPlace(name,lat,lon){
   if(dayTab>=0&&trip.days[dayTab]){const d=trip.days[dayTab];d.items.push({p:np.id,s:nextStart(d),m:60});sortDay(d)}
   changed();
 }
+function placePopup(title,sub,onAdd){
+  const box=document.createElement('div');
+  const b=document.createElement('b');b.textContent=title;box.appendChild(b);
+  if(sub){const sm=document.createElement('small');sm.textContent=sub;box.appendChild(sm)}
+  const btn=document.createElement('button');btn.type='button';btn.className='go';btn.textContent=t('addPin');btn.onclick=onAdd;box.appendChild(btn);
+  return box;
+}
 function dropPin(ll){
   if(!trip.city)return;
   const box=document.createElement('form');box.className='pin';
   const inp=document.createElement('input');inp.placeholder=t('pinName');
   const btn=document.createElement('button');btn.type='submit';btn.className='go';btn.textContent=t('addPin');
   box.append(inp,btn);
-  const pop=L.popup().setLatLng(ll).setContent(box).openOn(tmap);
+  const pop=new maplibregl.Popup({offset:6,maxWidth:'280px'}).setLngLat(ll).setDOMContent(box).addTo(tmap);
   nominatim('reverse?zoom=18&lat='+ll.lat+'&lon='+ll.lng).then(j=>{if(j&&!inp.value){inp.value=j.name||(j.display_name||'').split(',')[0]||''}});
   setTimeout(()=>inp.focus(),50);
-  box.addEventListener('submit',e=>{e.preventDefault();const n=inp.value.trim();if(!n)return;tmap.closePopup(pop);addPlace(n,ll.lat,ll.lng)});
+  box.addEventListener('submit',e=>{e.preventDefault();const n=inp.value.trim();if(!n)return;pop.remove();addPlace(n,ll.lat,ll.lng)});
+}
+let searchHits=[];
+function clearSearch(){if(searchMarker){searchMarker.remove();searchMarker=null}$('tRes').innerHTML='';searchHits=[]}
+function showHit(i){
+  const r=searchHits[i];if(!r||!tmap)return;
+  const lon=+r.lon,lat=+r.lat,name=r.name||r.display_name.split(',')[0],sub=r.display_name.split(',').slice(1,3).join(',').trim();
+  document.querySelectorAll('#tRes li').forEach((li,k)=>li.classList.toggle('on',k===i));
+  if(searchMarker)searchMarker.remove();
+  const el=document.createElement('div');el.className='mk s';el.textContent='●';
+  const pop=new maplibregl.Popup({offset:20,closeButton:true,maxWidth:'280px'}).setDOMContent(placePopup(name,sub,()=>{addPlace(name,lat,lon);clearSearch();$('tq').value=''}));
+  searchMarker=new maplibregl.Marker({element:el}).setLngLat([lon,lat]).setPopup(pop).addTo(tmap);
+  const bb=(r.boundingbox||[]).map(Number);
+  if(bb.length===4&&(bb[1]-bb[0]>0.03||bb[3]-bb[2]>0.03))tmap.fitBounds([[bb[2],bb[0]],[bb[3],bb[1]]],{padding:50,duration:1400,maxZoom:16});
+  else tmap.flyTo({center:[lon,lat],zoom:16.5,speed:1.3,curve:1.5,essential:true});
+  searchMarker.togglePopup();
+  const mt=$('tmap').getBoundingClientRect();if(mt.top<60||mt.top>innerHeight*.5)$('tmap').scrollIntoView({behavior:'smooth',block:'center'});
 }
 $('tSearch').addEventListener('submit',async e=>{
   e.preventDefault();const q=$('tq').value.trim();if(!q)return;
   const res=$('tRes');res.innerHTML='<li><span><span class="spin"></span>'+esc(t('searching'))+'</span></li>';
   let vb='';if(trip.center){const d=0.35;vb='&viewbox='+(trip.center.lon-d)+','+(trip.center.lat+d)+','+(trip.center.lon+d)+','+(trip.center.lat-d)}
-  const j=await nominatim('search?limit=5&q='+encodeURIComponent(q+(trip.city?', '+trip.city:''))+vb);
+  let j=await nominatim('search?limit=6&q='+encodeURIComponent(q)+vb);
+  if((!j||!j.length)&&trip.city)j=await nominatim('search?limit=6&q='+encodeURIComponent(q+', '+trip.city));
   if(!j||!j.length){res.innerHTML='<li><span>'+esc(t('noResults'))+'</span></li>';return}
-  res.innerHTML='';
-  j.forEach(r=>{
-    const li=document.createElement('li');const sp=document.createElement('span');sp.textContent=r.display_name;
+  searchHits=j;res.innerHTML='';
+  j.forEach((r,i)=>{
+    const li=document.createElement('li');const sp=document.createElement('span');sp.className='nm';sp.textContent=r.display_name;sp.onclick=()=>showHit(i);
     const b=document.createElement('button');b.type='button';b.className='sm';b.textContent=t('add');
-    b.onclick=()=>{addPlace(r.name||r.display_name.split(',')[0],+r.lat,+r.lon);res.innerHTML='';$('tq').value='';if(tmap)tmap.setView([+r.lat,+r.lon],Math.max(tmap.getZoom(),14))};
+    b.onclick=()=>{addPlace(r.name||r.display_name.split(',')[0],+r.lat,+r.lon);clearSearch();$('tq').value=''};
     li.append(sp,b);res.appendChild(li);
   });
+  showHit(0);
 });
 
 /* ---------- language / re-render ---------- */
@@ -1011,7 +1068,7 @@ $('lang').addEventListener('change',()=>{
   lang=$('lang').value;LS.set('atlas-lang',lang);
   applyStatic();fillSearch();$('cname').textContent=cname(explore.code);
   renderCities();if(explore.city)openCity(explore.city,false);
-  renderAll();
+  renderAll();labelLang();
 });
 
 /* boot */
