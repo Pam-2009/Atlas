@@ -32,6 +32,15 @@ header.bar{position:sticky;top:0;z-index:1000;background:var(--bg);border-bottom
 .tabs i{font-style:normal;font-size:12px;background:var(--ink);color:var(--bg);border-radius:999px;padding:0 7px;line-height:18px}
 .pick{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
 .pick select{width:auto;min-height:36px;padding:4px 2px;border-bottom-color:var(--line);font-size:15px;color:var(--ink)}
+[data-lang]{display:none}
+:root[lang=en] [data-lang=en],:root[lang=th] [data-lang=th]{display:block}
+.about .lede{margin-top:14px}
+.about .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:8px 48px;margin-top:28px}
+.about section{padding:18px 0;border-top:1px solid var(--line)}
+.about h3{font-size:26px;margin-bottom:8px}
+.about p,.about li{max-width:62ch}
+.about ul{padding-left:20px;margin:8px 0 0}
+.about li{margin-bottom:6px}
 [hidden]{display:none!important}
 h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(44px,7vw,88px)}
@@ -330,10 +339,86 @@ footer a{color:var(--mute)}
   </div>
  </div></div>
 </section>
+<!-- ============ ABOUT & PRIVACY ============ -->
+<section class="view" id="v-about" hidden>
+ <div class="band"><div class="wrap about">
+ <div data-lang="en">
+  <h2>About &amp; <em>privacy</em></h2>
+  <p class="lede">Atlas is a free trip planner. Pick a country and city, collect places, choose a hotel and lay out your days. There are no accounts and nothing to sign up for.</p>
+  <div class="cols">
+   <section><h3>What we collect</h3>
+    <p><b>We don't collect personal information.</b> There are no accounts, no sign-ups and no tracking or advertising cookies.</p>
+    <p>Your trip, language, currency and recent searches are saved <b>only in your own browser</b> (local storage) on your device. We can't see them. To remove them, use “Start a new trip” or clear your browser's site data.</p>
+    <p>When you press <b>Share</b>, your trip is packed into the link itself. Anyone you send that link to can see that trip.</p>
+   </section>
+   <section><h3>Services the site uses</h3>
+    <p>To work, your browser connects to these services, which receive your IP address as part of any normal web request:</p>
+    <ul>
+     <li><b>Cloudflare</b>: hosts the site and fetches exchange rates.</li>
+     <li><b>Wikipedia / Wikimedia Commons</b>: place photos.</li>
+     <li><b>OpenStreetMap (Nominatim) and OpenFreeMap</b>: the trip map and place search. Words you search on the map are sent to Nominatim.</li>
+     <li><b>Google Fonts, cdnjs and unpkg</b>: fonts and code libraries.</li>
+     <li><b>ExchangeRate-API</b>: daily exchange rates (no personal data is sent).</li>
+     <li><b>Booking.com and Google Maps</b>: only when you click their links; their own privacy policies apply.</li>
+     <li><b>Anthropic (Claude)</b>: only if AI features are switched on. Text you type into an AI feature is sent to generate the answer.</li>
+    </ul>
+   </section>
+   <section><h3>Accuracy</h3>
+    <p>Guides are written to help you plan, but opening hours, prices, entry rules and safety conditions change. <b>Hotel prices are rough estimates</b>, not live prices. Always check official sources and your government's travel advice before you go.</p>
+    <p>For some countries, many governments advise against travel, so Atlas doesn't offer a guide for them.</p>
+   </section>
+   <section><h3>Links and money</h3>
+    <p>Atlas is free. Links to booking sites are currently ordinary links, not paid or affiliate links. If that changes, we'll say so here and on the links.</p>
+   </section>
+   <section><h3>Credits</h3>
+    <p>Photos from Wikipedia and Wikimedia Commons (tap a photo to see its source and licence). Maps © OpenStreetMap contributors, OpenFreeMap. Exchange rates by ExchangeRate-API. World map by jsVectorMap.</p>
+   </section>
+   <section class="contact" hidden><h3>Contact</h3><p>Questions or corrections: <a class="mail"></a></p></section>
+  </div>
+  <p class="note">Last updated 3 December 2026.</p>
+ </div>
+ <div data-lang="th">
+  <h2>เกี่ยวกับเรา &amp; <em>ความเป็นส่วนตัว</em></h2>
+  <p class="lede">Atlas เป็นเว็บวางแผนเที่ยวฟรี เลือกประเทศและเมือง เก็บสถานที่ เลือกที่พัก และจัดแผนแต่ละวัน ไม่ต้องสมัครสมาชิก</p>
+  <div class="cols">
+   <section><h3>ข้อมูลที่เราเก็บ</h3>
+    <p><b>เราไม่เก็บข้อมูลส่วนบุคคล</b> ไม่มีบัญชีผู้ใช้ ไม่ต้องสมัคร และไม่มีคุกกี้ติดตามหรือโฆษณา</p>
+    <p>ทริป ภาษา สกุลเงิน และการค้นหาของคุณถูกบันทึก<b>ไว้ในเบราว์เซอร์ของคุณเท่านั้น</b> (local storage) บนอุปกรณ์ของคุณ เราไม่สามารถเห็นข้อมูลนี้ได้ ลบได้โดยกด “เริ่มทริปใหม่” หรือล้างข้อมูลเว็บไซต์ในเบราว์เซอร์</p>
+    <p>เมื่อกด <b>แชร์</b> ข้อมูลทริปจะถูกใส่ไว้ในลิงก์ ใครที่ได้รับลิงก์จะเห็นทริปนั้น</p>
+   </section>
+   <section><h3>บริการที่เว็บไซต์ใช้</h3>
+    <p>เบราว์เซอร์ของคุณจะเชื่อมต่อกับบริการต่อไปนี้ ซึ่งจะได้รับหมายเลข IP ของคุณเหมือนการใช้งานเว็บทั่วไป:</p>
+    <ul>
+     <li><b>Cloudflare</b>: โฮสต์เว็บไซต์และดึงอัตราแลกเปลี่ยน</li>
+     <li><b>Wikipedia / Wikimedia Commons</b>: ภาพสถานที่</li>
+     <li><b>OpenStreetMap (Nominatim) และ OpenFreeMap</b>: แผนที่และการค้นหาสถานที่ คำที่คุณค้นหาบนแผนที่จะถูกส่งไปยัง Nominatim</li>
+     <li><b>Google Fonts, cdnjs และ unpkg</b>: ฟอนต์และไลบรารีโค้ด</li>
+     <li><b>ExchangeRate-API</b>: อัตราแลกเปลี่ยนรายวัน (ไม่มีการส่งข้อมูลส่วนบุคคล)</li>
+     <li><b>Booking.com และ Google Maps</b>: เฉพาะเมื่อคุณกดลิงก์ ซึ่งใช้นโยบายความเป็นส่วนตัวของบริการนั้น</li>
+     <li><b>Anthropic (Claude)</b>: เฉพาะเมื่อเปิดใช้ฟีเจอร์ AI ข้อความที่คุณพิมพ์ในฟีเจอร์ AI จะถูกส่งไปเพื่อสร้างคำตอบ</li>
+    </ul>
+   </section>
+   <section><h3>ความถูกต้องของข้อมูล</h3>
+    <p>ข้อมูลมีไว้ช่วยวางแผน แต่เวลาเปิด ราคา กฎการเข้าประเทศ และสถานการณ์ความปลอดภัยเปลี่ยนแปลงได้ <b>ราคาที่พักเป็นราคาประมาณ</b> ไม่ใช่ราคาจริง ควรตรวจสอบแหล่งข้อมูลทางการและคำแนะนำการเดินทางก่อนเดินทางเสมอ</p>
+    <p>สำหรับบางประเทศที่หลายประเทศแนะนำให้หลีกเลี่ยงการเดินทาง Atlas จะไม่มีข้อมูลท่องเที่ยวให้</p>
+   </section>
+   <section><h3>ลิงก์และรายได้</h3>
+    <p>Atlas ใช้งานฟรี ลิงก์ไปยังเว็บจองที่พักตอนนี้เป็นลิงก์ธรรมดา ไม่ใช่ลิงก์แบบได้ค่าคอมมิชชัน หากมีการเปลี่ยนแปลง เราจะแจ้งไว้ที่หน้านี้และที่ลิงก์</p>
+   </section>
+   <section><h3>เครดิต</h3>
+    <p>ภาพจาก Wikipedia และ Wikimedia Commons (แตะที่ภาพเพื่อดูแหล่งที่มาและสัญญาอนุญาต) แผนที่ © OpenStreetMap contributors, OpenFreeMap อัตราแลกเปลี่ยนจาก ExchangeRate-API แผนที่โลกโดย jsVectorMap</p>
+   </section>
+   <section class="contact" hidden><h3>ติดต่อ</h3><p>คำถามหรือแจ้งแก้ไขข้อมูล: <a class="mail"></a></p></section>
+  </div>
+  <p class="note">อัปเดตล่าสุด 3 ธันวาคม 2569</p>
+ </div>
+ </div></div>
+</section>
 </main>
 
 <hr class="rule">
 <footer class="band"><div class="wrap">
+ <p><a href="#about" data-t="aboutLink">About &amp; privacy</a></p>
  <p data-t="foot1">Nine cities have built-in guides and hotel picks. Check opening hours, prices and entry rules before you go.</p>
  <p><span data-t="foot3">Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors, OpenFreeMap. Exchange rates by</span> <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener">ExchangeRate-API</a>.</p>
 </div></footer>
@@ -427,6 +512,8 @@ for(const D of (window.ATLAS_DATA||[])){
     if(r[5]&&r[5].length)HOTELS[n]=r[5].map(x=>{const a=x.split('|');return [a[0],a[1]||'',['budget','mid','lux'].includes(a[2])?a[2]:'mid',+a[3]||0]});
   }
 }
+const CONTACT_EMAIL=''; // put your contact email here, e.g. 'hello@yourdomain.com'
+if(CONTACT_EMAIL)document.querySelectorAll('.about .contact').forEach(sec=>{sec.hidden=false;const a=sec.querySelector('.mail');a.textContent=CONTACT_EMAIL;a.href='mailto:'+CONTACT_EMAIL});
 const ADVISORY=new Set(['AF','SY','YE','LY','SO','SS','SD','ML','NE','BF','CF','TD','HT','KP','IR','IQ','RU','BY','UA','MM','LB','PS','CD','MR','EH']);
 const POPULAR=["TH","JP","KR","VN","SG","HK","TW","FR","IT","GB","US"];
 const CCY={JP:"JPY",TH:"THB",FR:"EUR",IT:"EUR",ES:"EUR",DE:"EUR",NL:"EUR",PT:"EUR",GR:"EUR",AT:"EUR",IE:"EUR",BE:"EUR",FI:"EUR",HR:"EUR",GB:"GBP",US:"USD",KR:"KRW",CN:"CNY",HK:"HKD",TW:"TWD",SG:"SGD",MY:"MYR",ID:"IDR",VN:"VND",PH:"PHP",IN:"INR",AU:"AUD",NZ:"NZD",CA:"CAD",CH:"CHF",AE:"AED",TR:"TRY",MX:"MXN",BR:"BRL",EG:"EGP",ZA:"ZAR",KH:"KHR",LA:"LAK",MM:"MMK",NP:"NPR",LK:"LKR",MV:"MVR",SE:"SEK",NO:"NOK",DK:"DKK",CZ:"CZK",HU:"HUF",PL:"PLN",IS:"ISK",MA:"MAD",PE:"PEN",AR:"ARS",CL:"CLP",SA:"SAR",QA:"QAR",IL:"ILS",JO:"JOD"};
@@ -435,11 +522,11 @@ const KIND_TH={Temple:"วัด",Shrine:"ศาลเจ้า",Church:"โบ�
 
 /* ---------- language ---------- */
 const T={
-en:{advisory:"Many governments currently advise against travel to {c}, so we don't offer a travel guide for it. Please check your government's official travel advice.",allDays:"All days",soonCountry:"We're still writing guides for {c}. Type a city below, or try a country with cities listed.",soonCity:"We don't have a guide for {c} yet. More cities are coming soon.",startT:"Start",until:"until {t}",planned:"{h} planned",busy:"Busy day: over 10 hours",hrs:"{n} h",d30:"30 min",d60:"1 h",d90:"1.5 h",d120:"2 h",d180:"3 h",d240:"Half day",d480:"Full day",budgetTitle:"Budget",travellers:"Travellers",foodPP:"Food per person per day",transPP:"Transport per person per day",tickets:"Tickets and activities",other:"Flights and other",bHotels:"Hotels",bFood:"Food",bTrans:"Local transport",bTickets:"Tickets and activities",bOther:"Flights and other",bTotal:"Total",perPerson:"{v} per person",budgetNote:"Estimates. Food and transport start at rough averages; change them to fit your travel style.",statBudget:"Total budget",share:"Share",print:"Print or PDF",calendar:"Add to calendar",copied:"Link copied. Send it to anyone.",copyFail:"Copy this link:",sharedBanner:"You are viewing a shared trip to {c}.",saveShared:"Save as my trip",discardShared:"Keep my own trip",noItemsCal:"Add dates and put places into days first.",calDone:"Calendar file downloaded. Open it to add the events.",nightAt:"Night at {h}",tabExplore:"Explore",tabHotels:"Hotels",tabTrip:"My trip",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Pick a country on the map, then a city. Collect places, choose a hotel, and lay out your days.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",seeHotels:"See hotels",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",map:"Map ↗",
+en:{aboutLink:"About & privacy",advisory:"Many governments currently advise against travel to {c}, so we don't offer a travel guide for it. Please check your government's official travel advice.",allDays:"All days",soonCountry:"We're still writing guides for {c}. Type a city below, or try a country with cities listed.",soonCity:"We don't have a guide for {c} yet. More cities are coming soon.",startT:"Start",until:"until {t}",planned:"{h} planned",busy:"Busy day: over 10 hours",hrs:"{n} h",d30:"30 min",d60:"1 h",d90:"1.5 h",d120:"2 h",d180:"3 h",d240:"Half day",d480:"Full day",budgetTitle:"Budget",travellers:"Travellers",foodPP:"Food per person per day",transPP:"Transport per person per day",tickets:"Tickets and activities",other:"Flights and other",bHotels:"Hotels",bFood:"Food",bTrans:"Local transport",bTickets:"Tickets and activities",bOther:"Flights and other",bTotal:"Total",perPerson:"{v} per person",budgetNote:"Estimates. Food and transport start at rough averages; change them to fit your travel style.",statBudget:"Total budget",share:"Share",print:"Print or PDF",calendar:"Add to calendar",copied:"Link copied. Send it to anyone.",copyFail:"Copy this link:",sharedBanner:"You are viewing a shared trip to {c}.",saveShared:"Save as my trip",discardShared:"Keep my own trip",noItemsCal:"Add dates and put places into days first.",calDone:"Calendar file downloaded. Open it to add the events.",nightAt:"Night at {h}",tabExplore:"Explore",tabHotels:"Hotels",tabTrip:"My trip",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Pick a country on the map, then a city. Collect places, choose a hotel, and lay out your days.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",seeHotels:"See hotels",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",map:"Map ↗",
 hotelsIn:"Hotels in {c}",where:"Where",checkin:"Check in",checkout:"Check out",guests:"Guests",find:"See live prices",seeMore:"See more hotels",seeMorePlaces:"See more places",moreBooking:"See more hotels on Booking.com",all:"All",budgetT:"Budget",midT:"Mid-range",luxT:"Luxury",perNightEst:"per night, est.",addToTrip:"Add to my trip",inTrip:"In my trip",book:"Booking.com ↗",ownHotel:"Add a hotel yourself",hotelName:"Hotel name",perNight:"Per night",hotelNote:"Prices are typical estimates per night for a double room and change with dates and season. Check live prices before you book.",noHotels:"We don't have hotel picks for this city yet. Use “See live prices” or add a hotel yourself.",pickCityFirst:"Pick a city in Explore first.",
 from:"From",to:"To",days:"Days",placesN:"Places",hotelCost:"Hotels · {n} nights",hotelCost0:"Hotels",searchPlace:"Search a place to add",search:"Search",mapHint:"Or tap the map to drop a pin and name it.",placesTitle:"Places",suggested:"Suggested",hotelsTitle:"Hotels",browseHotels:"Browse hotels",noPlaces:"No places yet. Add some from the suggestions, the search box or the map.",noHotelsYet:"No hotels yet.",notPlanned:"Not planned",dayN:"Day {n}",addToDay:"Add to day",chooseDay:"Day…",night:"Night at",noHotel:"No hotel",allNights:"Use for every night",nothing:"Nothing planned yet.",choosePlace:"Choose a place…",add:"Add",Morning:"Morning",Afternoon:"Afternoon",Evening:"Evening",noDates:"Choose your dates above to create the days.",maxDays:"Plans are limited to 21 days.",sample:"An example trip is loaded so you can see how it works.",clear:"Start a new trip",clearQ:"Clear this trip?",pinName:"Name this place",addPin:"Add to trip",noResults:"No places found.",searching:"Searching",remove:"Remove",up:"Move up",down:"Move down",newTrip:"New trip to {c}. Your previous trip was replaced.",
 errNone:"AI is not set up yet. Add your API key (see the setup guide).",errBusy:"AI is busy. Wait a minute and try again.",errNet:"No connection. Check your internet and try again.",errGen:"AI could not answer that. Try again.",enOnly:"This guide is shown in English.",foot1:"Nine cities have built-in guides and hotel picks. Check opening hours, prices and entry rules before you go.",foot3:"Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors, OpenFreeMap. Exchange rates by"},
-th:{advisory:"หลายประเทศแนะนำให้หลีกเลี่ยงการเดินทางไป{c}ในขณะนี้ เราจึงยังไม่มีข้อมูลท่องเที่ยวสำหรับประเทศนี้ โปรดตรวจสอบคำแนะนำการเดินทางอย่างเป็นทางการ",allDays:"ทุกวัน",soonCountry:"กำลังเขียนข้อมูลของ{c} พิมพ์ชื่อเมืองด้านล่าง หรือเลือกประเทศที่มีรายชื่อเมือง",soonCity:"ยังไม่มีข้อมูลของ {c} จะเพิ่มเมืองอื่นเร็ว ๆ นี้",startT:"เริ่ม",until:"ถึง {t}",planned:"วางแผนไว้ {h}",busy:"วันนี้แน่นเกิน 10 ชั่วโมง",hrs:"{n} ชม.",d30:"30 นาที",d60:"1 ชม.",d90:"1.5 ชม.",d120:"2 ชม.",d180:"3 ชม.",d240:"ครึ่งวัน",d480:"ทั้งวัน",budgetTitle:"งบประมาณ",travellers:"จำนวนคน",foodPP:"ค่าอาหารต่อคนต่อวัน",transPP:"ค่าเดินทางต่อคนต่อวัน",tickets:"ค่าตั๋วและกิจกรรม",other:"ค่าเครื่องบินและอื่น ๆ",bHotels:"ที่พัก",bFood:"อาหาร",bTrans:"เดินทางในเมือง",bTickets:"ตั๋วและกิจกรรม",bOther:"เครื่องบินและอื่น ๆ",bTotal:"รวม",perPerson:"คนละ {v}",budgetNote:"เป็นการประมาณ ค่าอาหารและค่าเดินทางเริ่มจากค่าเฉลี่ยคร่าว ๆ ปรับได้ตามสไตล์การเที่ยวของคุณ",statBudget:"งบรวม",share:"แชร์",print:"พิมพ์ / PDF",calendar:"เพิ่มลงปฏิทิน",copied:"คัดลอกลิงก์แล้ว ส่งให้ใครก็ได้",copyFail:"คัดลอกลิงก์นี้:",sharedBanner:"คุณกำลังดูทริปที่แชร์มา ไป {c}",saveShared:"บันทึกเป็นทริปของฉัน",discardShared:"ใช้ทริปเดิมของฉัน",noItemsCal:"ใส่วันที่และจัดสถานที่ลงในแต่ละวันก่อน",calDone:"ดาวน์โหลดไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มกิจกรรม",nightAt:"พักที่ {h}",tabExplore:"สำรวจ",tabHotels:"ที่พัก",tabTrip:"ทริปของฉัน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ เลือกที่พัก แล้วจัดแผนเที่ยวแต่ละวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",seeHotels:"ดูที่พัก",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",map:"แผนที่ ↗",
+th:{aboutLink:"เกี่ยวกับเรา & ความเป็นส่วนตัว",advisory:"หลายประเทศแนะนำให้หลีกเลี่ยงการเดินทางไป{c}ในขณะนี้ เราจึงยังไม่มีข้อมูลท่องเที่ยวสำหรับประเทศนี้ โปรดตรวจสอบคำแนะนำการเดินทางอย่างเป็นทางการ",allDays:"ทุกวัน",soonCountry:"กำลังเขียนข้อมูลของ{c} พิมพ์ชื่อเมืองด้านล่าง หรือเลือกประเทศที่มีรายชื่อเมือง",soonCity:"ยังไม่มีข้อมูลของ {c} จะเพิ่มเมืองอื่นเร็ว ๆ นี้",startT:"เริ่ม",until:"ถึง {t}",planned:"วางแผนไว้ {h}",busy:"วันนี้แน่นเกิน 10 ชั่วโมง",hrs:"{n} ชม.",d30:"30 นาที",d60:"1 ชม.",d90:"1.5 ชม.",d120:"2 ชม.",d180:"3 ชม.",d240:"ครึ่งวัน",d480:"ทั้งวัน",budgetTitle:"งบประมาณ",travellers:"จำนวนคน",foodPP:"ค่าอาหารต่อคนต่อวัน",transPP:"ค่าเดินทางต่อคนต่อวัน",tickets:"ค่าตั๋วและกิจกรรม",other:"ค่าเครื่องบินและอื่น ๆ",bHotels:"ที่พัก",bFood:"อาหาร",bTrans:"เดินทางในเมือง",bTickets:"ตั๋วและกิจกรรม",bOther:"เครื่องบินและอื่น ๆ",bTotal:"รวม",perPerson:"คนละ {v}",budgetNote:"เป็นการประมาณ ค่าอาหารและค่าเดินทางเริ่มจากค่าเฉลี่ยคร่าว ๆ ปรับได้ตามสไตล์การเที่ยวของคุณ",statBudget:"งบรวม",share:"แชร์",print:"พิมพ์ / PDF",calendar:"เพิ่มลงปฏิทิน",copied:"คัดลอกลิงก์แล้ว ส่งให้ใครก็ได้",copyFail:"คัดลอกลิงก์นี้:",sharedBanner:"คุณกำลังดูทริปที่แชร์มา ไป {c}",saveShared:"บันทึกเป็นทริปของฉัน",discardShared:"ใช้ทริปเดิมของฉัน",noItemsCal:"ใส่วันที่และจัดสถานที่ลงในแต่ละวันก่อน",calDone:"ดาวน์โหลดไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มกิจกรรม",nightAt:"พักที่ {h}",tabExplore:"สำรวจ",tabHotels:"ที่พัก",tabTrip:"ทริปของฉัน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ เลือกที่พัก แล้วจัดแผนเที่ยวแต่ละวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",seeHotels:"ดูที่พัก",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",map:"แผนที่ ↗",
 hotelsIn:"ที่พักใน{c}",where:"ที่ไหน",checkin:"เช็กอิน",checkout:"เช็กเอาต์",guests:"ผู้เข้าพัก",find:"ดูราคาจริง",seeMore:"ดูที่พักเพิ่มเติม",seeMorePlaces:"ดูสถานที่เพิ่มเติม",moreBooking:"ดูโรงแรมเพิ่มเติมใน Booking.com",all:"ทั้งหมด",budgetT:"ประหยัด",midT:"ระดับกลาง",luxT:"หรู",perNightEst:"ต่อคืน (ประมาณ)",addToTrip:"เพิ่มในทริป",inTrip:"อยู่ในทริปแล้ว",book:"Booking.com ↗",ownHotel:"เพิ่มที่พักเอง",hotelName:"ชื่อที่พัก",perNight:"ต่อคืน",hotelNote:"ราคาเป็นราคาประมาณต่อคืนสำหรับห้องคู่ และเปลี่ยนตามวันและฤดูกาล ควรเช็กราคาจริงก่อนจอง",noHotels:"ยังไม่มีรายชื่อที่พักแนะนำสำหรับเมืองนี้ กด “ดูราคาจริง” หรือเพิ่มที่พักเอง",pickCityFirst:"เลือกเมืองในหน้าสำรวจก่อน",
 from:"วันไป",to:"วันกลับ",days:"จำนวนวัน",placesN:"สถานที่",hotelCost:"ค่าที่พัก · {n} คืน",hotelCost0:"ค่าที่พัก",searchPlace:"ค้นหาสถานที่เพื่อเพิ่ม",search:"ค้นหา",mapHint:"หรือแตะบนแผนที่เพื่อปักหมุดและตั้งชื่อ",placesTitle:"สถานที่",suggested:"แนะนำ",hotelsTitle:"ที่พัก",browseHotels:"ดูที่พักทั้งหมด",noPlaces:"ยังไม่มีสถานที่ เพิ่มจากรายการแนะนำ ช่องค้นหา หรือแผนที่",noHotelsYet:"ยังไม่มีที่พัก",notPlanned:"ยังไม่ได้จัดวัน",dayN:"วันที่ {n}",addToDay:"เพิ่มในวัน",chooseDay:"เลือกวัน…",night:"คืนนี้พักที่",noHotel:"ไม่ระบุ",allNights:"ใช้ทุกคืน",nothing:"ยังไม่มีแผน",choosePlace:"เลือกสถานที่…",add:"เพิ่ม",Morning:"เช้า",Afternoon:"บ่าย",Evening:"เย็น",noDates:"เลือกวันไปและวันกลับด้านบนเพื่อสร้างแผนรายวัน",maxDays:"วางแผนได้สูงสุด 21 วัน",sample:"นี่คือทริปตัวอย่างเพื่อให้เห็นวิธีใช้",clear:"เริ่มทริปใหม่",clearQ:"ล้างทริปนี้?",pinName:"ตั้งชื่อสถานที่นี้",addPin:"เพิ่มในทริป",noResults:"ไม่พบสถานที่",searching:"กำลังค้นหา",remove:"ลบ",up:"เลื่อนขึ้น",down:"เลื่อนลง",newTrip:"เริ่มทริปใหม่ไป{c} ทริปเดิมถูกแทนที่แล้ว",
 errNone:"ยังไม่ได้ตั้งค่า AI ให้ใส่ API key ตามคู่มือ",errBusy:"AI ไม่ว่าง รอสักครู่แล้วลองใหม่",errNet:"ไม่มีการเชื่อมต่ออินเทอร์เน็ต ลองใหม่อีกครั้ง",errGen:"AI ตอบไม่ได้ ลองใหม่อีกครั้ง",enOnly:"ข้อมูลเมืองนี้แสดงเป็นภาษาอังกฤษ",foot1:"มีข้อมูลและที่พักแนะนำในตัวเว็บ 9 เมือง ควรตรวจสอบเวลาเปิด ราคา และกฎการเข้าประเทศก่อนเดินทาง",foot3:"ภาพจาก Wikipedia และ Wikimedia Commons แผนที่ © OpenStreetMap contributors, OpenFreeMap อัตราแลกเปลี่ยนจาก"}
@@ -573,7 +660,7 @@ function ensureTrip(city,code){
 /* ---------- routing ---------- */
 let view='explore';
 function show(v,noScroll){
-  if(!['explore','hotels','trip'].includes(v))v='explore';
+  if(!['explore','hotels','trip','about'].includes(v))v='explore';
   view=v;
   document.querySelectorAll('.view').forEach(s=>s.hidden=s.id!=='v-'+v);
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
