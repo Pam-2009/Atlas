@@ -176,6 +176,10 @@ button:disabled{opacity:.5;cursor:default}
 .dtabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .dtabs button.on small{color:var(--bg);opacity:.75}
 .dtabs button:hover small{color:inherit}
+.tripbar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.tripbar .tsel{flex:1 1 260px;max-width:440px}
+.tripbar .tsel span{display:block;font-size:12px;color:var(--mute)}
+.tripbar button.txt{min-height:44px}
 .ttools{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:16px 0 0}
 .ttools button{min-height:40px;font-size:14px}
 #shareLink{margin-top:8px;font-size:14px}
@@ -284,6 +288,11 @@ footer a{color:var(--mute)}
 <section class="view" id="v-trip" hidden>
  <div class="band"><div class="wrap">
   <div class="sharedbar" id="sharedBar" hidden><span id="sharedTxt"></span><button type="button" class="go" id="saveShared" data-t="saveShared">Save as my trip</button><button type="button" id="discardShared" data-t="discardShared">Keep my own trip</button></div>
+  <div class="tripbar">
+   <label class="tsel"><span data-t="yourTrips">Your trips</span><select id="tripSel" aria-label="Your trips"></select></label>
+   <button type="button" class="sm" id="newTripBtn" data-t="newTripBtn">+ New trip</button>
+   <button type="button" class="txt" id="delTrip" data-t="delTrip">Delete trip</button>
+  </div>
   <div class="thead">
    <div><p class="label" data-t="tabTrip">My trip</p><h2 id="tTitle">–</h2></div>
    <div class="dates">
@@ -334,7 +343,6 @@ footer a{color:var(--mute)}
    <div>
     <div id="days"></div>
     <p class="note" id="sampleNote" data-t="sample">An example trip is loaded so you can see how it works.</p>
-    <div style="margin-top:18px"><button type="button" class="txt" id="clearTrip" data-t="clear">Start a new trip</button></div>
    </div>
   </div>
  </div></div>
@@ -522,11 +530,11 @@ const KIND_TH={Temple:"วัด",Shrine:"ศาลเจ้า",Church:"โบ�
 
 /* ---------- language ---------- */
 const T={
-en:{aboutLink:"About & privacy",advisory:"Many governments currently advise against travel to {c}, so we don't offer a travel guide for it. Please check your government's official travel advice.",allDays:"All days",soonCountry:"We're still writing guides for {c}. Type a city below, or try a country with cities listed.",soonCity:"We don't have a guide for {c} yet. More cities are coming soon.",startT:"Start",until:"until {t}",planned:"{h} planned",busy:"Busy day: over 10 hours",hrs:"{n} h",d30:"30 min",d60:"1 h",d90:"1.5 h",d120:"2 h",d180:"3 h",d240:"Half day",d480:"Full day",budgetTitle:"Budget",travellers:"Travellers",foodPP:"Food per person per day",transPP:"Transport per person per day",tickets:"Tickets and activities",other:"Flights and other",bHotels:"Hotels",bFood:"Food",bTrans:"Local transport",bTickets:"Tickets and activities",bOther:"Flights and other",bTotal:"Total",perPerson:"{v} per person",budgetNote:"Estimates. Food and transport start at rough averages; change them to fit your travel style.",statBudget:"Total budget",share:"Share",print:"Print or PDF",calendar:"Add to calendar",copied:"Link copied. Send it to anyone.",copyFail:"Copy this link:",sharedBanner:"You are viewing a shared trip to {c}.",saveShared:"Save as my trip",discardShared:"Keep my own trip",noItemsCal:"Add dates and put places into days first.",calDone:"Calendar file downloaded. Open it to add the events.",nightAt:"Night at {h}",tabExplore:"Explore",tabHotels:"Hotels",tabTrip:"My trip",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Pick a country on the map, then a city. Collect places, choose a hotel, and lay out your days.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",seeHotels:"See hotels",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",map:"Map ↗",
+en:{yourTrips:"Your trips",newTripBtn:"+ New trip",delTrip:"Delete trip",delQ:"Delete “{n}”? This can't be undone.",untitled:"New trip",example:"example",pickDest:"Choose where this trip goes: open Explore, pick a city and tap “Plan a trip here”.",goExplore:"Go to Explore",aboutLink:"About & privacy",advisory:"Many governments currently advise against travel to {c}, so we don't offer a travel guide for it. Please check your government's official travel advice.",allDays:"All days",soonCountry:"We're still writing guides for {c}. Type a city below, or try a country with cities listed.",soonCity:"We don't have a guide for {c} yet. More cities are coming soon.",startT:"Start",until:"until {t}",planned:"{h} planned",busy:"Busy day: over 10 hours",hrs:"{n} h",d30:"30 min",d60:"1 h",d90:"1.5 h",d120:"2 h",d180:"3 h",d240:"Half day",d480:"Full day",budgetTitle:"Budget",travellers:"Travellers",foodPP:"Food per person per day",transPP:"Transport per person per day",tickets:"Tickets and activities",other:"Flights and other",bHotels:"Hotels",bFood:"Food",bTrans:"Local transport",bTickets:"Tickets and activities",bOther:"Flights and other",bTotal:"Total",perPerson:"{v} per person",budgetNote:"Estimates. Food and transport start at rough averages; change them to fit your travel style.",statBudget:"Total budget",share:"Share",print:"Print or PDF",calendar:"Add to calendar",copied:"Link copied. Send it to anyone.",copyFail:"Copy this link:",sharedBanner:"You are viewing a shared trip to {c}.",saveShared:"Save as my trip",discardShared:"Keep my own trip",noItemsCal:"Add dates and put places into days first.",calDone:"Calendar file downloaded. Open it to add the events.",nightAt:"Night at {h}",tabExplore:"Explore",tabHotels:"Hotels",tabTrip:"My trip",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Pick a country on the map, then a city. Collect places, choose a hotel, and lay out your days.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",seeHotels:"See hotels",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",map:"Map ↗",
 hotelsIn:"Hotels in {c}",where:"Where",checkin:"Check in",checkout:"Check out",guests:"Guests",find:"See live prices",seeMore:"See more hotels",seeMorePlaces:"See more places",moreBooking:"See more hotels on Booking.com",all:"All",budgetT:"Budget",midT:"Mid-range",luxT:"Luxury",perNightEst:"per night, est.",addToTrip:"Add to my trip",inTrip:"In my trip",book:"Booking.com ↗",ownHotel:"Add a hotel yourself",hotelName:"Hotel name",perNight:"Per night",hotelNote:"Prices are typical estimates per night for a double room and change with dates and season. Check live prices before you book.",noHotels:"We don't have hotel picks for this city yet. Use “See live prices” or add a hotel yourself.",pickCityFirst:"Pick a city in Explore first.",
 from:"From",to:"To",days:"Days",placesN:"Places",hotelCost:"Hotels · {n} nights",hotelCost0:"Hotels",searchPlace:"Search a place to add",search:"Search",mapHint:"Or tap the map to drop a pin and name it.",placesTitle:"Places",suggested:"Suggested",hotelsTitle:"Hotels",browseHotels:"Browse hotels",noPlaces:"No places yet. Add some from the suggestions, the search box or the map.",noHotelsYet:"No hotels yet.",notPlanned:"Not planned",dayN:"Day {n}",addToDay:"Add to day",chooseDay:"Day…",night:"Night at",noHotel:"No hotel",allNights:"Use for every night",nothing:"Nothing planned yet.",choosePlace:"Choose a place…",add:"Add",Morning:"Morning",Afternoon:"Afternoon",Evening:"Evening",noDates:"Choose your dates above to create the days.",maxDays:"Plans are limited to 21 days.",sample:"An example trip is loaded so you can see how it works.",clear:"Start a new trip",clearQ:"Clear this trip?",pinName:"Name this place",addPin:"Add to trip",noResults:"No places found.",searching:"Searching",remove:"Remove",up:"Move up",down:"Move down",newTrip:"New trip to {c}. Your previous trip was replaced.",
 errNone:"AI is not set up yet. Add your API key (see the setup guide).",errBusy:"AI is busy. Wait a minute and try again.",errNet:"No connection. Check your internet and try again.",errGen:"AI could not answer that. Try again.",enOnly:"This guide is shown in English.",foot1:"Nine cities have built-in guides and hotel picks. Check opening hours, prices and entry rules before you go.",foot3:"Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors, OpenFreeMap. Exchange rates by"},
-th:{aboutLink:"เกี่ยวกับเรา & ความเป็นส่วนตัว",advisory:"หลายประเทศแนะนำให้หลีกเลี่ยงการเดินทางไป{c}ในขณะนี้ เราจึงยังไม่มีข้อมูลท่องเที่ยวสำหรับประเทศนี้ โปรดตรวจสอบคำแนะนำการเดินทางอย่างเป็นทางการ",allDays:"ทุกวัน",soonCountry:"กำลังเขียนข้อมูลของ{c} พิมพ์ชื่อเมืองด้านล่าง หรือเลือกประเทศที่มีรายชื่อเมือง",soonCity:"ยังไม่มีข้อมูลของ {c} จะเพิ่มเมืองอื่นเร็ว ๆ นี้",startT:"เริ่ม",until:"ถึง {t}",planned:"วางแผนไว้ {h}",busy:"วันนี้แน่นเกิน 10 ชั่วโมง",hrs:"{n} ชม.",d30:"30 นาที",d60:"1 ชม.",d90:"1.5 ชม.",d120:"2 ชม.",d180:"3 ชม.",d240:"ครึ่งวัน",d480:"ทั้งวัน",budgetTitle:"งบประมาณ",travellers:"จำนวนคน",foodPP:"ค่าอาหารต่อคนต่อวัน",transPP:"ค่าเดินทางต่อคนต่อวัน",tickets:"ค่าตั๋วและกิจกรรม",other:"ค่าเครื่องบินและอื่น ๆ",bHotels:"ที่พัก",bFood:"อาหาร",bTrans:"เดินทางในเมือง",bTickets:"ตั๋วและกิจกรรม",bOther:"เครื่องบินและอื่น ๆ",bTotal:"รวม",perPerson:"คนละ {v}",budgetNote:"เป็นการประมาณ ค่าอาหารและค่าเดินทางเริ่มจากค่าเฉลี่ยคร่าว ๆ ปรับได้ตามสไตล์การเที่ยวของคุณ",statBudget:"งบรวม",share:"แชร์",print:"พิมพ์ / PDF",calendar:"เพิ่มลงปฏิทิน",copied:"คัดลอกลิงก์แล้ว ส่งให้ใครก็ได้",copyFail:"คัดลอกลิงก์นี้:",sharedBanner:"คุณกำลังดูทริปที่แชร์มา ไป {c}",saveShared:"บันทึกเป็นทริปของฉัน",discardShared:"ใช้ทริปเดิมของฉัน",noItemsCal:"ใส่วันที่และจัดสถานที่ลงในแต่ละวันก่อน",calDone:"ดาวน์โหลดไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มกิจกรรม",nightAt:"พักที่ {h}",tabExplore:"สำรวจ",tabHotels:"ที่พัก",tabTrip:"ทริปของฉัน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ เลือกที่พัก แล้วจัดแผนเที่ยวแต่ละวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",seeHotels:"ดูที่พัก",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",map:"แผนที่ ↗",
+th:{yourTrips:"ทริปของคุณ",newTripBtn:"+ ทริปใหม่",delTrip:"ลบทริป",delQ:"ลบ “{n}”? ลบแล้วกู้คืนไม่ได้",untitled:"ทริปใหม่",example:"ตัวอย่าง",pickDest:"เลือกจุดหมายของทริปนี้: ไปที่หน้าสำรวจ เลือกเมือง แล้วกด “วางแผนเที่ยวที่นี่”",goExplore:"ไปที่หน้าสำรวจ",aboutLink:"เกี่ยวกับเรา & ความเป็นส่วนตัว",advisory:"หลายประเทศแนะนำให้หลีกเลี่ยงการเดินทางไป{c}ในขณะนี้ เราจึงยังไม่มีข้อมูลท่องเที่ยวสำหรับประเทศนี้ โปรดตรวจสอบคำแนะนำการเดินทางอย่างเป็นทางการ",allDays:"ทุกวัน",soonCountry:"กำลังเขียนข้อมูลของ{c} พิมพ์ชื่อเมืองด้านล่าง หรือเลือกประเทศที่มีรายชื่อเมือง",soonCity:"ยังไม่มีข้อมูลของ {c} จะเพิ่มเมืองอื่นเร็ว ๆ นี้",startT:"เริ่ม",until:"ถึง {t}",planned:"วางแผนไว้ {h}",busy:"วันนี้แน่นเกิน 10 ชั่วโมง",hrs:"{n} ชม.",d30:"30 นาที",d60:"1 ชม.",d90:"1.5 ชม.",d120:"2 ชม.",d180:"3 ชม.",d240:"ครึ่งวัน",d480:"ทั้งวัน",budgetTitle:"งบประมาณ",travellers:"จำนวนคน",foodPP:"ค่าอาหารต่อคนต่อวัน",transPP:"ค่าเดินทางต่อคนต่อวัน",tickets:"ค่าตั๋วและกิจกรรม",other:"ค่าเครื่องบินและอื่น ๆ",bHotels:"ที่พัก",bFood:"อาหาร",bTrans:"เดินทางในเมือง",bTickets:"ตั๋วและกิจกรรม",bOther:"เครื่องบินและอื่น ๆ",bTotal:"รวม",perPerson:"คนละ {v}",budgetNote:"เป็นการประมาณ ค่าอาหารและค่าเดินทางเริ่มจากค่าเฉลี่ยคร่าว ๆ ปรับได้ตามสไตล์การเที่ยวของคุณ",statBudget:"งบรวม",share:"แชร์",print:"พิมพ์ / PDF",calendar:"เพิ่มลงปฏิทิน",copied:"คัดลอกลิงก์แล้ว ส่งให้ใครก็ได้",copyFail:"คัดลอกลิงก์นี้:",sharedBanner:"คุณกำลังดูทริปที่แชร์มา ไป {c}",saveShared:"บันทึกเป็นทริปของฉัน",discardShared:"ใช้ทริปเดิมของฉัน",noItemsCal:"ใส่วันที่และจัดสถานที่ลงในแต่ละวันก่อน",calDone:"ดาวน์โหลดไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มกิจกรรม",nightAt:"พักที่ {h}",tabExplore:"สำรวจ",tabHotels:"ที่พัก",tabTrip:"ทริปของฉัน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ เลือกที่พัก แล้วจัดแผนเที่ยวแต่ละวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",seeHotels:"ดูที่พัก",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",map:"แผนที่ ↗",
 hotelsIn:"ที่พักใน{c}",where:"ที่ไหน",checkin:"เช็กอิน",checkout:"เช็กเอาต์",guests:"ผู้เข้าพัก",find:"ดูราคาจริง",seeMore:"ดูที่พักเพิ่มเติม",seeMorePlaces:"ดูสถานที่เพิ่มเติม",moreBooking:"ดูโรงแรมเพิ่มเติมใน Booking.com",all:"ทั้งหมด",budgetT:"ประหยัด",midT:"ระดับกลาง",luxT:"หรู",perNightEst:"ต่อคืน (ประมาณ)",addToTrip:"เพิ่มในทริป",inTrip:"อยู่ในทริปแล้ว",book:"Booking.com ↗",ownHotel:"เพิ่มที่พักเอง",hotelName:"ชื่อที่พัก",perNight:"ต่อคืน",hotelNote:"ราคาเป็นราคาประมาณต่อคืนสำหรับห้องคู่ และเปลี่ยนตามวันและฤดูกาล ควรเช็กราคาจริงก่อนจอง",noHotels:"ยังไม่มีรายชื่อที่พักแนะนำสำหรับเมืองนี้ กด “ดูราคาจริง” หรือเพิ่มที่พักเอง",pickCityFirst:"เลือกเมืองในหน้าสำรวจก่อน",
 from:"วันไป",to:"วันกลับ",days:"จำนวนวัน",placesN:"สถานที่",hotelCost:"ค่าที่พัก · {n} คืน",hotelCost0:"ค่าที่พัก",searchPlace:"ค้นหาสถานที่เพื่อเพิ่ม",search:"ค้นหา",mapHint:"หรือแตะบนแผนที่เพื่อปักหมุดและตั้งชื่อ",placesTitle:"สถานที่",suggested:"แนะนำ",hotelsTitle:"ที่พัก",browseHotels:"ดูที่พักทั้งหมด",noPlaces:"ยังไม่มีสถานที่ เพิ่มจากรายการแนะนำ ช่องค้นหา หรือแผนที่",noHotelsYet:"ยังไม่มีที่พัก",notPlanned:"ยังไม่ได้จัดวัน",dayN:"วันที่ {n}",addToDay:"เพิ่มในวัน",chooseDay:"เลือกวัน…",night:"คืนนี้พักที่",noHotel:"ไม่ระบุ",allNights:"ใช้ทุกคืน",nothing:"ยังไม่มีแผน",choosePlace:"เลือกสถานที่…",add:"เพิ่ม",Morning:"เช้า",Afternoon:"บ่าย",Evening:"เย็น",noDates:"เลือกวันไปและวันกลับด้านบนเพื่อสร้างแผนรายวัน",maxDays:"วางแผนได้สูงสุด 21 วัน",sample:"นี่คือทริปตัวอย่างเพื่อให้เห็นวิธีใช้",clear:"เริ่มทริปใหม่",clearQ:"ล้างทริปนี้?",pinName:"ตั้งชื่อสถานที่นี้",addPin:"เพิ่มในทริป",noResults:"ไม่พบสถานที่",searching:"กำลังค้นหา",remove:"ลบ",up:"เลื่อนขึ้น",down:"เลื่อนลง",newTrip:"เริ่มทริปใหม่ไป{c} ทริปเดิมถูกแทนที่แล้ว",
 errNone:"ยังไม่ได้ตั้งค่า AI ให้ใส่ API key ตามคู่มือ",errBusy:"AI ไม่ว่าง รอสักครู่แล้วลองใหม่",errNet:"ไม่มีการเชื่อมต่ออินเทอร์เน็ต ลองใหม่อีกครั้ง",errGen:"AI ตอบไม่ได้ ลองใหม่อีกครั้ง",enOnly:"ข้อมูลเมืองนี้แสดงเป็นภาษาอังกฤษ",foot1:"มีข้อมูลและที่พักแนะนำในตัวเว็บ 9 เมือง ควรตรวจสอบเวลาเปิด ราคา และกฎการเข้าประเทศก่อนเดินทาง",foot3:"ภาพจาก Wikipedia และ Wikimedia Commons แผนที่ © OpenStreetMap contributors, OpenFreeMap อัตราแลกเปลี่ยนจาก"}
@@ -642,19 +650,25 @@ const SAMPLE=()=>({v:2,sample:true,city:"Kyoto",code:"JP",start:"2027-04-03",end
   places:[{id:'p1',name:"Fushimi Inari Taisha"},{id:'p2',name:"Nishiki Market"},{id:'p3',name:"Gion"},{id:'p4',name:"Arashiyama Bamboo Grove"},{id:'p5',name:"Kinkaku-ji"},{id:'p6',name:"Kiyomizu-dera"}],
   hotels:[{id:'h1',name:"Hotel Granvia Kyoto",area:"Kyoto Station",tier:"mid",usd:250}],
   days:[{hotel:'h1',items:[{p:'p1',s:'08:00',m:150},{p:'p2',s:'12:00',m:90},{p:'p3',s:'17:30',m:90}]},{hotel:'h1',items:[{p:'p4',s:'08:30',m:180},{p:'p5',s:'13:30',m:60}]},{hotel:'h1',items:[{p:'p6',s:'09:00',m:90}]},{hotel:null,items:[]}],budget:{people:2,food:35,trans:10,tickets:60,other:0}});
-let trip=LS.get('atlas-trip-v2',null);
-if(!trip||trip.v!==2)trip=SAMPLE();
-if(!trip.budget)trip.budget=null;
+let store=LS.get('atlas-trips-v1',null);
+if(!store||!Array.isArray(store.trips)||!store.trips.length){const old=LS.get('atlas-trip-v2',null);const first=(old&&old.v===2)?old:SAMPLE();store={current:null,trips:[first]}}
+store.trips.forEach(x=>{if(!x.id)x.id=uid();if(!x.budget)x.budget=null});
+let trip=store.trips.find(x=>x.id===store.current)||store.trips[0];store.current=trip.id;
 let sharedMode=false,sharedBackup=null;
-function save(){if(!sharedMode)LS.set('atlas-trip-v2',trip);$('tripCount').textContent=trip.places.length+trip.hotels.length}
+function save(){if(!sharedMode){trip.updated=Date.now();LS.set('atlas-trips-v1',store)}$('tripCount').textContent=store.trips.length}
+function setCurrent(x){trip=x;store.current=x.id;dayTab=-1;if(tmap)tmap._fitted=false;tCityShown=''}
+function blankTrip(city,code){return{v:2,id:uid(),sample:false,city:city||'',code:code||'',start:'',end:'',places:[],hotels:[],days:[],budget:sanitizeBudget(trip&&trip.budget)}}
+function addTrip(x){if(!x.id)x.id=uid();store.trips.push(x);setCurrent(x);return x}
 const placeById=id=>trip.places.find(p=>p.id===id);
 
 function ensureTrip(city,code){
+  if(sharedMode)return false;
   if(trip.city===city)return false;
-  const had=trip.city&&!trip.sample&&(trip.places.length||trip.hotels.length);
-  trip={v:2,sample:false,city,code,start:trip.start||'',end:trip.end||'',places:[],hotels:[],days:[],budget:trip.budget};
-  syncDays();save();
-  return had;
+  const ex=store.trips.filter(x=>x.city===city&&!x.sample).sort((a,b)=>(b.updated||0)-(a.updated||0))[0];
+  if(ex){setCurrent(ex);save();return true}
+  if(!trip.sample&&!trip.places.length&&!trip.hotels.length){trip.city=city;trip.code=code;tCityShown='';if(tmap)tmap._fitted=false;save();return false}
+  addTrip(blankTrip(city,code));
+  save();return true;
 }
 
 /* ---------- routing ---------- */
@@ -855,8 +869,18 @@ function syncDays(){const n=dayCount();const old=trip.days||[];trip.days=Array.f
 function dayOf(pid){const r=[];trip.days.forEach((d,i)=>{if(d.items.some(x=>x.p===pid))r.push(i+1)});return r}
 function hotelCost(){let sum=0,n=0;trip.days.forEach((d,i)=>{if(i<trip.days.length-1){n++;const h=trip.hotels.find(x=>x.id===d.hotel);if(h)sum+=h.usd||0}});return{sum,n}}
 
+function tripLabel(x){
+  const sd=parseD(x.start),ed=parseD(x.end);
+  const dt=sd?' · '+sd.toLocaleDateString(loc(),{day:'numeric',month:'short',timeZone:'UTC'})+(ed&&ed>sd?'–'+ed.toLocaleDateString(loc(),{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}):''):'';
+  return (x.city||t('untitled'))+dt+(x.sample?' ('+t('example')+')':'');
+}
+function renderTripSel(){
+  $('tripSel').innerHTML=store.trips.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===trip.id?' selected':'')+'>'+esc(tripLabel(x))+'</option>').join('');
+  $('tripSel').disabled=sharedMode;$('newTripBtn').disabled=sharedMode;$('delTrip').disabled=sharedMode;
+}
 function renderTrip(fromShow){
-  $('tTitle').textContent=trip.city?trip.city+(trip.code?', '+cname(trip.code):''):'–';
+  renderTripSel();
+  $('tTitle').textContent=trip.city?trip.city+(trip.code?', '+cname(trip.code):''):t('untitled');
   if(document.activeElement!==$('tStart'))$('tStart').value=trip.start||'';
   if(document.activeElement!==$('tEnd'))$('tEnd').value=trip.end||'';
   $('sampleNote').style.display=trip.sample?'block':'none';
@@ -922,6 +946,7 @@ function renderDayTabs(){
 }
 $('dTabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;dayTab=+b.dataset.tab;if(tmap)tmap._fitted=false;renderDayTabs();renderDays();drawMarkers()});
 function renderDays(){
+  if(!trip.city){$('days').innerHTML='<p class="empty">'+esc(t('pickDest'))+'</p><button type="button" class="go" data-goexp="1">'+esc(t('goExplore'))+'</button>';return}
   if(!trip.days.length){$('days').innerHTML='<p class="empty">'+esc(t('noDates'))+'</p>';return}
   const s=parseD(trip.start);
   const placeOpts='<option value="">'+esc(t('choosePlace'))+'</option>'+trip.places.map(p=>'<option value="'+p.id+'">'+esc(p.name)+'</option>').join('');
@@ -956,10 +981,18 @@ $('days').addEventListener('change',e=>{
   const du=e.target.closest('[data-du]');if(du){const[i,j]=du.dataset.du.split(':').map(Number);trip.days[i].items[j].m=+du.value||60;changed()}
 });
 $('days').addEventListener('click',e=>{
+  if(e.target.closest('[data-goexp]')){go('explore');return}
   const r=e.target.closest('[data-rm]');if(r){const[i,j]=r.dataset.rm.split(':').map(Number);trip.days[i].items.splice(j,1);changed()}
 });
 $('days').addEventListener('submit',e=>{const f=e.target.closest('[data-day]');if(!f)return;e.preventDefault();const sel=f.querySelector('select'),tm=f.querySelector('input[type=time]');if(!sel.value)return;const d=trip.days[+f.dataset.day],p=placeById(sel.value);d.items.push({p:sel.value,s:/^\d{2}:\d{2}/.test(tm.value)?tm.value.slice(0,5):nextStart(d),m:guideDur(p?p.name:'')});sortDay(d);changed()});
-$('clearTrip').onclick=()=>{if(!confirm(t('clearQ')))return;trip={v:2,sample:false,city:trip.city,code:trip.code,start:'',end:'',places:[],hotels:[],days:[],budget:trip.budget};changed()};
+$('tripSel').addEventListener('change',()=>{const x=store.trips.find(y=>y.id===$('tripSel').value);if(!x)return;setCurrent(x);save();renderTrip(true)});
+$('newTripBtn').onclick=()=>{addTrip(blankTrip());save();renderTrip(true)};
+$('delTrip').onclick=()=>{
+  if(!confirm(t('delQ',{n:tripLabel(trip)})))return;
+  store.trips=store.trips.filter(x=>x.id!==trip.id);
+  if(!store.trips.length)store.trips.push(blankTrip());
+  setCurrent(store.trips.slice().sort((a,b)=>(b.updated||0)-(a.updated||0))[0]);save();renderTrip(true);
+};
 
 
 /* ---------- share, print, calendar ---------- */
@@ -1002,8 +1035,8 @@ async function checkShared(){
   }catch(e){}
   show('trip');
 }
-$('saveShared').onclick=()=>{sharedMode=false;sharedBackup=null;$('sharedBar').hidden=true;save();renderTrip(false)};
-$('discardShared').onclick=()=>{trip=sharedBackup||SAMPLE();sharedBackup=null;sharedMode=false;$('sharedBar').hidden=true;migrateTrip();save();if(tmap)tmap._fitted=false;tCityShown='';renderTrip(true)};
+$('saveShared').onclick=()=>{sharedMode=false;sharedBackup=null;$('sharedBar').hidden=true;trip.id=uid();store.trips.push(trip);setCurrent(trip);save();renderTrip(true)};
+$('discardShared').onclick=()=>{setCurrent(sharedBackup||store.trips[0]);sharedBackup=null;sharedMode=false;$('sharedBar').hidden=true;save();renderTrip(true)};
 
 $('printBtn').onclick=()=>{
   const s=parseD(trip.start),c=budgetCalc();
@@ -1188,7 +1221,7 @@ $('lang').addEventListener('change',()=>{
 applyStatic();save();
 initMap();
 selectCountry('JP',false);
-migrateTrip();
+{const cur=trip;store.trips.forEach(x=>{trip=x;migrateTrip()});trip=cur;save()}
 show(location.hash.startsWith('#share=')?'trip':(location.hash.slice(1)||'explore'),true);
 checkShared();
 loadRates();
