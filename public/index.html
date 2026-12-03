@@ -512,7 +512,7 @@ for(const D of (window.ATLAS_DATA||[])){
     if(r[5]&&r[5].length)HOTELS[n]=r[5].map(x=>{const a=x.split('|');return [a[0],a[1]||'',['budget','mid','lux'].includes(a[2])?a[2]:'mid',+a[3]||0]});
   }
 }
-const CONTACT_EMAIL=''; // put your contact email here, e.g. 'hello@yourdomain.com'
+const CONTACT_EMAIL='supansa.17529@gmail.com'; // put your contact email here, e.g. 'hello@yourdomain.com'
 if(CONTACT_EMAIL)document.querySelectorAll('.about .contact').forEach(sec=>{sec.hidden=false;const a=sec.querySelector('.mail');a.textContent=CONTACT_EMAIL;a.href='mailto:'+CONTACT_EMAIL});
 const ADVISORY=new Set(['AF','SY','YE','LY','SO','SS','SD','ML','NE','BF','CF','TD','HT','KP','IR','IQ','RU','BY','UA','MM','LB','PS','CD','MR','EH']);
 const POPULAR=["TH","JP","KR","VN","SG","HK","TW","FR","IT","GB","US"];
