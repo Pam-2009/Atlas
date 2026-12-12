@@ -58,3 +58,9 @@ They are built from the guide data. After changing any guide data, rebuild them:
 python3 tools/dump_data.py    # reads the guides from the app (needs the local test server)
 python3 tools/build_pages.py  # writes public/city, public/country, public/destinations and sitemap.xml
 ```
+
+## Google reviews in place details (optional)
+Place details show "Read reviews on Google Maps" until you add a Google key. With a key, they show the
+rating and up to 5 Google reviews. Setup: Google Cloud → new project → enable **Places API (New)** →
+create an API key restricted to Places API (New) → in Cloudflare add a secret `GOOGLE_PLACES_KEY`.
+Set a daily quota in Google Cloud (Places API (New) → Quotas) so you stay inside the free 1,000 requests a month.

@@ -54,6 +54,58 @@ async function handleRates() {
   }
 }
 
+
+// Google reviews for a place (Places API, New). Turns on when the secret GOOGLE_PLACES_KEY is set.
+// Only the place ID is cached (Google allows that); reviews are fetched fresh and never stored.
+const REVIEW_LANGS = new Set(["en", "th"]);
+async function handleReviews(request, env, url) {
+  if (!env.GOOGLE_PLACES_KEY) return json({ error: "Reviews not set up" }, 503);
+  const ref = request.headers.get("referer") || "";
+  if (!ref.startsWith(url.origin + "/")) return json({ error: "Forbidden" }, 403);
+  const q = (url.searchParams.get("q") || "").trim().slice(0, 200);
+  const lang = REVIEW_LANGS.has(url.searchParams.get("lang")) ? url.searchParams.get("lang") : "en";
+  if (q.length < 3) return json({ error: "Bad request" }, 400);
+  const key = env.GOOGLE_PLACES_KEY;
+  try {
+    // 1. Find the place ID (IDs-only search), cached for 30 days.
+    const cache = caches.default;
+    const idKey = new Request(url.origin + "/__placeid?q=" + encodeURIComponent(q.toLowerCase()));
+    let id = null;
+    const hit = await cache.match(idKey);
+    if (hit) id = (await hit.json()).id;
+    else {
+      const s = await fetch("https://places.googleapis.com/v1/places:searchText", {
+        method: "POST",
+        headers: { "content-type": "application/json", "X-Goog-Api-Key": key, "X-Goog-FieldMask": "places.id" },
+        body: JSON.stringify({ textQuery: q, pageSize: 1 }),
+      });
+      if (!s.ok) return json({ error: "Search failed" }, 502);
+      id = (((await s.json()).places || [])[0] || {}).id || null;
+      await cache.put(idKey, new Response(JSON.stringify({ id }), { headers: { "cache-control": "public, max-age=2592000" } }));
+    }
+    if (!id) return json({ reviews: [] });
+    // 2. Fetch rating and reviews (not cached).
+    const d = await fetch("https://places.googleapis.com/v1/places/" + encodeURIComponent(id) + "?languageCode=" + lang, {
+      headers: { "X-Goog-Api-Key": key, "X-Goog-FieldMask": "id,displayName,rating,userRatingCount,reviews,googleMapsUri" },
+    });
+    if (d.status === 429) return json({ error: "Busy" }, 429);
+    if (!d.ok) return json({ error: "Details failed" }, 502);
+    const p = await d.json();
+    return new Response(JSON.stringify({
+      name: p.displayName && p.displayName.text, rating: p.rating || null, count: p.userRatingCount || 0, mapsUrl: p.googleMapsUri || null,
+      reviews: (p.reviews || []).slice(0, 5).map(r => ({
+        rating: r.rating || null, when: r.relativePublishTimeDescription || "",
+        text: (r.text && r.text.text) || (r.originalText && r.originalText.text) || "",
+        author: (r.authorAttribution && r.authorAttribution.displayName) || "Google user",
+        authorUrl: (r.authorAttribution && r.authorAttribution.uri) || null,
+        photo: (r.authorAttribution && r.authorAttribution.photoUri) || null,
+      })),
+    }), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  } catch {
+    return json({ error: "Reviews unavailable" }, 502);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -62,6 +114,7 @@ export default {
       return handleAI(request, env);
     }
     if (url.pathname === "/api/rates") return handleRates();
+    if (url.pathname === "/api/reviews") return handleReviews(request, env, url);
     return env.ASSETS.fetch(request);
   },
 };
