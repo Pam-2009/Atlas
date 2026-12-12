@@ -281,7 +281,9 @@ button:disabled{opacity:.5;cursor:default}
 .maplibregl-popup-content small{display:block;color:#666;margin:2px 0 8px}
 .maplibregl-popup-content .go{min-height:36px;font-size:13px;width:100%}
 .results li.on{background:var(--soft)}
-.results li .nm{cursor:pointer;flex:1}
+.results li .nm{cursor:pointer;flex:1;min-width:0}
+.results li .nm b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.results li .nm small{display:block;color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pin{display:grid;gap:8px;min-width:200px}
 .pin input{min-height:36px;padding:6px 0;color:#111;border-bottom-color:#111}
 .pin button{min-height:34px;font-size:13px;color:#fff}
@@ -393,6 +395,11 @@ footer a{color:var(--mute)}
    <button type="button" role="tab" data-pane="budget"><span data-t="budgetTitle">Budget</span></button>
   </div>
   <div class="dtabs" id="dTabs" role="tablist"></div>
+  <div id="tSearchW">
+   <form class="tsearch" id="tSearch"><input id="tq" type="search" autocomplete="off" enterkeyhint="search" data-ph="searchPlace" placeholder="Search a place to add"><button type="submit" data-t="search">Search</button></form>
+   <ul class="results" id="tRes"></ul>
+   <p class="note" data-t="mapHint" style="margin-top:8px">Or tap the map to drop a pin and name it.</p>
+  </div>
   <div class="tmapw" id="tMapW"><div id="tmap" aria-label="City map"></div></div>
 
   <div class="pane" data-pane="plan">
@@ -402,9 +409,6 @@ footer a{color:var(--mute)}
   </div>
 
   <div class="pane" data-pane="places" hidden>
-   <form class="tsearch" id="tSearch"><input id="tq" data-ph="searchPlace" placeholder="Search a place to add"><button type="submit" data-t="search">Search</button></form>
-   <ul class="results" id="tRes"></ul>
-   <p class="note" data-t="mapHint" style="margin-top:8px">Or tap the map to drop a pin and name it.</p>
    <div class="panel">
     <h3 data-t="yourPlaces">Your places</h3>
     <div id="pList"></div>
@@ -477,6 +481,7 @@ footer a{color:var(--mute)}
      <li><b>Cloudflare</b>: hosts the site and fetches exchange rates.</li>
      <li><b>Cloudflare Web Analytics</b>: counts visits (pages viewed, country, device type, referring site). It uses no cookies and doesn't identify you.</li>
      <li><b>Wikipedia / Wikimedia Commons</b>: place photos.</li>
+     <li><b>Photon (Komoot) and OpenStreetMap Nominatim</b>: searching for places on the trip map. Only what you type in the search box is sent.</li>
      <li><b>Google Maps</b>: when a place shows reviews, Atlas asks Google Maps for them using the place's name (nothing about you is sent). Reviews are shown as Google provides them and aren't stored. By viewing them you agree to the <a href="https://policies.google.com/terms" target="_blank" rel="noopener">Google Terms of Service</a>, and Google's <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> applies.</li>
      <li><b>OpenStreetMap (Nominatim) and OpenFreeMap</b>: the trip map and place search. Words you search on the map are sent to Nominatim.</li>
      <li><b>Google Fonts, cdnjs and unpkg</b>: fonts and code libraries.</li>
@@ -514,6 +519,7 @@ footer a{color:var(--mute)}
      <li><b>Cloudflare</b>: โฮสต์เว็บไซต์และดึงอัตราแลกเปลี่ยน</li>
      <li><b>Cloudflare Web Analytics</b>: นับจำนวนการเข้าชม (หน้าที่ดู ประเทศ ประเภทอุปกรณ์ และเว็บที่ส่งมา) ไม่ใช้คุกกี้และไม่ระบุตัวตนของคุณ</li>
      <li><b>Wikipedia / Wikimedia Commons</b>: ภาพสถานที่</li>
+     <li><b>Photon (Komoot) และ OpenStreetMap Nominatim</b>: ค้นหาสถานที่บนแผนที่ทริป ส่งเฉพาะคำที่คุณพิมพ์ในช่องค้นหา</li>
      <li><b>Google Maps</b>: เมื่อสถานที่แสดงรีวิว Atlas จะขอรีวิวจาก Google Maps โดยใช้ชื่อสถานที่ (ไม่มีการส่งข้อมูลของคุณ) รีวิวแสดงตามที่ Google ให้มาและไม่ถูกเก็บไว้ การดูรีวิวถือว่าคุณยอมรับ<a href="https://policies.google.com/terms" target="_blank" rel="noopener">ข้อกำหนดในการให้บริการของ Google</a> และใช้<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">นโยบายความเป็นส่วนตัวของ Google</a></li>
      <li><b>OpenStreetMap (Nominatim) และ OpenFreeMap</b>: แผนที่และการค้นหาสถานที่ คำที่คุณค้นหาบนแผนที่จะถูกส่งไปยัง Nominatim</li>
      <li><b>Google Fonts, cdnjs และ unpkg</b>: ฟอนต์และไลบรารีโค้ด</li>
@@ -1201,7 +1207,7 @@ function setPane(p){
   document.querySelectorAll('#pTabs [data-pane]').forEach(b=>{const on=b.dataset.pane===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
   document.querySelectorAll('#v-trip .pane').forEach(el=>el.hidden=el.dataset.pane!==p);
   $('dTabs').style.display=p==='plan'?'':'none';
-  $('tMapW').hidden=p==='budget';
+  $('tMapW').hidden=p==='budget';$('tSearchW').hidden=p==='budget';
   if(p!=='budget'&&tmap&&tmap.resize)setTimeout(()=>{try{tmap.resize()}catch(e){}},30);
 }
 $('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pane]');if(b)setPane(b.dataset.pane)});
@@ -1455,22 +1461,42 @@ function showHit(i){
   searchMarker.togglePopup();
   const mt=$('tmap').getBoundingClientRect();if(mt.top<60||mt.top>innerHeight*.5)$('tmap').scrollIntoView({behavior:'smooth',block:'center'});
 }
-$('tSearch').addEventListener('submit',async e=>{
-  e.preventDefault();const q=$('tq').value.trim();if(!q)return;
-  const res=$('tRes');res.innerHTML='<li><span><span class="spin"></span>'+esc(t('searching'))+'</span></li>';
-  let vb='';if(trip.center){const d=0.35;vb='&viewbox='+(trip.center.lon-d)+','+(trip.center.lat+d)+','+(trip.center.lon+d)+','+(trip.center.lat-d)}
-  let j=await nominatim('search?limit=6&q='+encodeURIComponent(q)+vb);
-  if((!j||!j.length)&&trip.city)j=await nominatim('search?limit=6&q='+encodeURIComponent(q+', '+trip.city));
-  if(!j||!j.length){res.innerHTML='<li><span>'+esc(t('noResults'))+'</span></li>';return}
+function photon(q){
+  const c=trip.center||(tmap&&tmap.getCenter&&(()=>{const m=tmap.getCenter();return{lat:m.lat,lon:m.lng}})());
+  const u='https://photon.komoot.io/api/?limit=6&lang=en&q='+encodeURIComponent(q)+(c?'&lat='+c.lat+'&lon='+c.lon:'');
+  return fetch(u).then(r=>r.ok?r.json():null).then(j=>(j&&j.features||[]).map(f=>{
+    const p=f.properties||{},g=f.geometry&&f.geometry.coordinates;if(!g)return null;
+    const parts=[p.name,p.street&&(p.housenumber?p.housenumber+' ':'')+p.street,p.district,p.city||p.town||p.village,p.state,p.country].filter((x,i,a)=>x&&a.indexOf(x)===i);
+    const e=p.extent;
+    return {name:p.name||parts[0]||q,display_name:parts.join(', '),lat:g[1],lon:g[0],boundingbox:e?[e[3],e[1],e[0],e[2]]:null};
+  }).filter(Boolean)).catch(()=>null);
+}
+let searchSeq=0,searchTimer=null;
+async function runSearch(q,live){
+  const my=++searchSeq,res=$('tRes');
+  if(!live)res.innerHTML='<li><span><span class="spin"></span>'+esc(t('searching'))+'</span></li>';
+  let j=await photon(q);
+  if(my!==searchSeq)return;
+  if(!j||!j.length){
+    let vb='';if(trip.center){const d=0.35;vb='&viewbox='+(trip.center.lon-d)+','+(trip.center.lat+d)+','+(trip.center.lon+d)+','+(trip.center.lat-d)}
+    j=await nominatim('search?limit=6&q='+encodeURIComponent(q)+vb);
+    if((!j||!j.length)&&trip.city)j=await nominatim('search?limit=6&q='+encodeURIComponent(q+', '+trip.city));
+    if(my!==searchSeq)return;
+  }
+  if(!j||!j.length){if(!live||q.length>4)res.innerHTML='<li><span>'+esc(t('noResults'))+'</span></li>';return}
   searchHits=j;res.innerHTML='';
   j.forEach((r,i)=>{
-    const li=document.createElement('li');const sp=document.createElement('span');sp.className='nm';sp.textContent=r.display_name;sp.onclick=()=>showHit(i);
+    const li=document.createElement('li');const sp=document.createElement('span');sp.className='nm';
+    const nm=r.name||r.display_name.split(',')[0],rest=r.display_name.split(',').filter(x=>x.trim()!==nm).slice(0,3).join(',').trim();
+    sp.innerHTML='<b>'+esc(nm)+'</b>'+(rest?'<small>'+esc(rest)+'</small>':'');sp.onclick=()=>showHit(i);
     const b=document.createElement('button');b.type='button';b.className='sm';b.textContent=t('add');
-    b.onclick=()=>{addPlace(r.name||r.display_name.split(',')[0],+r.lat,+r.lon);clearSearch();$('tq').value=''};
+    b.onclick=()=>{addPlace(nm,+r.lat,+r.lon);clearSearch();$('tq').value=''};
     li.append(sp,b);res.appendChild(li);
   });
-  showHit(0);
-});
+  if(!live)showHit(0);
+}
+$('tSearch').addEventListener('submit',e=>{e.preventDefault();clearTimeout(searchTimer);const q=$('tq').value.trim();if(q)runSearch(q,false)});
+$('tq').addEventListener('input',()=>{clearTimeout(searchTimer);const q=$('tq').value.trim();if(q.length<3){searchSeq++;if(!q)clearSearch();return}searchTimer=setTimeout(()=>runSearch(q,true),450)});
 
 
 /* ---------- regions (continents) ---------- */
