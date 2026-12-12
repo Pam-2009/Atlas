@@ -1213,6 +1213,7 @@ function setPane(p){
 $('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pane]');if(b)setPane(b.dataset.pane)});
 let dayTab=-1;
 function renderDayTabs(){
+  dayTab=-1;$('dTabs').hidden=true;$('dTabs').innerHTML='';return; /* day tabs removed: all days are listed below */
   if(dayTab>=trip.days.length)dayTab=-1;
   const s=parseD(trip.start);
   $('dTabs').hidden=!trip.days.length;
