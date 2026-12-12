@@ -50,3 +50,11 @@ Buy a domain (around $10/year, from Cloudflare Registrar or any registrar). Then
 - **Photos:** these come from Wikipedia and Wikimedia Commons. Most are freely licensed but often need credit. Each photo links to its Wikipedia page, so keep that link.
 - **Saved trips:** these are stored only in each visitor's own browser. Accounts would be a later upgrade.
 - **Legal:** before you add ads or collect emails, add a privacy policy page (Thailand's PDPA applies).
+
+## Guide pages (for Google)
+Every city and country has its own page under `/city/...` and `/country/...`, plus `/destinations/`.
+They are built from the guide data. After changing any guide data, rebuild them:
+```
+python3 tools/dump_data.py    # reads the guides from the app (needs the local test server)
+python3 tools/build_pages.py  # writes public/city, public/country, public/destinations and sitemap.xml
+```
