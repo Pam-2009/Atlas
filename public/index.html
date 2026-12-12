@@ -197,9 +197,10 @@ button:disabled{opacity:.5;cursor:default}
 .thead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end}
 .thead .dates{display:grid;grid-template-columns:repeat(2,minmax(150px,1fr));gap:14px 20px}
 .thead label{display:block;font-size:12px;color:var(--mute)}
-.sum{display:flex;flex-wrap:wrap;gap:10px 40px;margin:22px 0 0;padding:16px 0;border-block:1px solid var(--line)}
-.sum span{display:block;font-size:13px;color:var(--mute)}
-.sum b{font:400 30px/1.1 var(--serif);white-space:nowrap}
+.sum{display:flex;flex-wrap:wrap;gap:6px 28px;margin:16px 0 0;padding:0}
+.sum span{font-size:14px;color:var(--mute);margin-right:6px}
+.sum>div{display:flex;align-items:baseline}
+.sum b{font:600 17px/1.2 var(--sans);white-space:nowrap;order:-1;margin-right:6px}
 .tmapw{position:relative;margin-top:22px}
 #tmap{height:clamp(320px,44vw,500px);background:#e8eef1;z-index:0;border-radius:4px;overflow:hidden}
 .tsearch{display:flex;gap:12px;align-items:end;margin-top:12px}
@@ -209,6 +210,13 @@ button:disabled{opacity:.5;cursor:default}
 .results li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 12px;border-top:1px solid var(--line);font-size:14px}
 .results li:first-child{border-top:0}
 .results li span{overflow:hidden;text-overflow:ellipsis}
+.pane{margin-top:24px;max-width:820px}
+.ptabs{display:flex;gap:4px;margin:22px 0 0;padding:4px;background:var(--soft);border-radius:999px;width:max-content;max-width:100%}
+.ptabs button{min-height:40px;border:0!important;border-radius:999px;padding:0 20px;font-size:15px;background:transparent;color:var(--ink)}
+.ptabs button small{font-size:12px;color:var(--mute);margin-left:4px}
+.ptabs button.on{background:var(--bg);box-shadow:0 1px 3px rgba(0,0,0,.15);font-weight:600}
+.phint{margin:0 0 8px}
+.pane .panel{margin-top:30px}.pane[data-pane="budget"] .panel{margin-top:0}
 .tgrid{display:grid;grid-template-columns:minmax(260px,360px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:32px}
 .panel h3{font-size:26px;margin-bottom:8px}
 .panel+.panel{margin-top:32px}
@@ -217,7 +225,7 @@ button:disabled{opacity:.5;cursor:default}
 .row .dot.h{background:var(--acc);color:#fff}
 .row .nm{line-height:1.3}
 .row .nm small{display:block;color:var(--mute);font-size:12px}
-.row select{width:auto;min-height:34px;padding:2px 0;font-size:13px;border-bottom-color:var(--line)}
+.row select{width:auto;min-width:118px;min-height:34px;padding:2px 0;font-size:13px;border-bottom-color:var(--line)}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .sugg button{min-height:34px;font-size:13px;font-weight:400;border-color:var(--line)}
 .day{padding:20px 0;border-top:1px solid var(--line)}
@@ -234,7 +242,7 @@ button:disabled{opacity:.5;cursor:default}
 .dadd select{flex:1 1 180px;width:auto;min-height:38px;padding:4px 0;font-size:14px;border-bottom-color:var(--line)}
 .dadd .tm{flex:0 0 7em}
 .leaflet-container{font:14px var(--sans)}
-.dtabs{display:flex;gap:6px;overflow-x:auto;margin:22px 0 0;padding-bottom:4px;scrollbar-width:thin}
+.dtabs{display:flex;gap:6px;overflow-x:auto;margin:14px 0 0;padding-bottom:4px;scrollbar-width:thin}
 .dtabs button{flex:none;min-height:40px;font-size:14px;font-weight:400;border-color:var(--line);display:flex;flex-direction:column;line-height:1.15;padding:4px 16px}
 .dtabs button small{font-size:11px;color:var(--mute)}
 .dtabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -244,8 +252,8 @@ button:disabled{opacity:.5;cursor:default}
 .tripbar .tsel{flex:1 1 260px;max-width:440px}
 .tripbar .tsel span{display:block;font-size:12px;color:var(--mute)}
 .tripbar button.txt{min-height:44px}
-.ttools{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin:16px 0 0}
-.ttools button{min-height:40px;font-size:14px}
+.ttools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:14px 0 0}
+.ttools button{min-height:36px;font-size:13px;padding:0 14px}
 #shareLink{margin-top:8px;font-size:14px}
 .sharedbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:14px 18px;background:var(--soft);border-left:3px solid var(--acc);margin-bottom:22px}
 .sharedbar span{margin-right:auto}
@@ -379,25 +387,40 @@ footer a{color:var(--mute)}
   </div>
   <div class="ttools"><button type="button" id="shareBtn" data-t="share">Share</button><button type="button" id="printBtn" data-t="print">Print or PDF</button><button type="button" id="calBtn" data-t="calendar">Add to calendar</button><span class="note" id="toolMsg" role="status" style="margin:0"></span></div>
   <input id="shareLink" hidden readonly aria-label="Share link">
+  <div class="ptabs" id="pTabs" role="tablist">
+   <button type="button" role="tab" data-pane="plan" class="on" aria-selected="true"><span data-t="paneplan">Plan</span></button>
+   <button type="button" role="tab" data-pane="places"><span data-t="placesTitle">Places</span> <small id="pCount">0</small></button>
+   <button type="button" role="tab" data-pane="budget"><span data-t="budgetTitle">Budget</span></button>
+  </div>
   <div class="dtabs" id="dTabs" role="tablist"></div>
-  <div class="tmapw"><div id="tmap" aria-label="City map"></div></div>
-  <form class="tsearch" id="tSearch"><input id="tq" data-ph="searchPlace" placeholder="Search a place to add"><button type="submit" data-t="search">Search</button></form>
-  <ul class="results" id="tRes"></ul>
-  <p class="note" data-t="mapHint" style="margin-top:8px">Or tap the map to drop a pin and name it.</p>
+  <div class="tmapw" id="tMapW"><div id="tmap" aria-label="City map"></div></div>
 
-  <div class="tgrid">
-   <div>
-    <div class="panel">
-     <h3 data-t="placesTitle">Places</h3>
-     <div id="pList"></div>
-     <p class="label" style="margin-top:18px" data-t="suggested">Suggested</p>
-     <div class="sugg" id="pSugg"></div>
-    </div>
-    <div class="panel hx">
+  <div class="pane" data-pane="plan">
+   <p class="note phint" data-t="planHint">Add places from the Places tab, then put them on a day below.</p>
+   <div id="days"></div>
+   <p class="note" id="sampleNote" data-t="sample">An example trip is loaded so you can see how it works.</p>
+  </div>
+
+  <div class="pane" data-pane="places" hidden>
+   <form class="tsearch" id="tSearch"><input id="tq" data-ph="searchPlace" placeholder="Search a place to add"><button type="submit" data-t="search">Search</button></form>
+   <ul class="results" id="tRes"></ul>
+   <p class="note" data-t="mapHint" style="margin-top:8px">Or tap the map to drop a pin and name it.</p>
+   <div class="panel">
+    <h3 data-t="yourPlaces">Your places</h3>
+    <div id="pList"></div>
+   </div>
+   <div class="panel">
+    <h3 data-t="suggested">Suggested</h3>
+    <div class="sugg" id="pSugg"></div>
+   </div>
+   <div class="panel hx">
      <h3 data-t="hotelsTitle">Hotels</h3>
      <div id="hList"></div>
      <button type="button" class="txt" id="goHotels" data-t="browseHotels">Browse hotels</button>
     </div>
+  </div>
+
+  <div class="pane" data-pane="budget" hidden>
     <div class="panel">
      <h3 data-t="budgetTitle">Budget</h3>
      <div class="bform">
@@ -410,11 +433,7 @@ footer a{color:var(--mute)}
      <div class="blines" id="bLines"></div>
      <p class="note" data-t="budgetNote">Estimates. Change food and transport to fit your travel style.</p>
     </div>
-   </div>
-   <div>
-    <div id="days"></div>
-    <p class="note" id="sampleNote" data-t="sample">An example trip is loaded so you can see how it works.</p>
-   </div>
+  </div>
   </div>
  </div></div>
 </section>
@@ -631,11 +650,11 @@ const KIND_TH={Temple:"วัด",Shrine:"ศาลเจ้า",Church:"โบ�
 /* ---------- language ---------- */
 const T={
 en:{tabVisited:"Travel map",browseRegion:"Browse by region",cAsia:"Asia",cEurope:"Europe",cAfrica:"Africa",cAmericas:"Americas",cOceania:"Oceania",cOther:"Antarctica & other",nCities:"{n} cities",nCity:"1 city",vTitle:"Where have you <em>been?</em>",vSub:"Tap countries on the map or tick them in the list. Your map is saved on this device.",vShare:"Share my map",vLink:"Copy link",vClear:"Clear all",vClearQ:"Clear your whole travel map?",vDownload:"Download image",vListTitle:"Tick where you've been",vOf:"{a} of {b}",vPctW:"{p}% of the world",vCountries:"countries",vCopied:"Link copied. Anyone with it can see your map.",vShared:"You're viewing someone's travel map: {n} countries.",vMine:"Make my own map",vImgTitle:"My travel map",vImgCount:"{n} countries visited",vReady:"Your image is ready below.",yourTrips:"Your trips",newTripBtn:"+ New trip",delTrip:"Delete trip",delQ:"Delete “{n}”? This can't be undone.",untitled:"New trip",example:"example",pickDest:"Choose where this trip goes: open Explore, pick a city and tap “Plan a trip here”.",goExplore:"Go to Explore",aboutLink:"About & privacy",advisory:"Many governments currently advise against travel to {c}, so we don't offer a travel guide for it. Please check your government's official travel advice.",allDays:"All days",soonCountry:"We're still writing guides for {c}. Type a city below, or try a country with cities listed.",soonCity:"We don't have a guide for {c} yet. More cities are coming soon.",startT:"Start",until:"until {t}",planned:"{h} planned",busy:"Busy day: over 10 hours",hrs:"{n} h",d30:"30 min",d60:"1 h",d90:"1.5 h",d120:"2 h",d180:"3 h",d240:"Half day",d480:"Full day",budgetTitle:"Budget",travellers:"Travellers",foodPP:"Food per person per day",transPP:"Transport per person per day",tickets:"Tickets and activities",other:"Flights and other",bHotels:"Hotels",bFood:"Food",bTrans:"Local transport",bTickets:"Tickets and activities",bOther:"Flights and other",bTotal:"Total",perPerson:"{v} per person",budgetNote:"Estimates. Food and transport start at rough averages; change them to fit your travel style.",statBudget:"Total budget",share:"Share",print:"Print or PDF",calendar:"Add to calendar",copied:"Link copied. Send it to anyone.",copyFail:"Copy this link:",sharedBanner:"You are viewing a shared trip to {c}.",saveShared:"Save as my trip",discardShared:"Keep my own trip",noItemsCal:"Add dates and put places into days first.",calDone:"Calendar file downloaded. Open it to add the events.",nightAt:"Night at {h}",tabExplore:"Explore",tabHotels:"Hotels",tabTrip:"My trip",language:"Language",currency:"Currency",heroTitle:"Where <em>to?</em>",heroSub:"Pick a country on the map, then a city. Collect places, choose a hotel, and lay out your days.",searchPh:"Search a country",mapErr:"The map could not load. Use the search box above to pick a country.",country:"Country",cities:"Cities",finding:"Finding popular cities",otherCity:"Or type any city",go:"Go",chooseCity:"Choose a city to open its page.",writing:"Writing a page on",best:"Best time to go",around:"Getting around",localCur:"Local money",planHere:"Plan a trip here",seeHotels:"See hotels",places:"Places to see",addTrip:"Add to trip",added:"Added",alsoDo:"Also worth doing",noteBuilt:"Built-in guide. Check opening times before you go.",noteAI:"Written by AI. Check details before you go.",map:"Map ↗",
-details:"Details",reviews:"Reviews",readReviews:"Read reviews on Google Maps",allReviews:"See all reviews on Google Maps",nReviews:"{n} reviews",fromGoogle:"Reviews from",allDest:"All destinations",photos:"Photos",photoCredit:"Photos from Wikimedia Commons, shared by their creators under free licences. Tap a photo for details.",noPhotos:"No free-to-use photos found for this place.",timeNeeded:"Time needed",aboutPlace:"About this place",whatToDo:"What to do here",goodToKnow:"Good to know",loading:"Loading…",readMore:"Read more on Wikipedia",noInfo:"More details aren't available for this place yet.",close:"Close",hotelsIn:"Hotels in {c}",where:"Where",checkin:"Check in",checkout:"Check out",guests:"Guests",find:"See live prices",seeMore:"See more hotels",seeMorePlaces:"See more places",moreBooking:"See more hotels on Booking.com",all:"All",budgetT:"Budget",midT:"Mid-range",luxT:"Luxury",perNightEst:"per night, est.",addToTrip:"Add to my trip",inTrip:"In my trip",book:"Booking.com ↗",ownHotel:"Add a hotel yourself",hotelName:"Hotel name",perNight:"Per night",hotelNote:"Prices are typical estimates per night for a double room and change with dates and season. Check live prices before you book.",noHotels:"We don't have hotel picks for this city yet. Use “See live prices” or add a hotel yourself.",pickCityFirst:"Pick a city in Explore first.",
-from:"From",to:"To",days:"Days",placesN:"Places",hotelCost:"Hotels · {n} nights",hotelCost0:"Hotels",searchPlace:"Search a place to add",search:"Search",mapHint:"Or tap the map to drop a pin and name it.",placesTitle:"Places",suggested:"Suggested",hotelsTitle:"Hotels",browseHotels:"Browse hotels",noPlaces:"No places yet. Add some from the suggestions, the search box or the map.",noHotelsYet:"No hotels yet.",notPlanned:"Not planned",dayN:"Day {n}",addToDay:"Add to day",chooseDay:"Day…",night:"Night at",noHotel:"No hotel",allNights:"Use for every night",nothing:"Nothing planned yet.",choosePlace:"Choose a place…",add:"Add",Morning:"Morning",Afternoon:"Afternoon",Evening:"Evening",noDates:"Choose your dates above to create the days.",maxDays:"Plans are limited to 21 days.",sample:"An example trip is loaded so you can see how it works.",clear:"Start a new trip",clearQ:"Clear this trip?",pinName:"Name this place",addPin:"Add to trip",noResults:"No places found.",searching:"Searching",remove:"Remove",up:"Move up",down:"Move down",newTrip:"New trip to {c}. Your previous trip was replaced.",
+details:"Details",paneplan:"Plan",yourPlaces:"Your places",planHint:"Add places from the Places tab, then put them on a day below.",reviews:"Reviews",readReviews:"Read reviews on Google Maps",allReviews:"See all reviews on Google Maps",nReviews:"{n} reviews",fromGoogle:"Reviews from",allDest:"All destinations",photos:"Photos",photoCredit:"Photos from Wikimedia Commons, shared by their creators under free licences. Tap a photo for details.",noPhotos:"No free-to-use photos found for this place.",timeNeeded:"Time needed",aboutPlace:"About this place",whatToDo:"What to do here",goodToKnow:"Good to know",loading:"Loading…",readMore:"Read more on Wikipedia",noInfo:"More details aren't available for this place yet.",close:"Close",hotelsIn:"Hotels in {c}",where:"Where",checkin:"Check in",checkout:"Check out",guests:"Guests",find:"See live prices",seeMore:"See more hotels",seeMorePlaces:"See more places",moreBooking:"See more hotels on Booking.com",all:"All",budgetT:"Budget",midT:"Mid-range",luxT:"Luxury",perNightEst:"per night, est.",addToTrip:"Add to my trip",inTrip:"In my trip",book:"Booking.com ↗",ownHotel:"Add a hotel yourself",hotelName:"Hotel name",perNight:"Per night",hotelNote:"Prices are typical estimates per night for a double room and change with dates and season. Check live prices before you book.",noHotels:"We don't have hotel picks for this city yet. Use “See live prices” or add a hotel yourself.",pickCityFirst:"Pick a city in Explore first.",
+from:"From",to:"To",days:"Days",placesN:"Places",hotelCost:"Hotels · {n} nights",hotelCost0:"Hotels",searchPlace:"Search a place to add",search:"Search",mapHint:"Or tap the map to drop a pin and name it.",placesTitle:"Places",suggested:"Suggested",hotelsTitle:"Hotels",browseHotels:"Browse hotels",noPlaces:"No places yet. Add some from the suggestions, the search box or the map.",noHotelsYet:"No hotels yet.",notPlanned:"Not planned",dayN:"Day {n}",addToDay:"Add to day",chooseDay:"Add to day…",night:"Night at",noHotel:"No hotel",allNights:"Use for every night",nothing:"Nothing planned yet.",choosePlace:"Choose a place…",add:"Add",Morning:"Morning",Afternoon:"Afternoon",Evening:"Evening",noDates:"Choose your dates above to create the days.",maxDays:"Plans are limited to 21 days.",sample:"An example trip is loaded so you can see how it works.",clear:"Start a new trip",clearQ:"Clear this trip?",pinName:"Name this place",addPin:"Add to trip",noResults:"No places found.",searching:"Searching",remove:"Remove",up:"Move up",down:"Move down",newTrip:"New trip to {c}. Your previous trip was replaced.",
 errNone:"AI is not set up yet. Add your API key (see the setup guide).",errBusy:"AI is busy. Wait a minute and try again.",errNet:"No connection. Check your internet and try again.",errGen:"AI could not answer that. Try again.",enOnly:"This guide is shown in English.",foot1:"350+ cities have built-in guides. Check opening hours, prices and entry rules before you go.",foot3:"Photos from Wikipedia and Wikimedia Commons. Maps © OpenStreetMap contributors, OpenFreeMap. Exchange rates by"},
 th:{tabVisited:"แผนที่การเดินทาง",browseRegion:"เลือกตามภูมิภาค",cAsia:"เอเชีย",cEurope:"ยุโรป",cAfrica:"แอฟริกา",cAmericas:"อเมริกา",cOceania:"โอเชียเนีย",cOther:"แอนตาร์กติกาและอื่น ๆ",nCities:"{n} เมือง",nCity:"1 เมือง",vTitle:"คุณเคยไป<em>ที่ไหนมาแล้ว?</em>",vSub:"แตะประเทศบนแผนที่หรือติ๊กในรายการ แผนที่ของคุณบันทึกไว้ในอุปกรณ์นี้",vShare:"แชร์แผนที่ของฉัน",vLink:"คัดลอกลิงก์",vClear:"ล้างทั้งหมด",vClearQ:"ล้างแผนที่การเดินทางทั้งหมด?",vDownload:"ดาวน์โหลดรูป",vListTitle:"ติ๊กประเทศที่เคยไป",vOf:"{a} จาก {b}",vPctW:"{p}% ของโลก",vCountries:"ประเทศ",vCopied:"คัดลอกลิงก์แล้ว ใครมีลิงก์ก็ดูแผนที่ของคุณได้",vShared:"คุณกำลังดูแผนที่การเดินทางของคนอื่น: {n} ประเทศ",vMine:"สร้างแผนที่ของฉัน",vImgTitle:"แผนที่การเดินทางของฉัน",vImgCount:"เคยไปแล้ว {n} ประเทศ",vReady:"รูปพร้อมแล้วด้านล่าง",yourTrips:"ทริปของคุณ",newTripBtn:"+ ทริปใหม่",delTrip:"ลบทริป",delQ:"ลบ “{n}”? ลบแล้วกู้คืนไม่ได้",untitled:"ทริปใหม่",example:"ตัวอย่าง",pickDest:"เลือกจุดหมายของทริปนี้: ไปที่หน้าสำรวจ เลือกเมือง แล้วกด “วางแผนเที่ยวที่นี่”",goExplore:"ไปที่หน้าสำรวจ",aboutLink:"เกี่ยวกับเรา & ความเป็นส่วนตัว",advisory:"หลายประเทศแนะนำให้หลีกเลี่ยงการเดินทางไป{c}ในขณะนี้ เราจึงยังไม่มีข้อมูลท่องเที่ยวสำหรับประเทศนี้ โปรดตรวจสอบคำแนะนำการเดินทางอย่างเป็นทางการ",allDays:"ทุกวัน",soonCountry:"กำลังเขียนข้อมูลของ{c} พิมพ์ชื่อเมืองด้านล่าง หรือเลือกประเทศที่มีรายชื่อเมือง",soonCity:"ยังไม่มีข้อมูลของ {c} จะเพิ่มเมืองอื่นเร็ว ๆ นี้",startT:"เริ่ม",until:"ถึง {t}",planned:"วางแผนไว้ {h}",busy:"วันนี้แน่นเกิน 10 ชั่วโมง",hrs:"{n} ชม.",d30:"30 นาที",d60:"1 ชม.",d90:"1.5 ชม.",d120:"2 ชม.",d180:"3 ชม.",d240:"ครึ่งวัน",d480:"ทั้งวัน",budgetTitle:"งบประมาณ",travellers:"จำนวนคน",foodPP:"ค่าอาหารต่อคนต่อวัน",transPP:"ค่าเดินทางต่อคนต่อวัน",tickets:"ค่าตั๋วและกิจกรรม",other:"ค่าเครื่องบินและอื่น ๆ",bHotels:"ที่พัก",bFood:"อาหาร",bTrans:"เดินทางในเมือง",bTickets:"ตั๋วและกิจกรรม",bOther:"เครื่องบินและอื่น ๆ",bTotal:"รวม",perPerson:"คนละ {v}",budgetNote:"เป็นการประมาณ ค่าอาหารและค่าเดินทางเริ่มจากค่าเฉลี่ยคร่าว ๆ ปรับได้ตามสไตล์การเที่ยวของคุณ",statBudget:"งบรวม",share:"แชร์",print:"พิมพ์ / PDF",calendar:"เพิ่มลงปฏิทิน",copied:"คัดลอกลิงก์แล้ว ส่งให้ใครก็ได้",copyFail:"คัดลอกลิงก์นี้:",sharedBanner:"คุณกำลังดูทริปที่แชร์มา ไป {c}",saveShared:"บันทึกเป็นทริปของฉัน",discardShared:"ใช้ทริปเดิมของฉัน",noItemsCal:"ใส่วันที่และจัดสถานที่ลงในแต่ละวันก่อน",calDone:"ดาวน์โหลดไฟล์ปฏิทินแล้ว เปิดไฟล์เพื่อเพิ่มกิจกรรม",nightAt:"พักที่ {h}",tabExplore:"สำรวจ",tabHotels:"ที่พัก",tabTrip:"ทริปของฉัน",language:"ภาษา",currency:"สกุลเงิน",heroTitle:"ไป<em>ไหนดี?</em>",heroSub:"เลือกประเทศบนแผนที่ แล้วเลือกเมือง เก็บสถานที่ เลือกที่พัก แล้วจัดแผนเที่ยวแต่ละวัน",searchPh:"ค้นหาประเทศ",mapErr:"โหลดแผนที่ไม่สำเร็จ ใช้ช่องค้นหาด้านบนเพื่อเลือกประเทศ",country:"ประเทศ",cities:"เมือง",finding:"กำลังหาเมืองยอดนิยม",otherCity:"หรือพิมพ์ชื่อเมืองอื่น",go:"ไป",chooseCity:"เลือกเมืองเพื่อดูข้อมูล",writing:"กำลังเขียนข้อมูลเกี่ยวกับ",best:"ช่วงเวลาที่ดีที่สุด",around:"การเดินทางในเมือง",localCur:"สกุลเงินท้องถิ่น",planHere:"วางแผนเที่ยวที่นี่",seeHotels:"ดูที่พัก",places:"สถานที่น่าไป",addTrip:"เพิ่มในทริป",added:"เพิ่มแล้ว",alsoDo:"สิ่งที่น่าทำ",noteBuilt:"ข้อมูลในตัวเว็บ ควรตรวจสอบเวลาเปิดก่อนไป",noteAI:"เขียนโดย AI ควรตรวจสอบรายละเอียดก่อนไป",map:"แผนที่ ↗",
-details:"รายละเอียด",reviews:"รีวิว",readReviews:"อ่านรีวิวใน Google Maps",allReviews:"ดูรีวิวทั้งหมดใน Google Maps",nReviews:"{n} รีวิว",fromGoogle:"รีวิวจาก",allDest:"จุดหมายทั้งหมด",photos:"รูปภาพ",photoCredit:"รูปจาก Wikimedia Commons ที่เจ้าของผลงานอนุญาตให้นำไปใช้ได้ฟรี แตะรูปเพื่อดูรายละเอียด",noPhotos:"ไม่พบรูปที่ใช้ได้ฟรีสำหรับสถานที่นี้",timeNeeded:"เวลาที่ใช้",aboutPlace:"เกี่ยวกับสถานที่",whatToDo:"สิ่งที่น่าทำ",goodToKnow:"ข้อควรรู้",loading:"กำลังโหลด…",readMore:"อ่านต่อใน Wikipedia",noInfo:"ยังไม่มีรายละเอียดเพิ่มเติมสำหรับสถานที่นี้",close:"ปิด",hotelsIn:"ที่พักใน{c}",where:"ที่ไหน",checkin:"เช็กอิน",checkout:"เช็กเอาต์",guests:"ผู้เข้าพัก",find:"ดูราคาจริง",seeMore:"ดูที่พักเพิ่มเติม",seeMorePlaces:"ดูสถานที่เพิ่มเติม",moreBooking:"ดูโรงแรมเพิ่มเติมใน Booking.com",all:"ทั้งหมด",budgetT:"ประหยัด",midT:"ระดับกลาง",luxT:"หรู",perNightEst:"ต่อคืน (ประมาณ)",addToTrip:"เพิ่มในทริป",inTrip:"อยู่ในทริปแล้ว",book:"Booking.com ↗",ownHotel:"เพิ่มที่พักเอง",hotelName:"ชื่อที่พัก",perNight:"ต่อคืน",hotelNote:"ราคาเป็นราคาประมาณต่อคืนสำหรับห้องคู่ และเปลี่ยนตามวันและฤดูกาล ควรเช็กราคาจริงก่อนจอง",noHotels:"ยังไม่มีรายชื่อที่พักแนะนำสำหรับเมืองนี้ กด “ดูราคาจริง” หรือเพิ่มที่พักเอง",pickCityFirst:"เลือกเมืองในหน้าสำรวจก่อน",
+details:"รายละเอียด",paneplan:"แผน",yourPlaces:"สถานที่ของคุณ",planHint:"เพิ่มสถานที่ในแท็บสถานที่ แล้วจัดลงในแต่ละวันด้านล่าง",reviews:"รีวิว",readReviews:"อ่านรีวิวใน Google Maps",allReviews:"ดูรีวิวทั้งหมดใน Google Maps",nReviews:"{n} รีวิว",fromGoogle:"รีวิวจาก",allDest:"จุดหมายทั้งหมด",photos:"รูปภาพ",photoCredit:"รูปจาก Wikimedia Commons ที่เจ้าของผลงานอนุญาตให้นำไปใช้ได้ฟรี แตะรูปเพื่อดูรายละเอียด",noPhotos:"ไม่พบรูปที่ใช้ได้ฟรีสำหรับสถานที่นี้",timeNeeded:"เวลาที่ใช้",aboutPlace:"เกี่ยวกับสถานที่",whatToDo:"สิ่งที่น่าทำ",goodToKnow:"ข้อควรรู้",loading:"กำลังโหลด…",readMore:"อ่านต่อใน Wikipedia",noInfo:"ยังไม่มีรายละเอียดเพิ่มเติมสำหรับสถานที่นี้",close:"ปิด",hotelsIn:"ที่พักใน{c}",where:"ที่ไหน",checkin:"เช็กอิน",checkout:"เช็กเอาต์",guests:"ผู้เข้าพัก",find:"ดูราคาจริง",seeMore:"ดูที่พักเพิ่มเติม",seeMorePlaces:"ดูสถานที่เพิ่มเติม",moreBooking:"ดูโรงแรมเพิ่มเติมใน Booking.com",all:"ทั้งหมด",budgetT:"ประหยัด",midT:"ระดับกลาง",luxT:"หรู",perNightEst:"ต่อคืน (ประมาณ)",addToTrip:"เพิ่มในทริป",inTrip:"อยู่ในทริปแล้ว",book:"Booking.com ↗",ownHotel:"เพิ่มที่พักเอง",hotelName:"ชื่อที่พัก",perNight:"ต่อคืน",hotelNote:"ราคาเป็นราคาประมาณต่อคืนสำหรับห้องคู่ และเปลี่ยนตามวันและฤดูกาล ควรเช็กราคาจริงก่อนจอง",noHotels:"ยังไม่มีรายชื่อที่พักแนะนำสำหรับเมืองนี้ กด “ดูราคาจริง” หรือเพิ่มที่พักเอง",pickCityFirst:"เลือกเมืองในหน้าสำรวจก่อน",
 from:"วันไป",to:"วันกลับ",days:"จำนวนวัน",placesN:"สถานที่",hotelCost:"ค่าที่พัก · {n} คืน",hotelCost0:"ค่าที่พัก",searchPlace:"ค้นหาสถานที่เพื่อเพิ่ม",search:"ค้นหา",mapHint:"หรือแตะบนแผนที่เพื่อปักหมุดและตั้งชื่อ",placesTitle:"สถานที่",suggested:"แนะนำ",hotelsTitle:"ที่พัก",browseHotels:"ดูที่พักทั้งหมด",noPlaces:"ยังไม่มีสถานที่ เพิ่มจากรายการแนะนำ ช่องค้นหา หรือแผนที่",noHotelsYet:"ยังไม่มีที่พัก",notPlanned:"ยังไม่ได้จัดวัน",dayN:"วันที่ {n}",addToDay:"เพิ่มในวัน",chooseDay:"เลือกวัน…",night:"คืนนี้พักที่",noHotel:"ไม่ระบุ",allNights:"ใช้ทุกคืน",nothing:"ยังไม่มีแผน",choosePlace:"เลือกสถานที่…",add:"เพิ่ม",Morning:"เช้า",Afternoon:"บ่าย",Evening:"เย็น",noDates:"เลือกวันไปและวันกลับด้านบนเพื่อสร้างแผนรายวัน",maxDays:"วางแผนได้สูงสุด 21 วัน",sample:"นี่คือทริปตัวอย่างเพื่อให้เห็นวิธีใช้",clear:"เริ่มทริปใหม่",clearQ:"ล้างทริปนี้?",pinName:"ตั้งชื่อสถานที่นี้",addPin:"เพิ่มในทริป",noResults:"ไม่พบสถานที่",searching:"กำลังค้นหา",remove:"ลบ",up:"เลื่อนขึ้น",down:"เลื่อนลง",newTrip:"เริ่มทริปใหม่ไป{c} ทริปเดิมถูกแทนที่แล้ว",
 errNone:"ยังไม่ได้ตั้งค่า AI ให้ใส่ API key ตามคู่มือ",errBusy:"AI ไม่ว่าง รอสักครู่แล้วลองใหม่",errNet:"ไม่มีการเชื่อมต่ออินเทอร์เน็ต ลองใหม่อีกครั้ง",errGen:"AI ตอบไม่ได้ ลองใหม่อีกครั้ง",enOnly:"ข้อมูลเมืองนี้แสดงเป็นภาษาอังกฤษ",foot1:"มีคู่มือเที่ยวในตัวเว็บกว่า 350 เมือง ควรตรวจสอบเวลาเปิด ราคา และกฎการเข้าประเทศก่อนเดินทาง",foot3:"ภาพจาก Wikipedia และ Wikimedia Commons แผนที่ © OpenStreetMap contributors, OpenFreeMap อัตราแลกเปลี่ยนจาก"}
 };
@@ -1123,7 +1142,8 @@ function renderTrip(fromShow){
   if(document.activeElement!==$('tEnd'))$('tEnd').value=trip.end||'';
   $('sampleNote').style.display=trip.sample?'block':'none';
   const hc=hotelCost();
-  $('sDays').textContent=trip.days.length;$('sPlaces').textContent=trip.places.length;
+  $('sDays').textContent=trip.days.length;$('sPlaces').textContent=trip.places.length;$('pCount').textContent=trip.places.length;
+  document.querySelector('.phint').hidden=trip.days.some(d=>d.items.length);
   $('sHotelLbl').textContent=hc.n?t('hotelCost',{n:hc.n}):t('hotelCost0');
   $('sHotel').textContent=hc.sum?money(hc.sum):'–';
   renderDayTabs();renderPlaces();renderHotelList();renderDays();renderBudget();
@@ -1175,6 +1195,16 @@ function renderBudgetLines(){
   else b[{bFood:'food',bTrans:'trans',bTickets:'tickets',bOther:'other'}[id]]=isFinite(v)&&v>=0?v/r:0;
   trip.sample=false;save();renderBudgetLines();
 }));
+let pane='plan';
+function setPane(p){
+  pane=p;
+  document.querySelectorAll('#pTabs [data-pane]').forEach(b=>{const on=b.dataset.pane===p;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});
+  document.querySelectorAll('#v-trip .pane').forEach(el=>el.hidden=el.dataset.pane!==p);
+  $('dTabs').style.display=p==='plan'?'':'none';
+  $('tMapW').hidden=p==='budget';
+  if(p!=='budget'&&tmap&&tmap.resize)setTimeout(()=>{try{tmap.resize()}catch(e){}},30);
+}
+$('pTabs').addEventListener('click',e=>{const b=e.target.closest('[data-pane]');if(b)setPane(b.dataset.pane)});
 let dayTab=-1;
 function renderDayTabs(){
   if(dayTab>=trip.days.length)dayTab=-1;
