@@ -103,6 +103,12 @@ button:disabled{opacity:.5;cursor:default}
 .quick{display:flex;flex-wrap:wrap;gap:4px 22px;margin:22px 0 0}
 .quick button{border:0;padding:0;min-height:36px;border-radius:0;color:var(--mute);background:none;font-weight:400}
 .quick button:hover,.quick button.on{color:var(--ink);background:none;text-decoration:underline;text-underline-offset:5px}
+.csw{position:relative}
+.csugg{position:absolute;left:0;right:0;top:100%;z-index:30;list-style:none;margin:6px 0 0;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.16);max-height:340px;overflow:auto}
+.csugg button{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--ink);font-size:16px;font-weight:400;text-align:left}
+.csugg button small{color:var(--mute);font-size:13px}
+.csugg button:hover,.csugg button.hi{background:var(--soft)}
+#csearch::-webkit-search-cancel-button{cursor:pointer}
 #map{position:relative;height:clamp(240px,42vw,500px);margin-top:12px}
 .mapsel{position:absolute;right:0;bottom:0;z-index:5;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end;padding:10px 12px;background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);border-radius:12px;backdrop-filter:blur(6px)}
 .mapsel b{font:400 24px/1 var(--serif)}.mapsel button{min-height:38px;padding:0 16px;font-size:14px}
@@ -348,7 +354,7 @@ footer a{color:var(--mute)}
  <div class="band" style="padding-top:clamp(16px,2.5vw,32px)"><div class="wrap">
   <div class="top">
    <div><h1 data-th="heroTitle">Where <em>to?</em></h1><p data-t="heroSub">Pick a country, then a city.</p></div>
-   <div><input id="csearch" list="clist" data-ph="searchPh" placeholder="Search a country" aria-label="Search a country"><datalist id="clist"></datalist></div>
+   <div class="csw"><input id="csearch" type="search" autocomplete="off" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="csugg" data-ph="searchPh" placeholder="Search a country" aria-label="Search a country"><datalist id="clist"></datalist><ul class="csugg" id="csugg" role="listbox" hidden></ul></div>
   </div>
   <div class="quick" id="popular"></div>
   <div id="map" aria-label="World map"><div class="mapsel" id="mapSel" hidden><b id="mapSelName"></b><button type="button" class="go" id="mapGo"></button><button type="button" class="ghost" id="mapReset" data-t="worldView">World view</button></div></div>
@@ -864,7 +870,7 @@ $('mapGo').addEventListener('click',()=>$('cname').scrollIntoView({behavior:'smo
 $('mapReset').addEventListener('click',()=>{try{map.reset();map.setSelectedRegions([explore.code])}catch(e){}$('mapSel').hidden=true});
 function selectCountry(code,fromUI,near){
   explore={code,city:null};guideState=null;
-  if(fromUI)focusCountry(code);else{try{if(map){map.clearSelectedRegions();map.setSelectedRegions([code])}}catch(e){}}
+  if(fromUI){focusCountry(code);$('csearch').value=cname(code)}else{try{if(map){map.clearSelectedRegions();map.setSelectedRegions([code])}}catch(e){}}
   document.querySelectorAll('#popular button').forEach(c=>c.classList.toggle('on',c.dataset.c===code));
   $('cname').textContent=cname(code);
   $('guide').innerHTML='<p class="empty">'+esc(t('chooseCity'))+'</p>';
@@ -1163,18 +1169,38 @@ function initMap(){
 }
 let nameToCode={};
 function fillSearch(){
-  const codes=mapCodes.length?mapCodes:Object.keys(COUNTRIES);
+  const codes=[...new Set([...mapCodes,...Object.keys(COUNTRIES)])];
   const items=codes.map(c=>[cname(c),c]).sort((a,b)=>a[0].localeCompare(b[0],lang));
   nameToCode={};items.forEach(([n,c])=>nameToCode[n.toLowerCase()]=c);
   let en=null;try{en=new Intl.DisplayNames(['en'],{type:'region'})}catch(e){}
   if(en)codes.forEach(c=>{try{nameToCode[en.of(c).toLowerCase()]=c}catch(e){}});
-  $('clist').innerHTML=items.map(([n])=>'<option value="'+esc(n)+'">').join('');
+  const nf=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  cItems=items.map(([n,c])=>{let e='';try{e=en?en.of(c):''}catch(x){}return {n,c,k:[nf(n),nf(e||n)]}});
+  if(explore.code&&$('csearch').value)$('csearch').value=cname(explore.code);
 }
-$('csearch').addEventListener('change',()=>{
-  const v=$('csearch').value.trim().toLowerCase();if(!v)return;
-  const hit=nameToCode[v]||(Object.entries(nameToCode).find(([n])=>n.startsWith(v))||[])[1];
-  if(hit){selectCountry(hit,true,true);$('csearch').value=''}
+let cItems=[];
+function csMatches(q){
+  q=q.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');if(!q)return [];
+  const sc=it=>{const n=it.k;if(n.some(x=>x===q))return 0;if(n.some(x=>x.startsWith(q)))return 1;if(n.some(x=>x.split(/[\s-]+/).some(w=>w.startsWith(q))))return 2;if(n.some(x=>x.includes(q)))return 3;return 9};
+  return cItems.map(it=>[sc(it),it]).filter(([v])=>v<9).sort((a,b)=>a[0]-b[0]||a[1].n.localeCompare(b[1].n,lang)).slice(0,8).map(x=>x[1]);
+}
+function csShow(list){const u=$('csugg');
+  if(!list.length){u.hidden=true;$('csearch').setAttribute('aria-expanded','false');return}
+  u.innerHTML=list.map((it,i)=>'<li role="option"><button type="button" data-c="'+it.c+'"'+(i===0?' class="hi"':'')+'>'+esc(it.n)+(COUNTRIES[it.c]?'<small>'+esc(COUNTRIES[it.c].length===1?t('nCity'):t('nCities',{n:COUNTRIES[it.c].length}))+'</small>':'')+'</button></li>').join('');
+  u.hidden=false;$('csearch').setAttribute('aria-expanded','true');
+}
+function csPick(code){$('csugg').hidden=true;$('csearch').setAttribute('aria-expanded','false');$('csearch').blur();selectCountry(code,true,true)}
+$('csearch').addEventListener('input',()=>csShow(csMatches($('csearch').value)));
+$('csearch').addEventListener('focus',()=>{$('csearch').select();const m=csMatches($('csearch').value);if(m.length&&!(m.length===1&&m[0].n===$('csearch').value))csShow(m)});
+$('csearch').addEventListener('keydown',e=>{
+  const bs=[...$('csugg').querySelectorAll('button')];let i=bs.findIndex(x=>x.classList.contains('hi'));
+  if(e.key==='Enter'){e.preventDefault();const m=bs[i>=0?i:0];if(m)csPick(m.dataset.c);else{const l=csMatches($('csearch').value);if(l[0])csPick(l[0].c)}}
+  else if(e.key==='Escape'){$('csugg').hidden=true}
+  else if((e.key==='ArrowDown'||e.key==='ArrowUp')&&bs.length){e.preventDefault();if(i>=0)bs[i].classList.remove('hi');i=(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length;bs[i].classList.add('hi');bs[i].scrollIntoView({block:'nearest'})}
 });
+$('csugg').addEventListener('pointerdown',e=>e.preventDefault());
+$('csugg').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)csPick(b.dataset.c)});
+$('csearch').addEventListener('blur',()=>setTimeout(()=>{$('csugg').hidden=true},150));
 
 /* ================= HOTELS ================= */
 let hFilter='all',hShowAll=false,hCityShown='';
